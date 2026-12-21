@@ -38,21 +38,21 @@ function formatDate(dateString) {
 function sharedEventKey(event) {
   // Normalize the common tour title while ignoring group-specific venue/day suffixes.
   const raw = event.title || "";
-  if (!/KAWAII\\s*LAB\\./i.test(raw)) return "";
+  if (!/KAWAII\s*LAB\./i.test(raw)) return "";
   const normalized = raw
-    .replace(/^.*?KAWAII\\s*LAB\\./i, "KAWAII LAB.")
-    .replace(/\\([^)]*\\)|（[^）]*）/g, " ")
+    .replace(/^.*?KAWAII\s*LAB\./i, "KAWAII LAB.")
+    .replace(/\([^)]*\)|（[^）]*）/g, " ")
     .replace(/[@＠].*$/, "")
-    .replace(/\\bDAY\\s*[１２12]\\b/ig, "")
-    .replace(/\\bDAY[１２12]\\b/ig, "")
+    .replace(/\bDAY\s*[１２12]\b/ig, "")
+    .replace(/\bDAY[１２12]\b/ig, "")
     .replace(/宮城公演|宮城セキスイハイムスーパーアリーナ|セキスイハイムスーパーアリーナ/g, " ")
-    .replace(/[「」『』【】《》［］\\[\\]（）()'"`]/g, " ")
+    .replace(/[「」『』【】《》［］\[\]（）()'"`]/g, " ")
     .replace(/[：:・,，。！!？?]/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .toLocaleLowerCase();
   // These listings all refer to the same official tour, despite different suffixes.
-  if (/kawaii lab\\.\\s*5th anniversary tour/i.test(normalized)) {
+  if (/kawaii lab\.\s*5th anniversary tour/i.test(normalized)) {
     return `${event.date}|kawaii lab. 5th anniversary tour`;
   }
   return normalized ? `${event.date}|${normalized}` : "";
