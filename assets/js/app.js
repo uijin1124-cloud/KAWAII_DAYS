@@ -37,13 +37,13 @@ function formatDate(dateString) {
 }
 function sharedEventKey(event) {
   // KAWAII LAB. joint sessions are listed separately on each group's site.
-  if (!/KAWAII LAB\\./i.test(event.title || "")) return "";
+  if (!/KAWAII LAB\./i.test(event.title || "")) return "";
   const title = (event.title || "")
-    .replace(/^.*?KAWAII LAB\\./i, "KAWAII LAB.")
-    .replace(/\\s*(?:DAY\\s*[12]|DAY[12])\\b/ig, "")
+    .replace(/^.*?KAWAII LAB\./i, "KAWAII LAB.")
+    .replace(/\s*(?:DAY\s*[12]|DAY[12])\b/ig, "")
     .replace(/[@＠].*$/, "")
     .replace(/[「」『』【】《》'"`]/g, "")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .toLocaleLowerCase();
   return title ? `${event.date}|${title}` : "";
@@ -116,7 +116,7 @@ function renderCalendar() {
     const link = /^https:\/\//i.test(event.url || "") ? event.url : "";
     return `<article class="event-card">
       <div class="event-date"><span class="event-month">${safeText(TYPE_LABELS[event.type] || "일정")}</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
-      <div><div class="event-meta"><span class="group-name">${safeText(event.group)}</span><span class="type-label type-${safeText(event.type)}">${safeText(TYPE_LABELS[event.type] || "기타")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
+      <div><div class="event-meta"><span class="group-name">${safeText((event.groups || [event.group]).join(" · "))}</span><span class="type-label type-${safeText(event.type)}">${safeText(TYPE_LABELS[event.type] || "기타")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
       ${link ? `<a class="event-link" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">공식 정보 ↗</a>` : ""}
     </article>`;
   }).join("");
