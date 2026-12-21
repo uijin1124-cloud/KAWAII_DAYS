@@ -1,0 +1,77 @@
+const GROUPS = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"];
+const TYPE_LABELS = { live: "공연", broadcast: "방송", ticket: "티켓", release: "발매", video: "영상", news: "공지" };
+let events = [];
+let selectedGroup = "all";
+
+const filterRoot = document.querySelector("#group-filters");
+const listRoot = document.querySelector("#schedule-list");
+const countRoot = document.querySelector("#result-count");
+const searchInput = document.querySelector("#search-input");
+const typeFilter = document.querySelector("#type-filter");
+
+function renderGroupFilters() {
+  const items = [{ id: "all", label: "전체" }, ...GROUPS.map(name => ({ id: name, label: name }))];
+  filterRoot.innerHTML = items.map(item =>
+    `<button class="chip ${selectedGroup === item.id ? "active" : ""}" data-group="${item.id}">${item.label}</button>`
+  ).join("");
+}
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+}
+function formatDate(dateString) {
+  const date = new Date(`${dateString}T12:00:00+09:00`);
+  if (Number.isNaN(date.getTime())) return null;
+  return { month: date.toLocaleDateString("ja-JP", { month:"short", timeZone:"Asia/Tokyo" }), day: date.toLocaleDateString("ja-JP", { day:"2-digit", timeZone:"Asia/Tokyo" }), weekday: date.toLocaleDateString("ja-JP", { weekday:"short", timeZone:"Asia/Tokyo" }) };
+}
+function render() {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  const type = typeFilter.value;
+  const visible = events.filter(event => {
+    if (!GROUPS.includes(event.group)) return false;
+    if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
+    if (type !== "all" && event.type !== type) return false;
+    const haystack = [event.title, event.group, event.detail, event.venue].join(" ").toLocaleLowerCase();
+    return !query || haystack.includes(query);
+  }).sort((a,b) => a.date.localeCompare(b.date));
+  countRoot.textContent = `${visible.length}건`;
+  if (!visible.length) {
+    listRoot.innerHTML = '<div class="empty-state">표시할 일정이 없어요. 공식 일정이 등록되면 여기에 나타납니다 ♡</div>';
+    return;
+  }
+  listRoot.innerHTML = visible.map(event => {
+    const date = formatDate(event.date);
+    if (!date) return "";
+    const link = /^https:\/\//i.test(event.url || "") ? event.url : "";
+    return `<article class="event-card">
+      <div class="event-date"><span class="event-month">${safeText(date.month)}</span><span class="event-day">${safeText(date.day)}</span><span class="event-weekday">${safeText(date.weekday)}</span></div>
+      <div><div class="event-meta"><span class="group-name">${safeText(event.group)}</span><span class="type-label">${safeText(TYPE_LABELS[event.type] || "일정")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
+      ${link ? `<a class="event-link" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">공식 정보 ↗</a>` : ""}
+    </article>`;
+  }).join("");
+}
+filterRoot.addEventListener("click", event => {
+  const button = event.target.closest("button[data-group]");
+  if (!button) return;
+  selectedGroup = button.dataset.group;
+  renderGroupFilters();
+  render();
+});
+searchInput.addEventListener("input", render);
+typeFilter.addEventListener("change", render);
+
+async function init() {
+  renderGroupFilters();
+  try {
+    const response = await fetch("data/events.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    events = Array.isArray(data.events) ? data.events : [];
+  } catch (error) {
+    listRoot.innerHTML = '<div class="empty-state">일정을 불러오지 못했어요. 잠시 후 다시 확인해 주세요.</div>';
+    countRoot.textContent = "오류";
+    console.error(error);
+    return;
+  }
+  render();
+}
+init();
