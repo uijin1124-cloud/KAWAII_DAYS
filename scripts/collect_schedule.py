@@ -86,7 +86,7 @@ def parse_official_event_date(text, default_year):
         if match:
             year = int(match.group(1)) if match.group(1) else int(default_year)
             result = valid_date(year, int(match.group(2)), int(match.group(3)))
-            weekday = (match.group(4) or "").upper()
+            weekday = (match.group(4) if match.lastindex and match.lastindex >= 4 else "").upper()
             if result and (not weekday or weekdays[datetime.fromisoformat(result).weekday()] == weekday):
                 return result
             return None
