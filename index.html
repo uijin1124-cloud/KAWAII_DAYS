@@ -27,6 +27,14 @@
       <div class="hero-heart" aria-hidden="true">♡</div>
     </section>
 
+    <section class="video-section" aria-labelledby="video-heading">
+      <div class="section-heading">
+        <div><p class="section-eyebrow">FRESH FROM YOUTUBE</p><h2 id="video-heading">새로 올라온 영상 추천 ♡</h2></div>
+        <span class="section-note">공식 채널 최신 영상</span>
+      </div>
+      <div id="video-recommendations" class="video-grid"><div class="empty-state">추천 영상을 불러오고 있어요…</div></div>
+    </section>
+
     <section class="calendar-section" aria-labelledby="calendar-heading">
       <div class="calendar-title-row">
         <div>
@@ -69,16 +77,13 @@
           <span><i class="calendar-dot type-news"></i>기타</span>
         </div>
       </div>
-      <div class="selected-day-heading"><h3 id="selected-day-label">선택한 날짜</h3><span>선택한 날짜의 일정</span></div>
-      <section id="schedule-list" class="schedule-list" aria-live="polite"><div class="empty-state">일정을 불러오고 있어요…</div></section>
     </section>
 
-    <section class="video-section" aria-labelledby="video-heading">
-      <div class="section-heading">
-        <div><p class="section-eyebrow">FRESH FROM YOUTUBE</p><h2 id="video-heading">새로 올라온 영상 추천 ♡</h2></div>
-        <span class="section-note">공식 채널 최신 영상</span>
-      </div>
-      <div id="video-recommendations" class="video-grid"><div class="empty-state">추천 영상을 불러오고 있어요…</div></div>
+    <section class="schedule-section" aria-labelledby="schedule-heading">
+      <details id="schedule-details" class="schedule-details">
+        <summary><span><small>YOUR SCHEDULE</small><strong id="schedule-heading">일정 ♡</strong><em id="selected-day-label">선택한 날짜</em></span><span class="schedule-toggle">일정 보기 <b>＋</b></span></summary>
+        <section id="schedule-list" class="schedule-list" aria-live="polite"><div class="empty-state">일정을 불러오고 있어요…</div></section>
+      </details>
     </section>
 
     <footer class="site-footer">
