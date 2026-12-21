@@ -93,11 +93,11 @@ def classify_schedule(text):
         return "release"
     if any(word in value for word in ["特典会", "リリースイベント", "お渡し会", "握手会", "撮影会"]):
         return "event"
-    if re.search(r"\\b(LIVE|チケット|先行受付|一般発売|当日券)\\b", value, re.I):
+    if re.search(r"\b(LIVE|チケット|先行受付|一般発売|当日券)\\b", value, re.I):
         return "live"
-    if re.search(r"\\bEVENT\\b", value, re.I):
+    if re.search(r"\bEVENT\\b", value, re.I):
         return "event"
-    if re.search(r"\\b(TV|RADIO|MAGAZINE|WEB)\\b", value, re.I):
+    if re.search(r"\b(TV|RADIO|MAGAZINE|WEB)\\b", value, re.I):
         return "broadcast"
     return "news"
 
