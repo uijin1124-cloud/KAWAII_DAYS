@@ -80,7 +80,9 @@ function renderCalendar() {
   }
   listRoot.innerHTML = selectedEvents.map(event => {
     const links = eventOfficialLinks(event).filter(item => /^https:\/\//i.test(item.url || ""));
-    const linkMarkup = links.map(item => `<a class="event-link" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">${safeText(item.group)} 공식 ↗</a>`).join("");
+    const officialMarkup = links.map(item => `<a class="event-link" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">공식 상세 ↗</a>`).join("");
+    const ticketMarkup = /^https:\/\//i.test(event.ticket_url || "") ? `<a class="event-link ticket-link" href="${safeText(event.ticket_url)}" target="_blank" rel="noopener noreferrer">티켓 예매 ↗</a>` : "";
+    const linkMarkup = [ticketMarkup, officialMarkup].filter(Boolean).join("");
     return `<article class="event-card">
       <div class="event-date"><span class="event-month">일정</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
       <div><div class="event-meta"><span class="group-name">${safeText(event.group)}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
