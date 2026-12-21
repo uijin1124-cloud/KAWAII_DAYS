@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  --ink: #30252d;
+  --muted: #887b85;
+  --pink: #f48db8;
+  --pink-dark: #d95f94;
+  --line: #f1e5eb;
+  --paper: #fffafd;
+  --white: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+.site-header { min-height: 68px; padding: 0 6vw; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:#fff; }
+.brand { display:flex; align-items:center; gap:9px; color:var(--ink); text-decoration:none; font-weight:850; letter-spacing:.04em; }
+.brand-mark { color:var(--pink-dark); font-size:27px; }
+.tagline { color:var(--muted); font-size:12px; }
+.page { width:min(960px, 90vw); margin:0 auto; }
+.hero { margin:28px 0 22px; padding:30px clamp(20px,5vw,48px); min-height:205px; display:flex; justify-content:space-between; align-items:center; overflow:hidden; border:1px solid #f8dce9; border-radius:25px; background:linear-gradient(120deg,#fff0f6,#fff9fc 70%); }
+.eyebrow { margin:0 0 12px; color:var(--pink-dark); font-size:10px; font-weight:800; letter-spacing:.16em; }
+h1 { margin:0; font-size:clamp(30px,5vw,48px); line-height:1.2; letter-spacing:-.05em; }
+h1 span { color:var(--pink-dark); }
+.hero-copy { margin:14px 0 0; color:var(--muted); font-size:13px; }
+.hero-heart { color:#f5b4cf; font-size:clamp(80px,16vw,145px); line-height:1; transform:rotate(-12deg); }
+.toolbar { padding:22px 0 14px; }
+.filter-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+h2 { margin:0 0 15px; font-size:20px; }
+.result-count { color:var(--muted); font-size:12px; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; }
+.chip { border:1px solid var(--line); border-radius:999px; padding:9px 14px; color:#6f626b; background:#fff; font:inherit; font-size:12px; cursor:pointer; }
+.chip.active { border-color:var(--pink); color:#fff; background:var(--pink); font-weight:700; }
+.secondary-filters { display:flex; gap:9px; margin-top:14px; }
+.search-wrap { flex:1; }
+input, select { width:100%; min-height:42px; padding:0 13px; border:1px solid var(--line); border-radius:12px; color:var(--ink); background:#fff; font:inherit; font-size:13px; }
+.schedule-list { display:grid; gap:11px; padding:8px 0 45px; }
+.event-card { display:grid; grid-template-columns:78px 1fr auto; gap:15px; align-items:center; padding:16px; border:1px solid var(--line); border-radius:17px; background:#fff; }
+.event-date { text-align:center; padding:8px 5px; border-radius:12px; background:#fff1f6; }
+.event-month { display:block; color:var(--pink-dark); font-size:10px; font-weight:800; }
+.event-day { display:block; font-size:25px; line-height:1.2; font-weight:850; }
+.event-weekday { display:block; color:var(--muted); font-size:10px; }
+.event-meta { display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin-bottom:5px; }
+.group-name { font-size:11px; font-weight:800; color:var(--pink-dark); }
+.type-label { padding:3px 7px; border-radius:6px; color:#85727e; background:#f8f3f6; font-size:10px; }
+.event-title { margin:0; font-size:15px; line-height:1.5; }
+.event-detail { margin:5px 0 0; color:var(--muted); font-size:11px; }
+.event-link { color:var(--pink-dark); font-size:12px; font-weight:750; text-decoration:none; white-space:nowrap; }
+.event-link:hover { text-decoration:underline; }
+.empty-state { padding:42px 20px; border:1px dashed #e9d6e0; border-radius:17px; color:var(--muted); text-align:center; background:#fff; font-size:13px; }
+.site-footer { padding:25px 0 35px; border-top:1px solid var(--line); color:var(--muted); text-align:center; font-size:10px; line-height:1.8; }
+.site-footer p { margin:3px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:560px) {
+  .site-header { min-height:60px; padding:0 5vw; }
+  .tagline { max-width:115px; text-align:right; font-size:10px; }
+  .hero { min-height:180px; margin-top:18px; border-radius:19px; }
+  .hero-heart { font-size:74px; }
+  .secondary-filters { flex-direction:column; }
+  .event-card { grid-template-columns:61px 1fr; gap:11px; padding:12px; }
+  .event-date { padding:7px 3px; }
+  .event-day { font-size:22px; }
+  .event-link { grid-column:2; justify-self:start; }
+  .event-title { font-size:13px; }
+}
