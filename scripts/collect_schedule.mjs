@@ -35,7 +35,7 @@ function validDate(y,m,d) {
 function monthParts(date) { return {year:date.getFullYear(), month:date.getMonth()+1}; }
 function eventDateFromAnchor(text, requestedYear, requestedMonth) {
   // Fan-visible date + weekday are present together in the official schedule link text.
-  const match = clean(text).match(/(?:^|\s)(1[0-2]|0?[1-9])\s+(3[01]|[12]?\d)\s+\[([A-Z]{3})\]/i);
+  const match = clean(text).match(/(?:^|\s)(1[0-2]|0?[1-9])\s+(3[01]|[12][0-9]|0?[1-9])\s+\[([A-Z]{3})\]/i);
   if (!match) return null;
   const month=Number(match[1]), day=Number(match[2]), weekday=match[3].toUpperCase();
   let year=requestedYear;
