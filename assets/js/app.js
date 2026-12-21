@@ -144,7 +144,7 @@ function renderCalendar() {
     return;
   }
   listRoot.innerHTML = selectedEvents.map(event => {
-    const links = eventOfficialLinks(event).filter(item => /^https:\\/\\//i.test(item.url || ""));
+    const links = eventOfficialLinks(event).filter(item => /^https:\/\//i.test(item.url || ""));
     const linkMarkup = links.map(item => `<a class="event-link" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">${safeText(item.group)} 공식 ↗</a>`).join("");
     return `<article class="event-card">
       <div class="event-date"><span class="event-month">${safeText(TYPE_LABELS[event.type] || "일정")}</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
