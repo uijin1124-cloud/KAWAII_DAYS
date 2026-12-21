@@ -151,8 +151,8 @@ def collect_schedule(group, config, output):
             title = clean(anchor.get_text(" ", strip=True))
             if not title or title.casefold() in {"view more", "more", "詳細はこちら", "詳しくはこちら"}:
                 title = DATE_RE.sub("", card_text, count=1)
-                title = re.sub(r"^\\s*(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\\s+", "", title, flags=re.I)
-                title = re.sub(r"\\bVIEW MORE\\b", "", title, flags=re.I)
+                title = re.sub(r"^\s*(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\s+", "", title, flags=re.I)
+                title = re.sub(r"\bVIEW MORE\b", "", title, flags=re.I)
                 title = clean(title)
 
             # Parse the date from the schedule card, including its weekday.
@@ -204,7 +204,8 @@ def collect_schedule(group, config, output):
             output.append({
                 "date": event_date, "date_kind": "event", "group": group,
                 "type": category, "title": title, "detail": "",
-                "venue": venue, "url": href, "source": "OFFICIAL SCHEDULE",\n                "date_verification": "schedule+detail" if schedule_date and detail_date else ("schedule" if schedule_date else "detail")
+                "venue": venue, "url": href, "source": "OFFICIAL SCHEDULE",
+                "date_verification": "schedule+detail" if schedule_date and detail_date else ("schedule" if schedule_date else "detail")
             })
             added += 1
     print(f"{group}: {added} verified schedule entries")
