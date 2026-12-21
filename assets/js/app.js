@@ -35,17 +35,49 @@ function formatDate(dateString) {
   if (Number.isNaN(date.getTime())) return null;
   return { month: date.toLocaleDateString("ko-KR", { month:"long", timeZone:"Asia/Seoul" }), day: date.toLocaleDateString("ko-KR", { day:"numeric", timeZone:"Asia/Seoul" }), weekday: date.toLocaleDateString("ko-KR", { weekday:"short", timeZone:"Asia/Seoul" }) };
 }
+function sharedEventKey(event) {
+  // KAWAII LAB. joint sessions are listed separately on each group's site.
+  if (!/KAWAII LAB\\./i.test(event.title || "")) return "";
+  const title = (event.title || "")
+    .replace(/^.*?KAWAII LAB\\./i, "KAWAII LAB.")
+    .replace(/\\s*(?:DAY\\s*[12]|DAY[12])\\b/ig, "")
+    .replace(/[@＠].*$/, "")
+    .replace(/[「」『』【】《》'"`]/g, "")
+    .replace(/\\s+/g, " ")
+    .trim()
+    .toLocaleLowerCase();
+  return title ? `${event.date}|${title}` : "";
+}
 function getFilteredEvents() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const type = typeFilter.value;
-  return events.filter(event => {
+  const filtered = events.filter(event => {
     if (event.type === "video" || event.date_kind !== "event") return false;
-    if (!GROUPS.includes(event.group)) return false;
-    if (!selectedGroups.has(event.group)) return false;
+    const eventGroups = Array.isArray(event.groups) ? event.groups : [event.group];
+    if (!eventGroups.some(group => GROUPS.includes(group) && selectedGroups.has(group))) return false;
     if (type !== "all" && event.type !== type && !(type === "live" && event.type === "ticket")) return false;
-    const haystack = [event.title, event.group, event.detail, event.venue].join(" ").toLocaleLowerCase();
+    const haystack = [event.title, ...eventGroups, event.detail, event.venue].join(" ").toLocaleLowerCase();
     return !query || haystack.includes(query);
-  }).sort((a,b) => a.date.localeCompare(b.date) || a.group.localeCompare(b.group));
+  });
+  const unique = new Map();
+  for (const event of filtered) {
+    const key = sharedEventKey(event);
+    if (!key) {
+      unique.set(`single:${event.url || event.group + event.date + event.title}`, { ...event, groups: Array.isArray(event.groups) ? event.groups : [event.group] });
+      continue;
+    }
+    const existing = unique.get(key);
+    if (!existing) {
+      unique.set(key, { ...event, groups: Array.isArray(event.groups) ? [...event.groups] : [event.group] });
+    } else {
+      const mergedGroups = new Set([...existing.groups, ...(Array.isArray(event.groups) ? event.groups : [event.group])]);
+      existing.groups = GROUPS.filter(group => mergedGroups.has(group));
+      // Prefer a listing with a venue and a more descriptive title/link.
+      if (!existing.venue && event.venue) existing.venue = event.venue;
+      if ((event.title || "").length > (existing.title || "").length) existing.title = event.title;
+    }
+  }
+  return [...unique.values()].sort((a,b) => a.date.localeCompare(b.date) || (a.groups?.[0] || "").localeCompare(b.groups?.[0] || ""));
 }
 function renderCalendar() {
   const visible = getFilteredEvents();
