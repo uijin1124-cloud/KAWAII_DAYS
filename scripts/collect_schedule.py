@@ -1,107 +1,245 @@
 #!/usr/bin/env python3
-"""Collect public KAWAII LAB. official schedule entries into data/events.json."""
+"""Collect official KAWAII LAB group schedules, notices and YouTube uploads."""
 import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse, parse_qs
 
 import requests
 from bs4 import BeautifulSoup
 
-BASE = "https://kawaiilab.asobisystem.com"
-SCHEDULE_URL = BASE + "/live_information/schedule/list/"
-GROUPS = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"]
 JST = timezone(timedelta(hours=9))
+GROUPS = {
+    "FRUITS ZIPPER": {
+        "site": "https://fruitszipper.asobisystem.com/",
+        "schedule": "https://fruitszipper.asobisystem.com/live_information/schedule/list/",
+        "youtube": "fruitszipper3040",
+    },
+    "CANDY TUNE": {
+        "site": "https://candytune.asobisystem.com/",
+        "schedule": "https://candytune.asobisystem.com/live_information/schedule/list/",
+        "youtube": "candy_tune",
+    },
+    "SWEET STEADY": {
+        "site": "https://sweetsteady.asobisystem.com/",
+        "schedule": "https://sweetsteady.asobisystem.com/live_information/schedule/list/",
+        "youtube": "sweet_steady_",
+    },
+    "CUTIE STREET": {
+        "site": "https://cutiestreet.asobisystem.com/",
+        "schedule": "https://cutiestreet.asobisystem.com/live_information/schedule/list/",
+        "youtube": "cutie_street",
+    },
+    "MORE STAR": {
+        "site": "https://morestar.asobisystem.com/",
+        "schedule": "https://morestar.asobisystem.com/live_information/schedule/list/",
+        "youtube": "MORE_STAR1212",
+    },
+}
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": "Mozilla/5.0 (compatible; KAWAII-DAYS/1.0; public fan schedule index)"})
+DATE_RE = re.compile(r"(?<!\d)(1[0-2]|0?[1-9])\s+(3[01]|[12]?\d)\s+\[([A-Z]{3})\]")
+FULL_DATE_RE = re.compile(r"(20\d{2})[./年-](1[0-2]|0?[1-9])[./月-](3[01]|[12]?\d)")
 TYPE_MAP = {"LIVE": "live", "EVENT": "live", "TV": "broadcast", "RADIO": "broadcast",
-            "WEB": "broadcast", "MAGAZINE": "news", "OTHER": "news"}
-
+            "MAGAZINE": "news", "WEB": "news", "OTHER": "news"}
 
 def clean(value):
     return re.sub(r"\s+", " ", value or "").strip()
 
+def valid_date(year, month, day):
+    try:
+        return datetime(int(year), int(month), int(day)).date().isoformat()
+    except ValueError:
+        return None
 
-def get_month_year(text):
-    match = re.search(r"(?<!\d)(1[0-2]|0?[1-9])\s+(20\d{2})(?!\d)", text)
+def page_month_year(text, url):
+    query = parse_qs(urlparse(url).query)
+    if "year" in query and "month" in query:
+        return int(query["month"][0]), int(query["year"][0])
+    match = re.search(r"(1[0-2]|0?[1-9])\s+(20\d{2})", text)
     if match:
         return int(match.group(1)), int(match.group(2))
     now = datetime.now(JST)
     return now.month, now.year
 
+def find_card(anchor, pattern):
+    node = anchor
+    for _ in range(7):
+        if node is None:
+            break
+        text = clean(node.get_text(" ", strip=True)) if hasattr(node, "get_text") else ""
+        if pattern.search(text):
+            return node, text
+        node = node.parent
+    return anchor, clean(anchor.get_text(" ", strip=True))
 
-def parse_date(text, default_month, default_year):
-    match = re.search(r"(?<!\d)(1[0-2]|0?[1-9])\s+(3[01]|[12]?\d)\s+\[[A-Z]{3}\]", text)
-    if match:
-        month, day = int(match.group(1)), int(match.group(2))
-        year = default_year + (1 if default_month == 12 and month == 1 else 0)
-        try:
-            return datetime(year, month, day).date().isoformat()
-        except ValueError:
-            return None
-    match = re.search(r"(20\d{2})[./年-](1[0-2]|0?[1-9])[./月-](3[01]|[12]?\d)", text)
-    if match:
-        try:
-            return datetime(int(match.group(1)), int(match.group(2)), int(match.group(3))).date().isoformat()
-        except ValueError:
-            return None
-    return None
+def classify_schedule(text):
+    match = re.search(r"\b(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\b", text)
+    return TYPE_MAP.get(match.group(1), "news") if match else "news"
 
+def collect_schedule(group, config, output):
+    now = datetime.now(JST)
+    months = [(now.year, now.month)]
+    next_month = 1 if now.month == 12 else now.month + 1
+    next_year = now.year + (1 if now.month == 12 else 0)
+    months.append((next_year, next_month))
+    added = 0
+    for year, month in months:
+        url = config["schedule"]
+        response = SESSION.get(url, params={"year": year, "month": month, "viewMode": "default"}, timeout=30)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        text = clean(soup.get_text(" ", strip=True))
+        page_month, page_year = page_month_year(text, response.url)
+        for anchor in soup.select('a[href*="/live_information/detail/"]'):
+            card, context = find_card(anchor, DATE_RE)
+            match = DATE_RE.search(context)
+            if not match:
+                continue
+            event_month, day = int(match.group(1)), int(match.group(2))
+            event_year = page_year + (1 if page_month == 12 and event_month == 1 else 0)
+            event_date = valid_date(event_year, event_month, day)
+            if not event_date:
+                continue
+            title = clean(anchor.get_text(" ", strip=True))
+            if not title:
+                continue
+            href = urljoin(config["site"], anchor.get("href", ""))
+            category = classify_schedule(context)
+            venue_match = re.search(r"(?:＠|@)\s*([^@＠]+)", title)
+            venue = clean(venue_match.group(1)) if venue_match else ""
+            output.append({
+                "date": event_date, "date_kind": "event", "group": group,
+                "type": category, "title": title, "detail": "",
+                "venue": venue, "url": href, "source": "OFFICIAL SCHEDULE"
+            })
+            added += 1
+    print(f"{group}: {added} schedule entries")
+    return added
 
-def main():
-    response = requests.get(SCHEDULE_URL, headers={
-        "User-Agent": "KAWAII-DAYS/1.0 (public fan schedule index)"
-    }, timeout=30)
+def classify_notice(title, href):
+    text = (title + " " + href).casefold()
+    if any(word in text for word in ["ticket", "チケット", "先行", "受付", "当日券", "抽選", "販売"]):
+        return "ticket"
+    if any(word in text for word in ["release", "リリース", "配信", "発売", "discography"]):
+        return "release"
+    if any(word in text for word in ["video", "movie", "mv", "youtube", "動画"]):
+        return "video"
+    return "news"
+
+def collect_homepage(group, config, output):
+    response = SESSION.get(config["site"], timeout=30)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
-    page_text = clean(soup.get_text(" ", strip=True))
-    month, year = get_month_year(page_text)
-    collected = {}
-
-    for anchor in soup.select('a[href*="/live_information/detail/"]'):
-        href = urljoin(BASE, anchor.get("href", ""))
-        card = anchor
-        for _ in range(3):
-            if card.parent:
-                card = card.parent
-        context = clean(card.get_text(" ", strip=True))
+    added = 0
+    seen = set()
+    for anchor in soup.select("a[href]"):
+        href = urljoin(config["site"], anchor.get("href", ""))
+        path = urlparse(href).path.casefold()
+        if not any(part in path for part in ["/information/", "/news/", "/topics/", "/discography/", "/video/"]):
+            continue
+        if "/live_information/" in path or href in seen:
+            continue
         title = clean(anchor.get_text(" ", strip=True))
-        combined = clean(context + " " + title)
-        event_date = parse_date(combined, month, year)
-        if not event_date:
+        if not title or len(title) < 3:
             continue
-
-        category = re.search(r"\b(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\b", combined)
-        event_type = TYPE_MAP.get(category.group(1), "news") if category else "news"
-        matched_groups = [group for group in GROUPS if group.casefold() in combined.casefold()]
-        if not matched_groups:
+        seen.add(href)
+        card, context = find_card(anchor, FULL_DATE_RE)
+        date_match = FULL_DATE_RE.search(context)
+        if not date_match:
             continue
+        date = valid_date(*date_match.groups())
+        if not date:
+            continue
+        kind = classify_notice(title, href)
+        output.append({
+            "date": date, "date_kind": "announcement", "group": group,
+            "type": kind, "title": title,
+            "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+            "venue": "", "url": href, "source": "OFFICIAL WEBSITE"
+        })
+        added += 1
+    print(f"{group}: {added} homepage notices")
+    return added
 
-        display_title = re.sub(
-            r"^.*?\[[A-Z]{3}\]\s*(?:LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)?\s*",
-            "", title
-        ).strip(" ·|")
-        if not display_title:
-            display_title = title or "공식 일정"
-        venue_match = re.search(r"(?:＠|@)\s*([^@＠]+)", display_title)
-        venue = clean(venue_match.group(1)) if venue_match else ""
+def discover_channel_id(handle):
+    response = SESSION.get("https://www.youtube.com/@" + handle, timeout=30)
+    response.raise_for_status()
+    match = re.search(r'"channelId"\s*:\s*"(UC[\w-]{20,})"', response.text)
+    if not match:
+        match = re.search(r'<meta itemprop="channelId" content="(UC[\w-]+)"', response.text)
+    return match.group(1) if match else None
 
-        for group in matched_groups:
-            collected[f"{href}|{group}"] = {
-                "date": event_date, "group": group, "type": event_type,
-                "title": display_title, "detail": "", "venue": venue,
-                "url": href, "source": "KAWAII LAB. OFFICIAL"
-            }
+def collect_youtube(group, handle, output):
+    channel_id = discover_channel_id(handle)
+    if not channel_id:
+        print(f"{group}: YouTube channel ID not found")
+        return 0
+    feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+    response = SESSION.get(feed_url, timeout=30)
+    response.raise_for_status()
+    root = ET.fromstring(response.content)
+    ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    added = 0
+    for entry in root.findall("atom:entry", ns):
+        title_node = entry.find("atom:title", ns)
+        link_node = entry.find("atom:link", ns)
+        published_node = entry.find("atom:published", ns)
+        if title_node is None or link_node is None or published_node is None:
+            continue
+        try:
+            published = datetime.fromisoformat(published_node.text.replace("Z", "+00:00")).astimezone(JST).date().isoformat()
+        except Exception:
+            continue
+        output.append({
+            "date": published, "date_kind": "published", "group": group,
+            "type": "video", "title": clean(title_node.text),
+            "detail": "공식 YouTube 채널 공개 영상",
+            "venue": "", "url": link_node.get("href", ""),
+            "source": "OFFICIAL YOUTUBE"
+        })
+        added += 1
+    print(f"{group}: {added} YouTube uploads")
+    return added
 
-    output = {
+def main():
+    collected = []
+    failures = []
+    for group, config in GROUPS.items():
+        for label, collector in [
+            ("schedule", lambda: collect_schedule(group, config, collected)),
+            ("homepage", lambda: collect_homepage(group, config, collected)),
+            ("youtube", lambda: collect_youtube(group, config["youtube"], collected)),
+        ]:
+            try:
+                collector()
+            except Exception as exc:
+                failures.append(f"{group} {label}: {exc}")
+                print(f"WARNING {group} {label}: {exc}")
+
+    # Keep the newest duplicate for the same group and official URL.
+    unique = {}
+    for item in collected:
+        key = (item["group"], item["url"], item["type"])
+        unique[key] = item
+    events = sorted(unique.values(), key=lambda item: (item["date"], item["group"], item["title"]))
+    if not events:
+        raise RuntimeError("No official items collected; refusing to overwrite events.json.")
+    payload = {
         "updated_at": datetime.now(JST).isoformat(timespec="seconds"),
-        "source": SCHEDULE_URL,
-        "events": sorted(collected.values(), key=lambda item: (item["date"], item["group"], item["title"]))
+        "sources": {
+            "schedules": "Five individual KAWAII LAB. official schedule pages",
+            "notices": "Five individual KAWAII LAB. official websites",
+            "videos": "Official YouTube channel RSS feeds",
+        },
+        "collection_warnings": failures,
+        "events": events,
     }
-    path = Path("data/events.json")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Collected {len(output['events'])} official schedule entries.")
-
+    Path("data").mkdir(exist_ok=True)
+    Path("data/events.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved {len(events)} unique official items; {len(failures)} source warnings.")
 
 if __name__ == "__main__":
     main()
