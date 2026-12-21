@@ -123,7 +123,7 @@ async function extractTicketFromOfficialAnnouncements(detail$, detailUrl) {
 // A ticket URL is attached only when the announcement itself matches both the
 // event title and the scheduled date; otherwise we leave the ticket URL empty.
 function normalizeMatchText(value) {
-  return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\\s　・･「」『』【】［］()（）［］［］.,，。:：!！?？〜～‐–—_]/g, "");
+  return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\s　・･「」『』【】［］()（）［］［］.,，。:：!！?？〜～‐–—_]/g, "");
 }
 function dateVariants(isoDate) {
   const [y,m,d] = isoDate.split("-").map(Number);
