@@ -16,26 +16,31 @@ GROUPS = {
         "site": "https://fruitszipper.asobisystem.com/",
         "schedule": "https://fruitszipper.asobisystem.com/live_information/schedule/list/",
         "youtube": "fruitszipper3040",
+        "youtube_id": "UCQG8tNnV4hKetLhMb4MopHQ",
     },
     "CANDY TUNE": {
         "site": "https://candytune.asobisystem.com/",
         "schedule": "https://candytune.asobisystem.com/live_information/schedule/list/",
         "youtube": "candy_tune",
+        "youtube_id": "UCU0PgOXf0lxzVxN2TLzMJkw",
     },
     "SWEET STEADY": {
         "site": "https://sweetsteady.asobisystem.com/",
         "schedule": "https://sweetsteady.asobisystem.com/live_information/schedule/list/",
-        "youtube": "sweet_steady_",
+        "youtube": "SWEET_STEADY",
+        "youtube_id": "UC5s_kUbxX3P1q6lmDgygD-w",
     },
     "CUTIE STREET": {
         "site": "https://cutiestreet.asobisystem.com/",
         "schedule": "https://cutiestreet.asobisystem.com/live_information/schedule/list/",
         "youtube": "cutie_street",
+        "youtube_id": "UCEz-AFAg3EUKsxraad1puQA",
     },
     "MORE STAR": {
         "site": "https://morestar.asobisystem.com/",
         "schedule": "https://morestar.asobisystem.com/live_information/schedule/list/",
         "youtube": "MORE_STAR1212",
+        "youtube_id": "UCBkLxz038AbxBA8CMw6o9oA",
     },
 }
 SESSION = requests.Session()
@@ -172,8 +177,10 @@ def discover_channel_id(handle):
         match = re.search(r'<meta itemprop="channelId" content="(UC[\w-]+)"', response.text)
     return match.group(1) if match else None
 
-def collect_youtube(group, handle, output):
-    channel_id = discover_channel_id(handle)
+def collect_youtube(group, config, output):
+    # Prefer verified channel IDs because YouTube may omit channel metadata
+    # from HTML responses served to automated runners.
+    channel_id = config.get("youtube_id") or discover_channel_id(config["youtube"])
     if not channel_id:
         print(f"{group}: YouTube channel ID not found")
         return 0
@@ -228,7 +235,7 @@ def main():
                 ("homepage", lambda g=group, c=config: collect_homepage(g, c, collected)),
             ])
         if mode in ("youtube", "all"):
-            tasks.append(("youtube", lambda g=group, h=config["youtube"]: collect_youtube(g, h, collected)))
+            tasks.append(("youtube", lambda g=group, c=config: collect_youtube(g, c, collected)))
         for label, collector in tasks:
             try:
                 collector()
