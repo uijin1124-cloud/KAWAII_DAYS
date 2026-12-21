@@ -81,8 +81,25 @@ def find_card(anchor, pattern):
     return anchor, clean(anchor.get_text(" ", strip=True))
 
 def classify_schedule(text):
-    match = re.search(r"\b(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\b", text)
-    return TYPE_MAP.get(match.group(1), "news") if match else "news"
+    value = text.casefold()
+    if any(word in value for word in ["グッズ", "goods", "物販", "オンラインストア", "受注販売"]):
+        return "goods"
+    if any(word in value for word in ["オンライン特典会", "オンラインお話し会", "オンラインサイン会",
+                                      "オンラインミート", "オンラインミーグリ", "withlive", "talkport"]):
+        return "online_event"
+    if any(word in value for word in ["テレビ", "tv", "ラジオ", "radio", "放送", "番組", "雑誌"]):
+        return "broadcast"
+    if any(word in value for word in ["新曲", "楽曲", "リリース", "配信開始", "アルバム", "シングル", "音源"]):
+        return "release"
+    if any(word in value for word in ["特典会", "リリースイベント", "お渡し会", "握手会", "撮影会"]):
+        return "event"
+    if re.search(r"\\b(LIVE|チケット|先行受付|一般発売|当日券)\\b", value, re.I):
+        return "live"
+    if re.search(r"\\bEVENT\\b", value, re.I):
+        return "event"
+    if re.search(r"\\b(TV|RADIO|MAGAZINE|WEB)\\b", value, re.I):
+        return "broadcast"
+    return "news"
 
 def collect_schedule(group, config, output):
     now = datetime.now(JST)
