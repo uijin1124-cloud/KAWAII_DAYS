@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+/**
+ * KAWAII DAYS official data collector.
+ * Node.js + Cheerio. Each schedule entry is read from its own official anchor,
+ * so dates are never borrowed from a neighbouring card.
+ */
+import fs from "node:fs";
+import { load } from "cheerio";
+
+const JST = "Asia/Tokyo";
+const GROUPS = {
+  "FRUITS ZIPPER": { site:"https://fruitszipper.asobisystem.com/", schedule:"https://fruitszipper.asobisystem.com/live_information/schedule/list/", youtubeId:"UCQG8tNnV4hKetLhMb4MopHQ" },
+  "CANDY TUNE": { site:"https://candytune.asobisystem.com/", schedule:"https://candytune.asobisystem.com/live_information/schedule/list/", youtubeId:"UCU0PgOXf0lxzVxN2TLzMJkw" },
+  "SWEET STEADY": { site:"https://sweetsteady.asobisystem.com/", schedule:"https://sweetsteady.asobisystem.com/live_information/schedule/list/", youtubeId:"UC5s_kUbxX3P1q6lmDgygD-w" },
+  "CUTIE STREET": { site:"https://cutiestreet.asobisystem.com/", schedule:"https://cutiestreet.asobisystem.com/live_information/schedule/list/", youtubeId:"UCEz-AFAg3EUKsxraad1puQA" },
+  "MORE STAR": { site:"https://morestar.asobisystem.com/", schedule:"https://morestar.asobisystem.com/live_information/schedule/list/", youtubeId:"UCBkLxz038AbxBA8CMw6o9oA" }
+};
+const WEEKDAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const clean = s => String(s ?? "").replace(/\s+/g, " ").trim();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function get(url) {
+  const response = await fetch(url, {
+    headers: { "user-agent":"Mozilla/5.0 (compatible; KAWAII-DAYS/2.0; public fan schedule index)", "accept-language":"ja,en;q=0.8" },
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+  return await response.text();
+}
+function validDate(y,m,d) {
+  const date = new Date(Date.UTC(y,m-1,d));
+  if (date.getUTCFullYear()!==y || date.getUTCMonth()!==m-1 || date.getUTCDate()!==d) return null;
+  return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+function monthParts(date) { return {year:date.getFullYear(), month:date.getMonth()+1}; }
+function eventDateFromAnchor(text, requestedYear, requestedMonth) {
+  // Fan-visible date + weekday are present together in the official schedule link text.
+  const match = clean(text).match(/(?:^|\\s)(1[0-2]|0?[1-9])\\s+(3[01]|[12]?\\d)\\s+\\[([A-Z]{3})\\]/i);
+  if (!match) return null;
+  const month=Number(match[1]), day=Number(match[2]), weekday=match[3].toUpperCase();
+  let year=requestedYear;
+  if (requestedMonth===12 && month===1) year++;
+  if (requestedMonth===1 && month===12) year--;
+  const date=validDate(year,month,day);
+  if (!date || WEEKDAYS[new Date(date+"T00:00:00Z").getUTCDay()]!==weekday) {
+    console.warn(`DATE MISMATCH: anchor="${clean(text)}" requested=${requestedYear}-${requestedMonth}`);
+    return null;
+  }
+  return date;
+}
+function parseDetailDate(text, defaultYear) {
+  const value=clean(text);
+  const label=value.match(/(?:公演日|開催日|開催日時|日時|日程)\s*[:：]?\s*(.{0,140})/);
+  if (!label) return null;
+  const tail=label[1];
+  const patterns=[
+    /(?:(20\d{2})[./年-])?(1[0-2]|0?[1-9])[./月-](3[01]|[12]?\d)日?(?:\s*\[([A-Z]{3})\])?/i,
+    /(?:(20\d{2})年)?(1[0-2]|0?[1-9])月(3[01]|[12]?\d)日/i
+  ];
+  for (const re of patterns) {
+    const m=tail.match(re);
+    if (!m) continue;
+    const year=Number(m[1]||defaultYear), date=validDate(year,Number(m[2]),Number(m[3]));
+    if (!date) return null;
+    if (m[4] && WEEKDAYS[new Date(date+"T00:00:00Z").getUTCDay()]!==m[4].toUpperCase()) return null;
+    return date;
+  }
+  return null;
+}
+function classifySchedule(text) {
+  const v=text.toLocaleLowerCase();
+  if (["グッズ","goods","物販","オンラインストア","受注販売"].some(x=>v.includes(x))) return "goods";
+  if (["オンライン特典会","オンラインお話し会","オンラインサイン会","オンラインミート","オンラインミーグリ","withlive","talkport"].some(x=>v.includes(x))) return "event";
+  if (["テレビ","tv","ラジオ","radio","放送","番組","雑誌"].some(x=>v.includes(x))) return "broadcast";
+  if (["新曲","楽曲","リリース","配信開始","アルバム","シングル","音源"].some(x=>v.includes(x))) return "release";
+  if (["特典会","リリースイベント","お渡し会","握手会","撮影会"].some(x=>v.includes(x))) return "event";
+  if (/\b(LIVE|チケット|先行受付|一般発売|当日券)\b/i.test(v)) return "live";
+  if (/\bEVENT\b/i.test(v)) return "event";
+  if (/\b(TV|RADIO|MAGAZINE|WEB)\b/i.test(v)) return "broadcast";
+  return "news";
+}
+function classifyNotice(title, href, context="") {
+  const t=(title+" "+context+" "+href).toLocaleLowerCase();
+  if (["グッズ","goods","official store","オフィシャルストア","オンラインストア","受注販売","商品販売","物販"].some(x=>t.includes(x))) return "goods";
+  if (["オンライン特典会","オンラインお話し会","オンラインサイン会","オンラインミート","オンラインミーグリ","withlive","talkport","個別トーク","オンラインイベント"].some(x=>t.includes(x))) return "online_event";
+  if (["チケット","先行受付","一般発売","当日券","抽選受付","ライブ","公演","ツアー","live"].some(x=>t.includes(x))) return "live";
+  if (["テレビ","tv","ラジオ","radio","放送","出演情報","番組","生配信","web番組","雑誌"].some(x=>t.includes(x))) return "broadcast";
+  if (["新曲","楽曲","リリース","配信開始","アルバム","シングル","cd発売","音源","music video","mv公開"].some(x=>t.includes(x))) return "release";
+  if (["特典会","リリースイベント","お渡し会","握手会","撮影会","ミニライブ","イベント"].some(x=>t.includes(x))) return "event";
+  return "news";
+}
+async function collectSchedule(group, cfg, out) {
+  const now=new Date(new Date().toLocaleString("en-US",{timeZone:JST}));
+  const first=monthParts(now);
+  const nextDate=new Date(Date.UTC(first.year,first.month,1));
+  const months=[first,{year:nextDate.getUTCFullYear(),month:nextDate.getUTCMonth()+1}];
+  let added=0;
+  for (const requested of months) {
+    const url=new URL(cfg.schedule);
+    url.searchParams.set("year",String(requested.year));
+    url.searchParams.set("month",String(requested.month));
+    url.searchParams.set("viewMode","default");
+    const html=await get(url);
+    const $=load(html);
+    const anchors=$('a[href*="/live_information/detail/"]').toArray();
+    for (const el of anchors) {
+      const anchor=$(el), href=new URL(anchor.attr("href"),cfg.site).href;
+      // Crucial: take date and title from THIS link only, never from a parent/sibling card.
+      const anchorText=clean(anchor.text());
+      const date=eventDateFromAnchor(anchorText,requested.year,requested.month);
+      if (!date) { console.warn(`DATE SKIPPED ${group}: no valid date in schedule entry: ${href} | ${anchorText}`); continue; }
+      const title=anchorText.replace(/^\d{1,2}\s+\d{1,2}\s+\[[A-Z]{3}\]\s*/i,"").trim();
+      if (!title) { console.warn(`TITLE SKIPPED ${group}: ${href}`); continue; }
+      let detailText="", detailDate=null;
+      try {
+        const detailHtml=await get(href), detail$=load(detailHtml);
+        detailText=clean(detail$.root().text());
+        detailDate=parseDetailDate(detailText,requested.year);
+      } catch(e) { console.warn(`DETAIL CHECK ${group}: ${href}: ${e.message}`); }
+      if (detailDate && date!==detailDate) {
+        console.warn(`DATE CONFLICT ${group}: schedule=${date}, detail=${detailDate}; excluded ${href}`);
+        continue;
+      }
+      const venueMatch=title.match(/(?:＠|@)\s*([^@＠]+)/);
+      out.push({date,date_kind:"event",group,type:classifySchedule(title+" "+detailText),title,detail:"",venue:venueMatch?clean(venueMatch[1]):"",url:href,source:"OFFICIAL SCHEDULE",date_verification:detailDate?"schedule+detail":"schedule"});
+      added++;
+      await sleep(80);
+    }
+  }
+  console.log(`${group}: ${added} verified schedule entries`);
+  return added;
+}
+async function collectHomepage(group,cfg,out) {
+  const html=await get(cfg.site), $=load(html), seen=new Set(); let added=0;
+  $('a[href]').each((_,el)=>{
+    const a=$(el), href=new URL(a.attr("href"),cfg.site).href, path=new URL(href).pathname.toLowerCase();
+    if (!["/information/","/news/","/topics/","/discography/","/video/"].some(x=>path.includes(x)) || path.includes("/live_information/") || seen.has(href)) return;
+    const title=clean(a.text()); if (title.length<3) return;
+    seen.add(href);
+    let node=a, context="";
+    for(let i=0;i<5&&node.length;i++,node=node.parent()){
+      context=clean(node.text());
+      if(/20\d{2}[./年-](?:1[0-2]|0?[1-9])[./月-](?:3[01]|[12]?\d)/.test(context)) break;
+    }
+    const m=context.match(/(20\d{2})[./年-](1[0-2]|0?[1-9])[./月-](3[01]|[12]?\d)/);
+    if(!m) return;
+    const date=validDate(+m[1],+m[2],+m[3]); if(!date) return;
+    out.push({date,date_kind:"announcement",group,type:classifyNotice(title,href,context),title,detail:"공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",venue:"",url:href,source:"OFFICIAL WEBSITE"});
+    added++;
+  });
+  console.log(`${group}: ${added} homepage notices`);
+  return added;
+}
+async function collectYoutube(group,cfg,out) {
+  const xml=await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${cfg.youtubeId}`);
+  const $=load(xml,{xmlMode:true}); let added=0;
+  $("entry").each((_,el)=>{
+    const e=$(el), title=clean(e.find("title").first().text()), link=e.find("link").attr("href"), published=e.find("published").first().text();
+    if(!title||!link||!published) return;
+    const d=new Date(published); if(Number.isNaN(d.getTime())) return;
+    const date=new Intl.DateTimeFormat("en-CA",{timeZone:JST,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+    out.push({date,date_kind:"published",group,type:"video",title,detail:"공식 YouTube 채널 공개 영상",venue:"",url:link,source:"OFFICIAL YOUTUBE"});
+    added++;
+  });
+  console.log(`${group}: ${added} YouTube uploads`);
+  return added;
+}
+async function main() {
+  const mode=process.argv[2]||"all";
+  if(!["official","youtube","all"].includes(mode)) throw new Error("mode must be official, youtube, or all");
+  const path="data/events.json";
+  const previous=fs.existsSync(path)?JSON.parse(fs.readFileSync(path,"utf8")):{events:[]};
+  const collected=[], failures=[], failedGroups=new Set();
+  for(const [group,cfg] of Object.entries(GROUPS)) {
+    if(mode==="official"||mode==="all") {
+      const before=collected.length;
+      try { await collectSchedule(group,cfg,collected); await collectHomepage(group,cfg,collected); }
+      catch(e) { failedGroups.add(group); collected.splice(before); failures.push(`${group} official: ${e.message}`); console.error(`WARNING ${group} official: ${e.stack||e}`); }
+    }
+    if(mode==="youtube"||mode==="all") {
+      const before=collected.length;
+      try { await collectYoutube(group,cfg,collected); }
+      catch(e) { failedGroups.add(group); collected.splice(before); failures.push(`${group} youtube: ${e.message}`); console.error(`WARNING ${group} youtube: ${e.stack||e}`); }
+    }
+  }
+  let retained=[];
+  if(mode==="official") retained=previous.events.filter(e=>e.type==="video"||e.source==="OFFICIAL YOUTUBE"||failedGroups.has(e.group));
+  if(mode==="youtube") retained=previous.events.filter(e=>(e.type!=="video"&&e.source!=="OFFICIAL YOUTUBE")||failedGroups.has(e.group));
+  if(mode==="all") retained=previous.events.filter(e=>failedGroups.has(e.group));
+  const unique=new Map();
+  for(const item of [...retained,...collected]) unique.set([item.group,item.url,item.type].join("|"),item);
+  const events=[...unique.values()].sort((a,b)=>(a.date||"").localeCompare(b.date||"")||a.group.localeCompare(b.group)||a.title.localeCompare(b.title));
+  if(!collected.length || !events.length) throw new Error(`No fresh items collected in ${mode}; refusing to overwrite data.`);
+  const warnings=[...(mode==="official"? (previous.collection_warnings||[]).filter(x=>x.toLowerCase().includes("youtube")):mode==="youtube"?(previous.collection_warnings||[]).filter(x=>!x.toLowerCase().includes("youtube")):[]),...failures];
+  const now=new Date().toISOString();
+  const payload={updated_at:now,official_updated_at:mode==="youtube"?previous.official_updated_at:now,youtube_updated_at:mode==="official"?previous.youtube_updated_at:now,sources:{schedules:"Five individual KAWAII LAB. official schedule pages (JavaScript collector)",notices:"Five individual KAWAII LAB. official websites",videos:"Official YouTube channel RSS feeds"},collection_warnings:warnings,events};
+  fs.mkdirSync("data",{recursive:true});
+  const temp=path+".tmp"; fs.writeFileSync(temp,JSON.stringify(payload,null,2)+"\n");
+  JSON.parse(fs.readFileSync(temp,"utf8"));
+  fs.renameSync(temp,path);
+  console.log(`Mode=${mode}: saved ${events.length} unique items; ${failures.length} source warnings.`);
+}
+main().catch(e=>{console.error(e.stack||e);process.exit(1);});
