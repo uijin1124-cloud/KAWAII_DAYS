@@ -157,7 +157,7 @@ def collect_schedule(group, config, output):
 
             # Parse the date from the schedule card, including its weekday.
             schedule_date = None
-            date_match = DATE_RE.search(card_text) or DATE_RE.search(clean(anchor.get_text(" ", strip=True)))
+            date_match = DATE_RE.search(clean(anchor.get_text(" ", strip=True))) or DATE_RE.search(card_text)
             if date_match:
                 event_month, day = int(date_match.group(1)), int(date_match.group(2))
                 event_year = requested_year
