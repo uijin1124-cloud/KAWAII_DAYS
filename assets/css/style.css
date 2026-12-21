@@ -132,3 +132,21 @@ input, select { width:100%; min-height:42px; padding:0 13px; border:1px solid va
   .calendar-legend { gap:8px 10px; padding:12px 4px 3px; font-size:9px; }
   .selected-day-heading { margin-top:20px; }
 }
+
+
+/* Clear section order: YouTube → Calendar → Schedule */
+.video-section { padding:28px 0 30px; }
+.calendar-section { padding:24px 0 22px; }
+.schedule-section { padding:0 0 42px; }
+.schedule-details { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:#fff; }
+.schedule-details > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:17px 19px; cursor:pointer; list-style:none; }
+.schedule-details > summary::-webkit-details-marker { display:none; }
+.schedule-details > summary > span:first-child { display:grid; gap:3px; }
+.schedule-details summary small { color:var(--pink-dark); font-size:9px; font-weight:850; letter-spacing:.14em; }
+.schedule-details summary strong { font-size:19px; }
+.schedule-details summary em { color:var(--muted); font-size:11px; font-style:normal; }
+.schedule-toggle { flex:none; color:var(--pink-dark); font-size:11px; font-weight:750; }
+.schedule-toggle b { display:inline-grid; width:25px; height:25px; margin-left:5px; place-items:center; border-radius:50%; background:#fff0f6; font-size:16px; }
+.schedule-details[open] .schedule-toggle b { transform:rotate(45deg); }
+.schedule-details .schedule-list { padding:0 14px 14px; }
+@media(max-width:560px) { .video-section { padding-top:18px; } .schedule-details > summary { padding:14px; } }
