@@ -73,13 +73,13 @@ def parse_official_event_date(text, default_year):
     """Read an actual event date, preferably from the detail page's date field."""
     text = clean(text)
     weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
-    label = re.search(r"(?:公演日|開催日|開催日時|日時|日程)\\s*[:：]?\\s*(.{0,120})", text)
+    label = re.search(r"(?:公演日|開催日|開催日時|日時|日程)\s*[:：]?\s*(.{0,120})", text)
     if not label:
         return None
     tail = label.group(1)
     patterns = [
-        re.compile(r"(?:(20\\d{2})[./年-])?(1[0-2]|0?[1-9])[./月-](3[01]|[12]?\\d)日?(?:\\s*\\[([A-Z]{3})\\])?", re.I),
-        re.compile(r"(?:(20\\d{2})年)?(1[0-2]|0?[1-9])月(3[01]|[12]?\\d)日", re.I),
+        re.compile(r"(?:(20\d{2})[./年-])?(1[0-2]|0?[1-9])[./月-](3[01]|[12]?\d)日?(?:\s*\[([A-Z]{3})\])?", re.I),
+        re.compile(r"(?:(20\d{2})年)?(1[0-2]|0?[1-9])月(3[01]|[12]?\d)日", re.I),
     ]
     for pattern in patterns:
         match = pattern.search(tail)
@@ -117,11 +117,11 @@ def classify_schedule(text):
         return "release"
     if any(word in value for word in ["特典会", "リリースイベント", "お渡し会", "握手会", "撮影会"]):
         return "event"
-    if re.search(r"\b(LIVE|チケット|先行受付|一般発売|当日券)\\b", value, re.I):
+    if re.search(r"\b(LIVE|チケット|先行受付|一般発売|当日券)\b", value, re.I):
         return "live"
-    if re.search(r"\bEVENT\\b", value, re.I):
+    if re.search(r"\bEVENT\b", value, re.I):
         return "event"
-    if re.search(r"\b(TV|RADIO|MAGAZINE|WEB)\\b", value, re.I):
+    if re.search(r"\b(TV|RADIO|MAGAZINE|WEB)\b", value, re.I):
         return "broadcast"
     return "news"
 
@@ -181,7 +181,7 @@ def collect_schedule(group, config, output):
                 continue
 
             category = classify_schedule(title + " " + detail_text)
-            venue_match = re.search(r"(?:＠|@)\\s*([^@＠]+)", title)
+            venue_match = re.search(r"(?:＠|@)\s*([^@＠]+)", title)
             venue = clean(venue_match.group(1)) if venue_match else ""
             output.append({
                 "date": event_date, "date_kind": "event", "group": group,
