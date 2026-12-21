@@ -37,7 +37,7 @@ function eventOfficialLinks(event) {
   return event.url ? [{ group: event.group, url: event.url }] : [];
 }
 function getFilteredEvents() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
+  const query = (searchInput?.value || "").trim().toLocaleLowerCase();
   return events.filter(event => {
     if (event.type === "video" || event.date_kind !== "event") return false;
     if (!selectedGroups.has(event.group)) return false;
@@ -149,7 +149,7 @@ document.querySelector("#next-month").addEventListener("click", () => {
 document.querySelector("#today-button").addEventListener("click", () => {
   calendarYear=now.getFullYear(); calendarMonth=now.getMonth(); selectedDate=toISO(now); render();
 });
-searchInput.addEventListener("input", render);
+if (searchInput) searchInput.addEventListener("input", render);
 
 async function init() {
   renderGroupFilters();
