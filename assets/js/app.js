@@ -41,9 +41,10 @@ function render() {
   listRoot.innerHTML = visible.map(event => {
     const date = formatDate(event.date);
     if (!date) return "";
+    const dateLabel = event.date_kind === "announcement" ? "공지" : event.date_kind === "published" ? "공개" : date.month;
     const link = /^https:\/\//i.test(event.url || "") ? event.url : "";
     return `<article class="event-card">
-      <div class="event-date"><span class="event-month">${safeText(date.month)}</span><span class="event-day">${safeText(date.day)}</span><span class="event-weekday">${safeText(date.weekday)}</span></div>
+      <div class="event-date"><span class="event-month">${safeText(dateLabel)}</span><span class="event-day">${safeText(date.day)}</span><span class="event-weekday">${safeText(date.weekday)}</span></div>
       <div><div class="event-meta"><span class="group-name">${safeText(event.group)}</span><span class="type-label">${safeText(TYPE_LABELS[event.type] || "일정")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
       ${link ? `<a class="event-link" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">공식 정보 ↗</a>` : ""}
     </article>`;
