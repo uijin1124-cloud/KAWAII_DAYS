@@ -38,15 +38,15 @@ function formatDate(dateString) {
 function sharedEventKey(event) {
   // Merge only clearly identifiable KAWAII LAB. joint sessions.
   const raw = event.title || "";
-  if (!/KAWAII\\s*LAB\\./i.test(raw)) return "";
+  if (!/KAWAII\s*LAB\./i.test(raw)) return "";
   const title = raw
-    .replace(/^.*?KAWAII\\s*LAB\\./i, "KAWAII LAB.")
-    .replace(/\\bDAY\\s*[12]\\b/ig, "")
-    .replace(/\\bDAY[12]\\b/ig, "")
+    .replace(/^.*?KAWAII\s*LAB\./i, "KAWAII LAB.")
+    .replace(/\bDAY\s*[12]\b/ig, "")
+    .replace(/\bDAY[12]\b/ig, "")
     .replace(/[@＠].*$/, "")
-    .replace(/[「」『』【】《》［］\\[\\]（）()'"`]/g, " ")
+    .replace(/[「」『』【】《》［］\[\]（）()'"`]/g, " ")
     .replace(/[：:・,，。！!？?]/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .toLocaleLowerCase();
   return title ? `${event.date}|${title}` : "";
