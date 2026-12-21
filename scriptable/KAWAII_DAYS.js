@@ -58,7 +58,14 @@ function addEventRow(parent, event, compact=false) {
   meta.font = Font.systemFont(9);
   meta.textColor = MUTED;
   meta.lineLimit = 1;
-  row.url = event.url || "https://kawaii-days.github.io/";
+  if (event.ticket_url) {
+    const ticket = body.addText("티켓 예매 ↗");
+    ticket.font = Font.semiboldSystemFont(9);
+    ticket.textColor = PINK;
+    ticket.lineLimit = 1;
+    ticket.url = event.ticket_url;
+  }
+  row.url = event.url || "https://uijin1124-cloud.github.io/KAWAII_DAYS/";
 }
 function makeHeader(widget, subtitle) {
   const header = widget.addStack();
@@ -71,7 +78,7 @@ function makeHeader(widget, subtitle) {
   sub.font = Font.systemFont(9);
   sub.textColor = MUTED;
 }
-function makeWidget(events, size) {
+function makeWidget(events, size, updatedAt) {
   const w = new ListWidget();
   w.backgroundColor = BG;
   w.setPadding(13, 14, 12, 14);
@@ -95,6 +102,13 @@ function makeWidget(events, size) {
       const group = w.addText(next.group || "");
       group.font = Font.systemFont(10);
       group.textColor = MUTED;
+      if (next.ticket_url) {
+        w.addSpacer(4);
+        const ticket = w.addText("티켓 예매 바로가기 ↗");
+        ticket.font = Font.semiboldSystemFont(10);
+        ticket.textColor = PINK;
+        ticket.url = next.ticket_url;
+      }
       w.addSpacer();
       addText(w, "탭하여 공식 일정 보기 ↗", 9, MUTED);
       if (next.url) w.url = next.url;
@@ -118,9 +132,14 @@ function makeWidget(events, size) {
   updated.font = Font.systemFont(8);
   updated.textColor = MUTED;
   footer.addSpacer();
-  const count = footer.addText(`${events.length}건 표시`);
+  const count = footer.addText(`${Math.min(events.length, size === "large" ? 7 : 4)}건 표시`);
   count.font = Font.systemFont(8);
   count.textColor = MUTED;
+  if (updatedAt) {
+    const stamp = footer.addText(` · ${String(updatedAt).slice(5,16).replace("T"," ")}`);
+    stamp.font = Font.systemFont(8);
+    stamp.textColor = MUTED;
+  }
   return w;
 }
 
@@ -136,7 +155,7 @@ try {
     .filter(e => groups.includes(e.group))
     .filter(e => e.date >= today && parseLocalDate(e.date))
     .sort((a,b) => a.date.localeCompare(b.date) || String(a.group).localeCompare(String(b.group)) || String(a.title).localeCompare(String(b.title)));
-  widget = makeWidget(events, config.widgetFamily || "medium");
+  widget = makeWidget(events, config.widgetFamily || "medium", data.updated_at);
   widget.refreshAfterDate = new Date(Date.now() + 30 * 60 * 1000);
 } catch (error) {
   widget = new ListWidget();
