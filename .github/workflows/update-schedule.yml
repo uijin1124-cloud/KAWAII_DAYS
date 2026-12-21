@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 21 * * *" # 06:00 JST daily
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect_schedule.py"
+      - ".github/workflows/update-schedule.yml"
 
 permissions:
   contents: write
