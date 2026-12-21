@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T18:21:02.929Z",
-  "official_updated_at": "2026-12-21T18:06:52.704Z",
+  "updated_at": "2026-12-21T18:27:35.108Z",
+  "official_updated_at": "2026-12-21T18:27:35.108Z",
   "youtube_updated_at": "2026-12-21T18:21:02.929Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
@@ -113,7 +113,8 @@
       "venue": "広島グリーンアリーナ",
       "url": "https://cutiestreet.asobisystem.com/live_information/detail/42404",
       "source": "OFFICIAL SCHEDULE",
-      "date_verification": "schedule"
+      "date_verification": "schedule",
+      "ticket_url": "https://eplus.jp/hiroshima-continew/"
     },
     {
       "date": "2026-12-05",
@@ -221,7 +222,8 @@
       "venue": "",
       "url": "https://morestar.asobisystem.com/live_information/detail/47350",
       "source": "OFFICIAL SCHEDULE",
-      "date_verification": "schedule+detail"
+      "date_verification": "schedule+detail",
+      "ticket_url": "https://ticketdive.com/event/1210_ssuggoi_8th_lovez"
     },
     {
       "date": "2026-12-11",
@@ -281,7 +283,8 @@
       "venue": "",
       "url": "https://morestar.asobisystem.com/live_information/detail/45679",
       "source": "OFFICIAL SCHEDULE",
-      "date_verification": "schedule+detail"
+      "date_verification": "schedule+detail",
+      "ticket_url": "https://t.pia.jp/pia/event/event.do?eventCd=2631397"
     },
     {
       "date": "2026-12-12",
@@ -387,7 +390,8 @@
       "venue": "",
       "url": "https://morestar.asobisystem.com/live_information/detail/47281",
       "source": "OFFICIAL SCHEDULE",
-      "date_verification": "schedule+detail"
+      "date_verification": "schedule+detail",
+      "ticket_url": "https://t.pia.jp/pia/event/event.do?eventCd=2643345"
     },
     {
       "date": "2026-12-15",
@@ -1864,7 +1868,8 @@
       "venue": "",
       "url": "https://sweetsteady.asobisystem.com/live_information/detail/47118",
       "source": "OFFICIAL SCHEDULE",
-      "date_verification": "schedule+detail"
+      "date_verification": "schedule+detail",
+      "ticket_url": "https://w.pia.jp/t/charityconcert2027/"
     },
     {
       "date": "2027-01-23",
