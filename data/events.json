@@ -1683,7 +1683,8 @@
       "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule",
-      "ticket_url": "https://t.pia.jp/pia/event/event.do?eventCd=2643526"
+      "ticket_url": "https://t.pia.jp/pia/event/event.do?eventCd=2643526",
+      "ticket_label": "티켓 예매"
     },
     {
       "date": "2027-01-09",
@@ -1911,7 +1912,9 @@
       "venue": "SGCホール有明",
       "url": "https://cutiestreet.asobisystem.com/live_information/detail/46962",
       "source": "OFFICIAL SCHEDULE",
-      "date_verification": "schedule+detail"
+      "date_verification": "schedule+detail",
+      "ticket_url": "https://www.red-hot.ne.jp/play/detail.php?pid=py28909",
+      "ticket_label": "티켓 판매 안내"
     },
     {
       "date": "2027-01-30",
