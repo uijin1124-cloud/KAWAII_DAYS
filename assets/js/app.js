@@ -91,7 +91,7 @@ function renderCalendar() {
 function renderVideoRecommendations() {
   const root = document.querySelector("#video-recommendations");
   if (!root) return;
-  const query = searchInput.value.trim().toLocaleLowerCase();
+  const query = (searchInput?.value || "").trim().toLocaleLowerCase();
   const videos = events.filter(event => {
     if (event.type !== "video" || !GROUPS.includes(event.group)) return false;
     if (!selectedGroups.has(event.group)) return false;
