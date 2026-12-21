@@ -141,49 +141,61 @@ def collect_schedule(group, config, output):
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
         for anchor in soup.select('a[href*="/live_information/detail/"]'):
-            title = clean(anchor.get_text(" ", strip=True))
             href = urljoin(config["site"], anchor.get("href", ""))
-            if not href or not title:
+            if not href:
                 continue
 
-            # The official detail page is authoritative. Never take a date
-            # from the surrounding card, which may be its publication date.
-            event_date = None
+            # The official monthly schedule card is the primary source:
+            # its date is the date shown to fans for this event.
+            card, card_text = find_card(anchor, DATE_RE)
+            title = clean(anchor.get_text(" ", strip=True))
+            if not title or title.casefold() in {"view more", "more", "詳細はこちら", "詳しくはこちら"}:
+                title = DATE_RE.sub("", card_text, count=1)
+                title = re.sub(r"^\\s*(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\\s+", "", title, flags=re.I)
+                title = re.sub(r"\\bVIEW MORE\\b", "", title, flags=re.I)
+                title = clean(title)
+
+            # Parse the date from the schedule card, including its weekday.
+            schedule_date = None
+            date_match = DATE_RE.search(card_text) or DATE_RE.search(clean(anchor.get_text(" ", strip=True)))
+            if date_match:
+                event_month, day = int(date_match.group(1)), int(date_match.group(2))
+                event_year = requested_year
+                if requested_month == 12 and event_month == 1:
+                    event_year += 1
+                elif requested_month == 1 and event_month == 12:
+                    event_year -= 1
+                candidate = valid_date(event_year, event_month, day)
+                weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+                if candidate and weekdays[datetime.fromisoformat(candidate).weekday()] == date_match.group(3):
+                    schedule_date = candidate
+                else:
+                    print(f"DATE MISMATCH {group}: schedule card {date_match.group(0)} in {href}")
+
+            # Compare the card date against the event's own detail page.
+            detail_date = None
             detail_text = ""
             try:
                 detail_response = SESSION.get(href, timeout=25)
                 detail_response.raise_for_status()
                 detail_soup = BeautifulSoup(detail_response.text, "html.parser")
                 detail_text = clean(detail_soup.get_text(" ", strip=True))
-                event_date = parse_official_event_date(detail_text, requested_year)
+                detail_date = parse_official_event_date(detail_text, requested_year)
             except Exception as exc:
-                print(f"DATE CHECK {group}: detail unavailable for {href}: {exc}")
+                print(f"DETAIL CHECK {group}: detail unavailable for {href}: {exc}")
 
-            # The schedule-list card itself contains the official event date.
-            # Some detail pages expose a different date layout (or omit the
-            # date label from static HTML), and the link text may be empty.
-            # Read the nearest card containing the schedule date, not the
-            # homepage/news publication date.
-            if not event_date:
-                card, card_text = find_card(anchor, DATE_RE)
-                date_match = DATE_RE.search(title) or DATE_RE.search(card_text)
-                if date_match:
-                    event_month, day = int(date_match.group(1)), int(date_match.group(2))
-                    event_year = requested_year
-                    if requested_month == 12 and event_month == 1:
-                        event_year += 1
-                    elif requested_month == 1 and event_month == 12:
-                        event_year -= 1
-                    candidate = valid_date(event_year, event_month, day)
-                    weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
-                    if candidate and weekdays[datetime.fromisoformat(candidate).weekday()] == date_match.group(3):
-                        event_date = candidate
-                    else:
-                        print(f"DATE MISMATCH {group}: {date_match.group(0)} in {href}")
+            if schedule_date and detail_date and schedule_date != detail_date:
+                print(f"DATE CONFLICT {group}: schedule={schedule_date}, detail={detail_date}; excluded: {href}")
+                continue
 
-            # No verified date means no calendar entry. Never guess.
+            # The monthly schedule card is primary. If its date is absent,
+            # accept only an explicitly labeled event date from the detail page.
+            event_date = schedule_date or detail_date
             if not event_date:
-                print(f"DATE SKIPPED {group}: no verified event date: {href}")
+                print(f"DATE SKIPPED {group}: no verified schedule/detail date: {href}")
+                continue
+            if not title:
+                print(f"TITLE SKIPPED {group}: no usable title: {href}")
                 continue
 
             category = classify_schedule(title + " " + detail_text)
@@ -192,7 +204,7 @@ def collect_schedule(group, config, output):
             output.append({
                 "date": event_date, "date_kind": "event", "group": group,
                 "type": category, "title": title, "detail": "",
-                "venue": venue, "url": href, "source": "OFFICIAL SCHEDULE"
+                "venue": venue, "url": href, "source": "OFFICIAL SCHEDULE",\n                "date_verification": "schedule+detail" if schedule_date and detail_date else ("schedule" if schedule_date else "detail")
             })
             added += 1
     print(f"{group}: {added} verified schedule entries")
