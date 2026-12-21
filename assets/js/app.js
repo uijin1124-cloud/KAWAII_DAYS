@@ -1,5 +1,4 @@
 const GROUPS = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"];
-const TYPE_LABELS = { goods: "굿즈", live: "공연(티켓)", ticket: "공연(티켓)", broadcast: "방송", release: "신곡", event: "이벤트", news: "기타", video: "영상" };
 let events = [];
 let selectedGroups = new Set(GROUPS);
 const now = new Date();
@@ -11,7 +10,6 @@ const filterRoot = document.querySelector("#group-filters");
 const listRoot = document.querySelector("#schedule-list");
 const countRoot = document.querySelector("#result-count");
 const searchInput = document.querySelector("#search-input");
-const typeFilter = document.querySelector("#type-filter");
 const calendarRoot = document.querySelector("#calendar-grid");
 const monthLabel = document.querySelector("#calendar-month");
 const selectedDayLabel = document.querySelector("#selected-day-label");
@@ -35,80 +33,17 @@ function formatDate(dateString) {
   if (Number.isNaN(date.getTime())) return null;
   return { month: date.toLocaleDateString("ko-KR", { month:"long", timeZone:"Asia/Seoul" }), day: date.toLocaleDateString("ko-KR", { day:"numeric", timeZone:"Asia/Seoul" }), weekday: date.toLocaleDateString("ko-KR", { weekday:"short", timeZone:"Asia/Seoul" }) };
 }
-function sharedEventKey(event) {
-  // Normalize the common tour title while ignoring group-specific venue/day suffixes.
-  const raw = event.title || "";
-  if (!/KAWAII\s*LAB\./i.test(raw)) return "";
-  const normalized = raw
-    .replace(/^.*?KAWAII\s*LAB\./i, "KAWAII LAB.")
-    .replace(/\([^)]*\)|（[^）]*）/g, " ")
-    .replace(/[@＠].*$/, "")
-    .replace(/\bDAY\s*[１２12]\b/ig, "")
-    .replace(/\bDAY[１２12]\b/ig, "")
-    .replace(/宮城公演|宮城セキスイハイムスーパーアリーナ|セキスイハイムスーパーアリーナ/g, " ")
-    .replace(/[「」『』【】《》［］\[\]（）()'"`]/g, " ")
-    .replace(/[：:・,，。！!？?]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLocaleLowerCase();
-  // These listings all refer to the same official tour, despite different suffixes.
-  if (/kawaii lab\.\s*5th anniversary tour/i.test(normalized)) {
-    return `${event.date}|kawaii lab. 5th anniversary tour`;
-  }
-  return normalized ? `${event.date}|${normalized}` : "";
-}
 function eventOfficialLinks(event) {
-  if (Array.isArray(event.officialLinks) && event.officialLinks.length) return event.officialLinks;
   return event.url ? [{ group: event.group, url: event.url }] : [];
 }
 function getFilteredEvents() {
   const query = searchInput.value.trim().toLocaleLowerCase();
-  const type = typeFilter.value;
-  const filtered = events.filter(event => {
+  return events.filter(event => {
     if (event.type === "video" || event.date_kind !== "event") return false;
-    const eventGroups = Array.isArray(event.groups) ? event.groups : [event.group];
-    if (type !== "all" && event.type !== type && !(type === "live" && event.type === "ticket")) return false;
-    const haystack = [event.title, ...eventGroups, event.detail, event.venue].join(" ").toLocaleLowerCase();
+    if (!selectedGroups.has(event.group)) return false;
+    const haystack = [event.title, event.group, event.detail, event.venue].join(" ").toLocaleLowerCase();
     return !query || haystack.includes(query);
-  });
-  const unique = new Map();
-  for (const event of filtered) {
-    const eventGroups = Array.isArray(event.groups) ? event.groups : [event.group];
-    const links = eventOfficialLinks(event);
-    const key = sharedEventKey(event);
-    if (!key) {
-      unique.set(`single:${event.url || event.group + event.date + event.title}`, {
-        ...event,
-        groups: eventGroups,
-        officialLinks: links
-      });
-      continue;
-    }
-    const existing = unique.get(key);
-    if (!existing) {
-      unique.set(key, {
-        ...event,
-        groups: [...eventGroups],
-        officialLinks: [...links]
-      });
-    } else {
-      const mergedGroups = new Set([...existing.groups, ...eventGroups]);
-      existing.groups = GROUPS.filter(group => mergedGroups.has(group));
-      const linkKeys = new Set(existing.officialLinks.map(item => `${item.group}|${item.url}`));
-      for (const item of links) {
-        const linkKey = `${item.group}|${item.url}`;
-        if (!linkKeys.has(linkKey)) {
-          existing.officialLinks.push(item);
-          linkKeys.add(linkKey);
-        }
-      }
-      if (!existing.venue && event.venue) existing.venue = event.venue;
-      if ((event.title || "").length > (existing.title || "").length) existing.title = event.title;
-    }
-  }
-  return [...unique.values()]
-    .filter(event => (event.groups || [event.group]).some(group => selectedGroups.has(group)))
-    .sort((a,b) => a.date.localeCompare(b.date) || (a.groups?.[0] || "").localeCompare(b.groups?.[0] || ""));
+  }).sort((a,b) => a.date.localeCompare(b.date) || a.group.localeCompare(b.group) || (a.title || "").localeCompare(b.title || ""));
 }
 function renderCalendar() {
   const visible = getFilteredEvents();
@@ -127,7 +62,7 @@ function renderCalendar() {
     const iso = toISO(date);
     const dayEvents = visible.filter(event => event.date === iso);
     const classes = ["calendar-day", outside ? "outside" : "", iso === selectedDate ? "selected" : "", iso === toISO(now) ? "today" : ""].filter(Boolean).join(" ");
-    const markers = dayEvents.slice(0,3).map(event => `<i class="calendar-dot type-${safeText(event.type)}"></i>`).join("");
+    const markers = dayEvents.slice(0,3).map(() => '<i class="calendar-dot"></i>').join("");
     cells.push(`<button class="${classes}" data-date="${iso}" aria-label="${iso}, 일정 ${dayEvents.length}개">
       <span class="calendar-number">${date.getDate()}</span>
       <span class="calendar-markers">${markers}</span>
@@ -147,8 +82,8 @@ function renderCalendar() {
     const links = eventOfficialLinks(event).filter(item => /^https:\/\//i.test(item.url || ""));
     const linkMarkup = links.map(item => `<a class="event-link" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">${safeText(item.group)} 공식 ↗</a>`).join("");
     return `<article class="event-card">
-      <div class="event-date"><span class="event-month">${safeText(TYPE_LABELS[event.type] || "일정")}</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
-      <div><div class="event-meta"><span class="group-name">${safeText((event.groups || [event.group]).join(" · "))}</span><span class="type-label type-${safeText(event.type)}">${safeText(TYPE_LABELS[event.type] || "기타")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
+      <div class="event-date"><span class="event-month">일정</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
+      <div><div class="event-meta"><span class="group-name">${safeText(event.group)}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
       <div class="event-links">${linkMarkup}</div>
     </article>`;
   }).join("");
@@ -215,7 +150,6 @@ document.querySelector("#today-button").addEventListener("click", () => {
   calendarYear=now.getFullYear(); calendarMonth=now.getMonth(); selectedDate=toISO(now); render();
 });
 searchInput.addEventListener("input", render);
-typeFilter.addEventListener("change", render);
 
 async function init() {
   renderGroupFilters();
