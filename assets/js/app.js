@@ -15,6 +15,7 @@ const typeFilter = document.querySelector("#type-filter");
 const calendarRoot = document.querySelector("#calendar-grid");
 const monthLabel = document.querySelector("#calendar-month");
 const selectedDayLabel = document.querySelector("#selected-day-label");
+const scheduleDetails = document.querySelector("#schedule-details");
 
 function toISO(date) {
   return [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
@@ -124,6 +125,7 @@ calendarRoot.addEventListener("click", event => {
   const button = event.target.closest("button[data-date]");
   if (!button) return;
   selectedDate = button.dataset.date;
+  scheduleDetails.open = true;
   const date = new Date(`${selectedDate}T12:00:00`);
   calendarYear = date.getFullYear();
   calendarMonth = date.getMonth();
