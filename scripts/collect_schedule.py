@@ -159,12 +159,16 @@ def collect_schedule(group, config, output):
             except Exception as exc:
                 print(f"DATE CHECK {group}: detail unavailable for {href}: {exc}")
 
-            # Fallback only to a date written in this item's own title,
-            # and require its weekday to agree with the calendar.
+            # The schedule-list card itself contains the official event date.
+            # Some detail pages expose a different date layout (or omit the
+            # date label from static HTML), and the link text may be empty.
+            # Read the nearest card containing the schedule date, not the
+            # homepage/news publication date.
             if not event_date:
-                title_match = DATE_RE.search(title)
-                if title_match:
-                    event_month, day = int(title_match.group(1)), int(title_match.group(2))
+                card, card_text = find_card(anchor, DATE_RE)
+                date_match = DATE_RE.search(title) or DATE_RE.search(card_text)
+                if date_match:
+                    event_month, day = int(date_match.group(1)), int(date_match.group(2))
                     event_year = requested_year
                     if requested_month == 12 and event_month == 1:
                         event_year += 1
@@ -172,8 +176,10 @@ def collect_schedule(group, config, output):
                         event_year -= 1
                     candidate = valid_date(event_year, event_month, day)
                     weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
-                    if candidate and weekdays[datetime.fromisoformat(candidate).weekday()] == title_match.group(3):
+                    if candidate and weekdays[datetime.fromisoformat(candidate).weekday()] == date_match.group(3):
                         event_date = candidate
+                    else:
+                        print(f"DATE MISMATCH {group}: {date_match.group(0)} in {href}")
 
             # No verified date means no calendar entry. Never guess.
             if not event_date:
