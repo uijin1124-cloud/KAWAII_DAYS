@@ -23,10 +23,46 @@ function formatDate(dateString) {
   if (Number.isNaN(date.getTime())) return null;
   return { month: date.toLocaleDateString("ja-JP", { month:"short", timeZone:"Asia/Tokyo" }), day: date.toLocaleDateString("ja-JP", { day:"2-digit", timeZone:"Asia/Tokyo" }), weekday: date.toLocaleDateString("ja-JP", { weekday:"short", timeZone:"Asia/Tokyo" }) };
 }
+function renderVideoRecommendations(query = "") {
+  const root = document.querySelector("#video-recommendations");
+  if (!root) return;
+  const videos = events.filter(event => {
+    if (event.type !== "video" || !GROUPS.includes(event.group)) return false;
+    if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
+    const haystack = [event.title, event.group].join(" ").toLocaleLowerCase();
+    return !query || haystack.includes(query);
+  }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
+  if (!videos.length) {
+    root.innerHTML = '<div class="empty-state">새로운 추천 영상이 아직 없어요 ♡</div>';
+    return;
+  }
+
+  root.innerHTML = videos.map(video => {
+    const url = /^https:\/\//i.test(video.url || "") ? video.url : "";
+    const idMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
+    const thumbnail = idMatch ? `https://i.ytimg.com/vi/${idMatch[1]}/hqdefault.jpg` : "";
+    const date = safeText(video.date || "");
+    return `<a class="video-card" href="${safeText(url)}" target="_blank" rel="noopener noreferrer">
+      <div class="video-thumb">
+        ${thumbnail ? `<img src="${thumbnail}" alt="" loading="lazy">` : '<span class="video-placeholder">▶</span>'}
+        <span class="play-mark">▶</span>
+      </div>
+      <div class="video-info">
+        <span class="video-group">${safeText(video.group)} · ${date}</span>
+        <h3>${safeText(video.title)}</h3>
+        <span class="video-open">YouTube에서 보기 ↗</span>
+      </div>
+    </a>`;
+  }).join("");
+}
+
 function render() {
   const query = searchInput.value.trim().toLocaleLowerCase();
+  renderVideoRecommendations(query);
   const type = typeFilter.value;
   const visible = events.filter(event => {
+    if (event.type === "video") return false;
     if (!GROUPS.includes(event.group)) return false;
     if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
     if (type !== "all" && event.type !== type) return false;
