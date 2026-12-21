@@ -63,7 +63,7 @@ function addEventRow(parent, event, compact=false) {
   title.textColor = INK;
   title.lineLimit = 1;
   title.minimumScaleFactor = 0.75;
-  const meta = body.addText(GROUP_SHORT[event.group] || event.group || "");
+  const meta = body.addText(event.group || "");
   meta.font = Font.systemFont(9);
   meta.textColor = MUTED;
   meta.lineLimit = 1;
@@ -108,7 +108,7 @@ function makeWidget(events, size, updatedAt) {
       title.font = Font.semiboldSystemFont(13);
       title.textColor = INK;
       title.lineLimit = 3;
-      const group = w.addText(GROUP_SHORT[next.group] || next.group || "");
+      const group = w.addText(next.group || "");
       group.font = Font.systemFont(10);
       group.textColor = MUTED;
       if (next.ticket_url) {
