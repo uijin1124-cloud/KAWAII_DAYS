@@ -77,7 +77,7 @@ function extractTicketUrl($, baseUrl) {
     if (url.protocol !== "https:") return;
     const host = url.hostname.toLowerCase();
     const label = clean(a.text() + " " + a.attr("aria-label") + " " + a.attr("title")).toLowerCase();
-    const ticketHost = /(ticket\.pia\.jp|t\.pia\.jp|eplus\.jp|l-tike\.com|lawson\.co\.jp|ticketboard\.site|ticketpay\.jp|asobiticket2\.com|livepocket\.jp|zaiko\.io|peatix\.com|passmarket\.yahoo\.co\.jp)/i.test(host);
+    const ticketHost = /(ticket\.pia\.jp|t\.pia\.jp|eplus\.jp|l-tike\.com|lawson\.co\.jp|ticketboard\.site|ticketpay\.jp|asobiticket2\.com|livepocket\.jp|zaiko\.io|peatix\.com|passmarket\.yahoo\.co\.jp|red-hot\.ne\.jp|hotstuff-ticket\.com|kyodotokyo\.com|diskgarage\.com|rakuten-tickets\.com|ticket\.rakuten\.co\.jp|cnplayguide\.com|pia\.jp)/i.test(host);
     const ticketPath = /ticket|\bentry\b|\bapply\b|\breserv/i.test(url.pathname + url.search);
     const ticketLabel = /チケット|ticket|申込|申し込み|購入|受付|プレイガイド|予約/i.test(label);
     if (ticketHost || (ticketLabel && (host !== new URL(baseUrl).hostname || ticketPath))) {
@@ -86,6 +86,38 @@ function extractTicketUrl($, baseUrl) {
   });
   candidates.sort((a,b) => b.score-a.score);
   return candidates[0]?.url || "";
+}
+
+// Some official schedule pages link to a separate official announcement where
+// the actual ticket vendor is listed. Follow only a small number of relevant
+// same-domain announcement links; never guess a vendor URL from event text.
+async function extractTicketFromOfficialAnnouncements(detail$, detailUrl) {
+  const origin = new URL(detailUrl).origin;
+  const candidates = [];
+  detail$('a[href]').each((_, el) => {
+    const a = detail$(el), raw = a.attr("href");
+    if (!raw) return;
+    let url;
+    try { url = new URL(raw, detailUrl); } catch { return; }
+    if (url.protocol !== "https:" || url.origin !== origin) return;
+    const path = url.pathname.toLowerCase();
+    const label = clean(a.text() + " " + a.attr("aria-label") + " " + a.attr("title"));
+    const relevant = /news|information|topics|notice|detail/.test(path) &&
+      /チケット|ticket|先行|一般発売|受付|販売|生誕|birthday|live|公演|詳細/i.test(label + " " + path);
+    if (relevant && url.href !== detailUrl) candidates.push(url.href);
+  });
+  for (const url of [...new Set(candidates)].slice(0, 4)) {
+    try {
+      const html = await get(url);
+      const $ = load(html);
+      const ticket = extractTicketUrl($, url);
+      if (ticket) return ticket;
+      await sleep(100);
+    } catch (e) {
+      console.warn(`TICKET ANNOUNCEMENT CHECK: ${url}: ${e.message}`);
+    }
+  }
+  return "";
 }
 function classifySchedule(text) {
   const v=text.toLocaleLowerCase();
@@ -137,6 +169,7 @@ async function collectSchedule(group, cfg, out) {
         detailText=clean(detail$.root().text());
         detailDate=parseDetailDate(detailText,requested.year);
         ticketUrl=extractTicketUrl(detail$,href);
+        if (!ticketUrl) ticketUrl=await extractTicketFromOfficialAnnouncements(detail$,href);
       } catch(e) { console.warn(`DETAIL CHECK ${group}: ${href}: ${e.message}`); }
       if (detailDate && date!==detailDate) {
         console.warn(`DATE CONFLICT ${group}: schedule=${date}, detail=${detailDate}; excluded ${href}`);
@@ -208,8 +241,20 @@ async function main() {
   if(mode==="official") retained=previous.events.filter(e=>e.type==="video"||e.source==="OFFICIAL YOUTUBE"||failedGroups.has(e.group));
   if(mode==="youtube") retained=previous.events.filter(e=>(e.type!=="video"&&e.source!=="OFFICIAL YOUTUBE")||failedGroups.has(e.group));
   if(mode==="all") retained=previous.events.filter(e=>failedGroups.has(e.group));
+  // Preserve verified/manual ticket links when a later official refresh cannot
+  // see the vendor link (for example, a ticket page not yet published).
+  const previousByKey = new Map(previous.events.map(item => [[item.group,item.url,item.type].join("|"),item]));
   const unique=new Map();
-  for(const item of [...retained,...collected]) unique.set([item.group,item.url,item.type].join("|"),item);
+  for(const raw of [...retained,...collected]) {
+    const key=[raw.group,raw.url,raw.type].join("|");
+    const old=previousByKey.get(key);
+    const item={...old,...raw};
+    if (!raw.ticket_url && old?.ticket_url) {
+      item.ticket_url=old.ticket_url;
+      if (!raw.ticket_label && old.ticket_label) item.ticket_label=old.ticket_label;
+    }
+    unique.set(key,item);
+  }
   const events=[...unique.values()].sort((a,b)=>(a.date||"").localeCompare(b.date||"")||a.group.localeCompare(b.group)||a.title.localeCompare(b.title));
   if(!collected.length || !events.length) throw new Error(`No fresh items collected in ${mode}; refusing to overwrite data.`);
   const warnings=[...(mode==="official"? (previous.collection_warnings||[]).filter(x=>x.toLowerCase().includes("youtube")):mode==="youtube"?(previous.collection_warnings||[]).filter(x=>!x.toLowerCase().includes("youtube")):[]),...failures];
