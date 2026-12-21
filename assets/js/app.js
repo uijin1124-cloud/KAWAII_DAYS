@@ -1,5 +1,5 @@
 const GROUPS = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"];
-const TYPE_LABELS = { live: "공연", broadcast: "방송", ticket: "티켓", release: "발매", video: "영상", news: "공지" };
+const TYPE_LABELS = { goods: "굿즈 판매", online_event: "온라인 특전회", live: "공연·티켓", ticket: "공연·티켓", broadcast: "방송·출연", release: "신곡·음반", event: "이벤트·특전", news: "기타 공식 소식", video: "영상" };
 let events = [];
 let selectedGroup = "all";
 
