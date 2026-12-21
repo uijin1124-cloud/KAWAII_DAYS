@@ -64,26 +64,26 @@ function eventOfficialLinks(event) {
 function getFilteredEvents() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const type = typeFilter.value;
-  const filtered = events.filter(event => {
-    if (event.type === "video" || event.date_kind !== "event") return false;
-    const eventGroups = Array.isArray(event.groups) ? event.groups : [event.group];
-    if (type !== "all" && event.type !== type && !(type === "live" && event.type === "ticket")) return false;
-    const haystack = [event.title, ...eventGroups, event.detail, event.venue].join(" ").toLocaleLowerCase();
-    return !query || haystack.includes(query);
-  });
+
+  // First merge shared events across all groups. Filtering beforehand could
+  // hide some groups' official links when their source records use different types.
+  const candidates = events.filter(event => event.type !== "video" && event.date_kind === "event");
   const unique = new Map();
-  for (const event of filtered) {
+
+  for (const event of candidates) {
     const eventGroups = Array.isArray(event.groups) ? event.groups : [event.group];
     const links = eventOfficialLinks(event);
     const key = sharedEventKey(event);
+
     if (!key) {
       unique.set(`single:${event.url || event.group + event.date + event.title}`, {
         ...event,
         groups: eventGroups,
-        officialLinks: links
+        officialLinks: [...links]
       });
       continue;
     }
+
     const existing = unique.get(key);
     if (!existing) {
       unique.set(key, {
@@ -91,23 +91,36 @@ function getFilteredEvents() {
         groups: [...eventGroups],
         officialLinks: [...links]
       });
-    } else {
-      const mergedGroups = new Set([...existing.groups, ...eventGroups]);
-      existing.groups = GROUPS.filter(group => mergedGroups.has(group));
-      const linkKeys = new Set(existing.officialLinks.map(item => `${item.group}|${item.url}`));
-      for (const item of links) {
-        const linkKey = `${item.group}|${item.url}`;
-        if (!linkKeys.has(linkKey)) {
-          existing.officialLinks.push(item);
-          linkKeys.add(linkKey);
-        }
-      }
-      if (!existing.venue && event.venue) existing.venue = event.venue;
-      if ((event.title || "").length > (existing.title || "").length) existing.title = event.title;
+      continue;
     }
+
+    const mergedGroups = new Set([...existing.groups, ...eventGroups]);
+    existing.groups = GROUPS.filter(group => mergedGroups.has(group));
+
+    const linkKeys = new Set(existing.officialLinks.map(item => `${item.group}|${item.url}`));
+    for (const item of links) {
+      const linkKey = `${item.group}|${item.url}`;
+      if (!linkKeys.has(linkKey)) {
+        existing.officialLinks.push(item);
+        linkKeys.add(linkKey);
+      }
+    }
+
+    if (!existing.venue && event.venue) existing.venue = event.venue;
+    if ((event.title || "").length > (existing.title || "").length) existing.title = event.title;
+    // Prefer a more specific event category if group source pages disagree.
+    const typePriority = { live: 6, ticket: 5, broadcast: 4, release: 3, goods: 2, event: 1, news: 0 };
+    if ((typePriority[event.type] ?? 0) > (typePriority[existing.type] ?? 0)) existing.type = event.type;
   }
+
   return [...unique.values()]
-    .filter(event => (event.groups || [event.group]).some(group => selectedGroups.has(group)))
+    .filter(event => {
+      const eventGroups = event.groups || [event.group];
+      if (!eventGroups.some(group => selectedGroups.has(group))) return false;
+      if (type !== "all" && event.type !== type && !(type === "live" && event.type === "ticket")) return false;
+      const haystack = [event.title, ...eventGroups, event.detail, event.venue].join(" ").toLocaleLowerCase();
+      return !query || haystack.includes(query);
+    })
     .sort((a,b) => a.date.localeCompare(b.date) || (a.groups?.[0] || "").localeCompare(b.groups?.[0] || ""));
 }
 function renderCalendar() {
