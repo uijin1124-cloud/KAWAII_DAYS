@@ -36,20 +36,26 @@ function formatDate(dateString) {
   return { month: date.toLocaleDateString("ko-KR", { month:"long", timeZone:"Asia/Seoul" }), day: date.toLocaleDateString("ko-KR", { day:"numeric", timeZone:"Asia/Seoul" }), weekday: date.toLocaleDateString("ko-KR", { weekday:"short", timeZone:"Asia/Seoul" }) };
 }
 function sharedEventKey(event) {
-  // Merge only clearly identifiable KAWAII LAB. joint sessions.
+  // Normalize the common tour title while ignoring group-specific venue/day suffixes.
   const raw = event.title || "";
-  if (!/KAWAII\s*LAB\./i.test(raw)) return "";
-  const title = raw
-    .replace(/^.*?KAWAII\s*LAB\./i, "KAWAII LAB.")
-    .replace(/\bDAY\s*[12]\b/ig, "")
-    .replace(/\bDAY[12]\b/ig, "")
+  if (!/KAWAII\\s*LAB\\./i.test(raw)) return "";
+  const normalized = raw
+    .replace(/^.*?KAWAII\\s*LAB\\./i, "KAWAII LAB.")
+    .replace(/\\([^)]*\\)|（[^）]*）/g, " ")
     .replace(/[@＠].*$/, "")
-    .replace(/[「」『』【】《》［］\[\]（）()'"`]/g, " ")
+    .replace(/\\bDAY\\s*[１２12]\\b/ig, "")
+    .replace(/\\bDAY[１２12]\\b/ig, "")
+    .replace(/宮城公演|宮城セキスイハイムスーパーアリーナ|セキスイハイムスーパーアリーナ/g, " ")
+    .replace(/[「」『』【】《》［］\\[\\]（）()'"`]/g, " ")
     .replace(/[：:・,，。！!？?]/g, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\\s+/g, " ")
     .trim()
     .toLocaleLowerCase();
-  return title ? `${event.date}|${title}` : "";
+  // These listings all refer to the same official tour, despite different suffixes.
+  if (/kawaii lab\\.\\s*5th anniversary tour/i.test(normalized)) {
+    return `${event.date}|kawaii lab. 5th anniversary tour`;
+  }
+  return normalized ? `${event.date}|${normalized}` : "";
 }
 function eventOfficialLinks(event) {
   if (Array.isArray(event.officialLinks) && event.officialLinks.length) return event.officialLinks;
