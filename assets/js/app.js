@@ -2,17 +2,27 @@ const GROUPS = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "
 const TYPE_LABELS = { goods: "굿즈", live: "공연(티켓)", ticket: "공연(티켓)", broadcast: "방송", release: "신곡", event: "이벤트", news: "기타", video: "영상" };
 let events = [];
 let selectedGroup = "all";
+const now = new Date();
+let calendarYear = now.getFullYear();
+let calendarMonth = now.getMonth();
+let selectedDate = toISO(now);
 
 const filterRoot = document.querySelector("#group-filters");
 const listRoot = document.querySelector("#schedule-list");
 const countRoot = document.querySelector("#result-count");
 const searchInput = document.querySelector("#search-input");
 const typeFilter = document.querySelector("#type-filter");
+const calendarRoot = document.querySelector("#calendar-grid");
+const monthLabel = document.querySelector("#calendar-month");
+const selectedDayLabel = document.querySelector("#selected-day-label");
 
+function toISO(date) {
+  return [date.getFullYear(), String(date.getMonth()+1).padStart(2,"0"), String(date.getDate()).padStart(2,"0")].join("-");
+}
 function renderGroupFilters() {
   const items = [{ id: "all", label: "전체" }, ...GROUPS.map(name => ({ id: name, label: name }))];
   filterRoot.innerHTML = items.map(item =>
-    `<button class="chip ${selectedGroup === item.id ? "active" : ""}" data-group="${item.id}">${item.label}</button>`
+    `<button class="chip ${selectedGroup === item.id ? "active" : ""}" data-group="${safeText(item.id)}">${safeText(item.label)}</button>`
   ).join("");
 }
 function safeText(value) {
@@ -21,77 +31,114 @@ function safeText(value) {
 function formatDate(dateString) {
   const date = new Date(`${dateString}T12:00:00+09:00`);
   if (Number.isNaN(date.getTime())) return null;
-  return { month: date.toLocaleDateString("ja-JP", { month:"short", timeZone:"Asia/Tokyo" }), day: date.toLocaleDateString("ja-JP", { day:"2-digit", timeZone:"Asia/Tokyo" }), weekday: date.toLocaleDateString("ja-JP", { weekday:"short", timeZone:"Asia/Tokyo" }) };
+  return { month: date.toLocaleDateString("ko-KR", { month:"long", timeZone:"Asia/Seoul" }), day: date.toLocaleDateString("ko-KR", { day:"numeric", timeZone:"Asia/Seoul" }), weekday: date.toLocaleDateString("ko-KR", { weekday:"short", timeZone:"Asia/Seoul" }) };
 }
-function renderVideoRecommendations(query = "") {
+function getFilteredEvents() {
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  const type = typeFilter.value;
+  return events.filter(event => {
+    if (event.type === "video" || event.date_kind !== "event") return false;
+    if (!GROUPS.includes(event.group)) return false;
+    if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
+    if (type !== "all" && event.type !== type && !(type === "live" && event.type === "ticket")) return false;
+    const haystack = [event.title, event.group, event.detail, event.venue].join(" ").toLocaleLowerCase();
+    return !query || haystack.includes(query);
+  }).sort((a,b) => a.date.localeCompare(b.date) || a.group.localeCompare(b.group));
+}
+function renderCalendar() {
+  const visible = getFilteredEvents();
+  const first = new Date(calendarYear, calendarMonth, 1);
+  const offset = first.getDay();
+  const days = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+  const previousDays = new Date(calendarYear, calendarMonth, 0).getDate();
+  monthLabel.textContent = `${calendarYear}년 ${calendarMonth + 1}월`;
+  const cells = [];
+  for (let i=0; i<42; i++) {
+    const dayNumber = i - offset + 1;
+    let date, outside = false;
+    if (dayNumber < 1) { date = new Date(calendarYear, calendarMonth - 1, previousDays + dayNumber); outside = true; }
+    else if (dayNumber > days) { date = new Date(calendarYear, calendarMonth + 1, dayNumber - days); outside = true; }
+    else date = new Date(calendarYear, calendarMonth, dayNumber);
+    const iso = toISO(date);
+    const dayEvents = visible.filter(event => event.date === iso);
+    const classes = ["calendar-day", outside ? "outside" : "", iso === selectedDate ? "selected" : "", iso === toISO(now) ? "today" : ""].filter(Boolean).join(" ");
+    const markers = dayEvents.slice(0,3).map(event => `<i class="calendar-dot type-${safeText(event.type)}"></i>`).join("");
+    cells.push(`<button class="${classes}" data-date="${iso}" aria-label="${iso}, 일정 ${dayEvents.length}개">
+      <span class="calendar-number">${date.getDate()}</span>
+      <span class="calendar-markers">${markers}</span>
+      ${dayEvents.length ? `<span class="calendar-count">${dayEvents.length}</span>` : ""}
+    </button>`);
+  }
+  calendarRoot.innerHTML = cells.join("");
+  const selectedEvents = visible.filter(event => event.date === selectedDate);
+  const labelDate = new Date(`${selectedDate}T12:00:00`);
+  selectedDayLabel.textContent = labelDate.toLocaleDateString("ko-KR", {year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  countRoot.textContent = `${visible.length}개 일정`;
+  if (!selectedEvents.length) {
+    listRoot.innerHTML = '<div class="empty-state">이 날짜에는 등록된 일정이 없어요 ♡ 다른 날짜를 눌러보세요.</div>';
+    return;
+  }
+  listRoot.innerHTML = selectedEvents.map(event => {
+    const link = /^https:\/\//i.test(event.url || "") ? event.url : "";
+    return `<article class="event-card">
+      <div class="event-date"><span class="event-month">${safeText(TYPE_LABELS[event.type] || "일정")}</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
+      <div><div class="event-meta"><span class="group-name">${safeText(event.group)}</span><span class="type-label type-${safeText(event.type)}">${safeText(TYPE_LABELS[event.type] || "기타")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
+      ${link ? `<a class="event-link" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">공식 정보 ↗</a>` : ""}
+    </article>`;
+  }).join("");
+}
+function renderVideoRecommendations() {
   const root = document.querySelector("#video-recommendations");
   if (!root) return;
+  const query = searchInput.value.trim().toLocaleLowerCase();
   const videos = events.filter(event => {
     if (event.type !== "video" || !GROUPS.includes(event.group)) return false;
     if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
     const haystack = [event.title, event.group].join(" ").toLocaleLowerCase();
     return !query || haystack.includes(query);
   }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-
   if (!videos.length) {
     root.innerHTML = '<div class="empty-state">새로운 추천 영상이 아직 없어요 ♡</div>';
     return;
   }
-
   root.innerHTML = videos.map(video => {
     const url = /^https:\/\//i.test(video.url || "") ? video.url : "";
     const idMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
     const thumbnail = idMatch ? `https://i.ytimg.com/vi/${idMatch[1]}/hqdefault.jpg` : "";
-    const date = safeText(video.date || "");
     return `<a class="video-card" href="${safeText(url)}" target="_blank" rel="noopener noreferrer">
-      <div class="video-thumb">
-        ${thumbnail ? `<img src="${thumbnail}" alt="" loading="lazy">` : '<span class="video-placeholder">▶</span>'}
-        <span class="play-mark">▶</span>
-      </div>
-      <div class="video-info">
-        <span class="video-group">${safeText(video.group)} · ${date}</span>
-        <h3>${safeText(video.title)}</h3>
-        <span class="video-open">YouTube에서 보기 ↗</span>
-      </div>
+      <div class="video-thumb">${thumbnail ? `<img src="${thumbnail}" alt="" loading="lazy">` : '<span class="video-placeholder">▶</span>'}<span class="play-mark">▶</span></div>
+      <div class="video-info"><span class="video-group">${safeText(video.group)} · ${safeText(video.date || "")}</span><h3>${safeText(video.title)}</h3><span class="video-open">YouTube에서 보기 ↗</span></div>
     </a>`;
   }).join("");
 }
+function render() { renderCalendar(); renderVideoRecommendations(); }
 
-function render() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
-  renderVideoRecommendations(query);
-  const type = typeFilter.value;
-  const visible = events.filter(event => {
-    if (event.type === "video") return false;
-    if (!GROUPS.includes(event.group)) return false;
-    if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
-    if (type !== "all" && event.type !== type) return false;
-    const haystack = [event.title, event.group, event.detail, event.venue].join(" ").toLocaleLowerCase();
-    return !query || haystack.includes(query);
-  }).sort((a,b) => a.date.localeCompare(b.date));
-  countRoot.textContent = `${visible.length}건`;
-  if (!visible.length) {
-    listRoot.innerHTML = '<div class="empty-state">표시할 일정이 없어요. 공식 일정이 등록되면 여기에 나타납니다 ♡</div>';
-    return;
-  }
-  listRoot.innerHTML = visible.map(event => {
-    const date = formatDate(event.date);
-    if (!date) return "";
-    const dateLabel = event.date_kind === "announcement" ? "공지" : event.date_kind === "published" ? "공개" : date.month;
-    const link = /^https:\/\//i.test(event.url || "") ? event.url : "";
-    return `<article class="event-card">
-      <div class="event-date"><span class="event-month">${safeText(dateLabel)}</span><span class="event-day">${safeText(date.day)}</span><span class="event-weekday">${safeText(date.weekday)}</span></div>
-      <div><div class="event-meta"><span class="group-name">${safeText(event.group)}</span><span class="type-label">${safeText(TYPE_LABELS[event.type] || "일정")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
-      ${link ? `<a class="event-link" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">공식 정보 ↗</a>` : ""}
-    </article>`;
-  }).join("");
-}
 filterRoot.addEventListener("click", event => {
   const button = event.target.closest("button[data-group]");
   if (!button) return;
   selectedGroup = button.dataset.group;
   renderGroupFilters();
   render();
+});
+calendarRoot.addEventListener("click", event => {
+  const button = event.target.closest("button[data-date]");
+  if (!button) return;
+  selectedDate = button.dataset.date;
+  const date = new Date(`${selectedDate}T12:00:00`);
+  calendarYear = date.getFullYear();
+  calendarMonth = date.getMonth();
+  render();
+});
+document.querySelector("#prev-month").addEventListener("click", () => {
+  calendarMonth--; if (calendarMonth < 0) { calendarMonth=11; calendarYear--; }
+  selectedDate = toISO(new Date(calendarYear, calendarMonth, 1)); render();
+});
+document.querySelector("#next-month").addEventListener("click", () => {
+  calendarMonth++; if (calendarMonth > 11) { calendarMonth=0; calendarYear++; }
+  selectedDate = toISO(new Date(calendarYear, calendarMonth, 1)); render();
+});
+document.querySelector("#today-button").addEventListener("click", () => {
+  calendarYear=now.getFullYear(); calendarMonth=now.getMonth(); selectedDate=toISO(now); render();
 });
 searchInput.addEventListener("input", render);
 typeFilter.addEventListener("change", render);
