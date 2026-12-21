@@ -1,7 +1,7 @@
 const GROUPS = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"];
 const TYPE_LABELS = { goods: "굿즈", live: "공연(티켓)", ticket: "공연(티켓)", broadcast: "방송", release: "신곡", event: "이벤트", news: "기타", video: "영상" };
 let events = [];
-let selectedGroup = "all";
+let selectedGroups = new Set(GROUPS);
 const now = new Date();
 let calendarYear = now.getFullYear();
 let calendarMonth = now.getMonth();
@@ -22,9 +22,10 @@ function toISO(date) {
 }
 function renderGroupFilters() {
   const items = [{ id: "all", label: "전체" }, ...GROUPS.map(name => ({ id: name, label: name }))];
-  filterRoot.innerHTML = items.map(item =>
-    `<button class="chip ${selectedGroup === item.id ? "active" : ""}" data-group="${safeText(item.id)}">${safeText(item.label)}</button>`
-  ).join("");
+  filterRoot.innerHTML = items.map(item => {
+    const active = item.id === "all" ? selectedGroups.size === GROUPS.length : selectedGroups.has(item.id);
+    return `<button class="chip ${active ? "active" : ""}" data-group="${safeText(item.id)}" aria-pressed="${active}">${safeText(item.label)}</button>`;
+  }).join("");
 }
 function safeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
@@ -40,7 +41,7 @@ function getFilteredEvents() {
   return events.filter(event => {
     if (event.type === "video" || event.date_kind !== "event") return false;
     if (!GROUPS.includes(event.group)) return false;
-    if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
+    if (!selectedGroups.has(event.group)) return false;
     if (type !== "all" && event.type !== type && !(type === "live" && event.type === "ticket")) return false;
     const haystack = [event.title, event.group, event.detail, event.venue].join(" ").toLocaleLowerCase();
     return !query || haystack.includes(query);
@@ -94,7 +95,7 @@ function renderVideoRecommendations() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const videos = events.filter(event => {
     if (event.type !== "video" || !GROUPS.includes(event.group)) return false;
-    if (selectedGroup !== "all" && event.group !== selectedGroup) return false;
+    if (!selectedGroups.has(event.group)) return false;
     const haystack = [event.title, event.group].join(" ").toLocaleLowerCase();
     return !query || haystack.includes(query);
   }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
@@ -117,7 +118,14 @@ function render() { renderCalendar(); renderVideoRecommendations(); }
 filterRoot.addEventListener("click", event => {
   const button = event.target.closest("button[data-group]");
   if (!button) return;
-  selectedGroup = button.dataset.group;
+  const group = button.dataset.group;
+  if (group === "all") {
+    selectedGroups = new Set(GROUPS);
+  } else {
+    if (selectedGroups.size === GROUPS.length) selectedGroups = new Set();
+    if (selectedGroups.has(group)) selectedGroups.delete(group);
+    else selectedGroups.add(group);
+  }
   renderGroupFilters();
   render();
 });
