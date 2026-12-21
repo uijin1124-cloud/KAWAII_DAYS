@@ -120,9 +120,9 @@ filterRoot.addEventListener("click", event => {
   if (!button) return;
   const group = button.dataset.group;
   if (group === "all") {
-    selectedGroups = new Set(GROUPS);
+    selectedGroups = selectedGroups.size === GROUPS.length ? new Set() : new Set(GROUPS);
   } else {
-    if (selectedGroups.size === GROUPS.length) selectedGroups = new Set();
+    // Start from the current full selection, then toggle only the tapped group.
     if (selectedGroups.has(group)) selectedGroups.delete(group);
     else selectedGroups.add(group);
   }
