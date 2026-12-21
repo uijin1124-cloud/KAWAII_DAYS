@@ -81,7 +81,10 @@ function renderCalendar() {
   listRoot.innerHTML = selectedEvents.map(event => {
     const links = eventOfficialLinks(event).filter(item => /^https:\/\//i.test(item.url || ""));
     const officialMarkup = links.map(item => `<a class="event-link" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">공식 상세 ↗</a>`).join("");
-    const ticketMarkup = /^https:\/\//i.test(event.ticket_url || "") ? `<a class="event-link ticket-link" href="${safeText(event.ticket_url)}" target="_blank" rel="noopener noreferrer">${safeText(event.ticket_label || "티켓 예매")} ↗</a>` : "";
+    const isLivePerformance = /\\bLIVE\\b|生誕|バースデー|BIRTHDAY|CONCERT|コンサート|ワンマン|ツアー|公演|ライブ/i.test(event.title || "");
+    const ticketHref = /^https:\/\//i.test(event.ticket_url || "") ? event.ticket_url : (isLivePerformance ? event.url : "");
+    const ticketLabel = event.ticket_label || (event.ticket_url ? "티켓 예매" : "티켓 정보 확인");
+    const ticketMarkup = /^https:\/\//i.test(ticketHref || "") && isLivePerformance ? `<a class="event-link ticket-link" href="${safeText(ticketHref)}" target="_blank" rel="noopener noreferrer">${safeText(ticketLabel)} ↗</a>` : "";
     const linkMarkup = [ticketMarkup, officialMarkup].filter(Boolean).join("");
     return `<article class="event-card">
       <div class="event-date"><span class="event-month">일정</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
