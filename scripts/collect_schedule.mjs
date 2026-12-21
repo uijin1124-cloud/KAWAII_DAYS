@@ -119,6 +119,65 @@ async function extractTicketFromOfficialAnnouncements(detail$, detailUrl) {
   }
   return "";
 }
+// Search the group's own news index as well as links embedded in the schedule detail.
+// A ticket URL is attached only when the announcement itself matches both the
+// event title and the scheduled date; otherwise we leave the ticket URL empty.
+function normalizeMatchText(value) {
+  return String(value ?? "").normalize("NFKC").toLowerCase().replace(/[\\s　・･「」『』【】［］()（）［］［］.,，。:：!！?？〜～‐–—_]/g, "");
+}
+function dateVariants(isoDate) {
+  const [y,m,d] = isoDate.split("-").map(Number);
+  return [
+    `${y}年${m}月${d}日`, `${m}月${d}日`,
+    `${y}/${m}/${d}`, `${m}/${d}`,
+    `${y}.${m}.${d}`, `${m}.${d}`
+  ].map(normalizeMatchText);
+}
+async function findTicketFromGroupAnnouncements(cfg, title, date, venue) {
+  let html;
+  try { html = await get(cfg.site); } catch { return ""; }
+  const $ = load(html), origin = new URL(cfg.site).origin;
+  const target = normalizeMatchText(title);
+  const variants = dateVariants(date);
+  const candidates = [];
+  $("a[href]").each((_, el) => {
+    const a = $(el), raw = a.attr("href");
+    if (!raw) return;
+    let u; try { u = new URL(raw, cfg.site); } catch { return; }
+    if (u.protocol !== "https:" || u.origin !== origin || u.href === cfg.site) return;
+    const path = u.pathname.toLowerCase();
+    if (!/news|information|topics|notice|detail/.test(path) || /live_information/.test(path)) return;
+    const label = clean(a.text());
+    if (!label || label.length < 3) return;
+    candidates.push({url:u.href,label});
+  });
+  const unique = [...new Map(candidates.map(x=>[x.url,x])).values()].slice(0, 30);
+  for (const candidate of unique) {
+    try {
+      const page = load(await get(candidate.url));
+      const body = normalizeMatchText(page.root().text());
+      const label = normalizeMatchText(candidate.label);
+      const titleMatch = target.length >= 5 && (body.includes(target) || label.includes(target));
+      const dateMatch = variants.some(v => v.length >= 5 && body.includes(v));
+      const venueText = normalizeMatchText(venue);
+      const venueMatch = !venueText || body.includes(venueText);
+      if (!titleMatch || !dateMatch) continue;
+      const ticket = extractTicketUrl(page, candidate.url);
+      if (ticket) {
+        console.log(`TICKET MATCH: ${title} | ${date} | ${candidate.url}`);
+        return ticket;
+      }
+      // Follow only links on a confirmed matching official announcement.
+      const linked = await extractTicketFromOfficialAnnouncements(page, candidate.url);
+      if (linked) return linked;
+      await sleep(100);
+    } catch (e) {
+      console.warn(`GROUP ANNOUNCEMENT CHECK: ${candidate.url}: ${e.message}`);
+    }
+  }
+  return "";
+}
+
 function classifySchedule(text) {
   const v=text.toLocaleLowerCase();
   if (["グッズ","goods","物販","オンラインストア","受注販売"].some(x=>v.includes(x))) return "goods";
@@ -170,6 +229,7 @@ async function collectSchedule(group, cfg, out) {
         detailDate=parseDetailDate(detailText,requested.year);
         ticketUrl=extractTicketUrl(detail$,href);
         if (!ticketUrl) ticketUrl=await extractTicketFromOfficialAnnouncements(detail$,href);
+        if (!ticketUrl && /生誕|バースデー|birthday|live|ライブ|公演|concert|ツアー/i.test(title)) ticketUrl=await findTicketFromGroupAnnouncements(cfg,title,date,venueMatch?.[1]||"");
       } catch(e) { console.warn(`DETAIL CHECK ${group}: ${href}: ${e.message}`); }
       if (detailDate && date!==detailDate) {
         console.warn(`DATE CONFLICT ${group}: schedule=${date}, detail=${detailDate}; excluded ${href}`);
