@@ -36,17 +36,24 @@ function formatDate(dateString) {
   return { month: date.toLocaleDateString("ko-KR", { month:"long", timeZone:"Asia/Seoul" }), day: date.toLocaleDateString("ko-KR", { day:"numeric", timeZone:"Asia/Seoul" }), weekday: date.toLocaleDateString("ko-KR", { weekday:"short", timeZone:"Asia/Seoul" }) };
 }
 function sharedEventKey(event) {
-  // KAWAII LAB. joint sessions are listed separately on each group's site.
-  if (!/KAWAII LAB\./i.test(event.title || "")) return "";
-  const title = (event.title || "")
-    .replace(/^.*?KAWAII LAB\./i, "KAWAII LAB.")
-    .replace(/\s*(?:DAY\s*[12]|DAY[12])\b/ig, "")
+  // Merge only clearly identifiable KAWAII LAB. joint sessions.
+  const raw = event.title || "";
+  if (!/KAWAII\\s*LAB\\./i.test(raw)) return "";
+  const title = raw
+    .replace(/^.*?KAWAII\\s*LAB\\./i, "KAWAII LAB.")
+    .replace(/\\bDAY\\s*[12]\\b/ig, "")
+    .replace(/\\bDAY[12]\\b/ig, "")
     .replace(/[@＠].*$/, "")
-    .replace(/[「」『』【】《》'"`]/g, "")
-    .replace(/\s+/g, " ")
+    .replace(/[「」『』【】《》［］\\[\\]（）()'"`]/g, " ")
+    .replace(/[：:・,，。！!？?]/g, " ")
+    .replace(/\\s+/g, " ")
     .trim()
     .toLocaleLowerCase();
   return title ? `${event.date}|${title}` : "";
+}
+function eventOfficialLinks(event) {
+  if (Array.isArray(event.officialLinks) && event.officialLinks.length) return event.officialLinks;
+  return event.url ? [{ group: event.group, url: event.url }] : [];
 }
 function getFilteredEvents() {
   const query = searchInput.value.trim().toLocaleLowerCase();
@@ -60,18 +67,35 @@ function getFilteredEvents() {
   });
   const unique = new Map();
   for (const event of filtered) {
+    const eventGroups = Array.isArray(event.groups) ? event.groups : [event.group];
+    const links = eventOfficialLinks(event);
     const key = sharedEventKey(event);
     if (!key) {
-      unique.set(`single:${event.url || event.group + event.date + event.title}`, { ...event, groups: Array.isArray(event.groups) ? event.groups : [event.group] });
+      unique.set(`single:${event.url || event.group + event.date + event.title}`, {
+        ...event,
+        groups: eventGroups,
+        officialLinks: links
+      });
       continue;
     }
     const existing = unique.get(key);
     if (!existing) {
-      unique.set(key, { ...event, groups: Array.isArray(event.groups) ? [...event.groups] : [event.group] });
+      unique.set(key, {
+        ...event,
+        groups: [...eventGroups],
+        officialLinks: [...links]
+      });
     } else {
-      const mergedGroups = new Set([...existing.groups, ...(Array.isArray(event.groups) ? event.groups : [event.group])]);
+      const mergedGroups = new Set([...existing.groups, ...eventGroups]);
       existing.groups = GROUPS.filter(group => mergedGroups.has(group));
-      // Prefer a listing with a venue and a more descriptive title/link.
+      const linkKeys = new Set(existing.officialLinks.map(item => `${item.group}|${item.url}`));
+      for (const item of links) {
+        const linkKey = `${item.group}|${item.url}`;
+        if (!linkKeys.has(linkKey)) {
+          existing.officialLinks.push(item);
+          linkKeys.add(linkKey);
+        }
+      }
       if (!existing.venue && event.venue) existing.venue = event.venue;
       if ((event.title || "").length > (existing.title || "").length) existing.title = event.title;
     }
@@ -114,11 +138,12 @@ function renderCalendar() {
     return;
   }
   listRoot.innerHTML = selectedEvents.map(event => {
-    const link = /^https:\/\//i.test(event.url || "") ? event.url : "";
+    const links = eventOfficialLinks(event).filter(item => /^https:\\/\\//i.test(item.url || ""));
+    const linkMarkup = links.map(item => `<a class="event-link" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">${safeText(item.group)} 공식 ↗</a>`).join("");
     return `<article class="event-card">
       <div class="event-date"><span class="event-month">${safeText(TYPE_LABELS[event.type] || "일정")}</span><span class="event-day">${safeText(new Date(`${event.date}T12:00:00`).getDate())}</span><span class="event-weekday">${safeText(formatDate(event.date)?.weekday || "")}</span></div>
       <div><div class="event-meta"><span class="group-name">${safeText((event.groups || [event.group]).join(" · "))}</span><span class="type-label type-${safeText(event.type)}">${safeText(TYPE_LABELS[event.type] || "기타")}</span></div><h3 class="event-title">${safeText(event.title)}</h3><p class="event-detail">${safeText([event.venue,event.detail].filter(Boolean).join(" · "))}</p></div>
-      ${link ? `<a class="event-link" href="${safeText(link)}" target="_blank" rel="noopener noreferrer">공식 정보 ↗</a>` : ""}
+      <div class="event-links">${linkMarkup}</div>
     </article>`;
   }).join("");
 }
