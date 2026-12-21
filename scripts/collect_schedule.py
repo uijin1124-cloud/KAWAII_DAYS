@@ -205,41 +205,81 @@ def collect_youtube(group, handle, output):
     return added
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", choices=["official", "youtube", "all"], default="all")
+    mode = parser.parse_args().mode
+
+    path = Path("data/events.json")
+    previous = {"events": []}
+    if path.exists():
+        try:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            previous = {"events": []}
+
     collected = []
     failures = []
     for group, config in GROUPS.items():
-        for label, collector in [
-            ("schedule", lambda: collect_schedule(group, config, collected)),
-            ("homepage", lambda: collect_homepage(group, config, collected)),
-            ("youtube", lambda: collect_youtube(group, config["youtube"], collected)),
-        ]:
+        tasks = []
+        if mode in ("official", "all"):
+            tasks.extend([
+                ("schedule", lambda g=group, c=config: collect_schedule(g, c, collected)),
+                ("homepage", lambda g=group, c=config: collect_homepage(g, c, collected)),
+            ])
+        if mode in ("youtube", "all"):
+            tasks.append(("youtube", lambda g=group, h=config["youtube"]: collect_youtube(g, h, collected)))
+        for label, collector in tasks:
             try:
                 collector()
             except Exception as exc:
                 failures.append(f"{group} {label}: {exc}")
                 print(f"WARNING {group} {label}: {exc}")
 
-    # Keep the newest duplicate for the same group and official URL.
+    # Preserve the other feed when either independent schedule runs.
+    if mode == "official":
+        retained = [e for e in previous.get("events", []) if e.get("type") == "video" or e.get("source") == "OFFICIAL YOUTUBE"]
+    elif mode == "youtube":
+        retained = [e for e in previous.get("events", []) if e.get("type") != "video" and e.get("source") != "OFFICIAL YOUTUBE"]
+    else:
+        retained = []
+
+    merged = retained + collected
     unique = {}
-    for item in collected:
-        key = (item["group"], item["url"], item["type"])
+    for item in merged:
+        key = (item.get("group"), item.get("url"), item.get("type"))
         unique[key] = item
-    events = sorted(unique.values(), key=lambda item: (item["date"], item["group"], item["title"]))
+    events = sorted(unique.values(), key=lambda item: (item.get("date", ""), item.get("group", ""), item.get("title", "")))
+
+    # A failed source must not erase the last known data for that feed.
+    if not collected and mode != "all":
+        raise RuntimeError(f"No items collected in {mode} mode; refusing to replace data.")
     if not events:
         raise RuntimeError("No official items collected; refusing to overwrite events.json.")
+
+    prior_warnings = previous.get("collection_warnings", [])
+    if mode == "official":
+        warnings = [w for w in prior_warnings if "youtube" in w.casefold()] + failures
+    elif mode == "youtube":
+        warnings = [w for w in prior_warnings if "youtube" not in w.casefold()] + failures
+    else:
+        warnings = failures
+
     payload = {
         "updated_at": datetime.now(JST).isoformat(timespec="seconds"),
+        "official_updated_at": datetime.now(JST).isoformat(timespec="seconds") if mode in ("official", "all") else previous.get("official_updated_at"),
+        "youtube_updated_at": datetime.now(JST).isoformat(timespec="seconds") if mode in ("youtube", "all") else previous.get("youtube_updated_at"),
         "sources": {
             "schedules": "Five individual KAWAII LAB. official schedule pages",
             "notices": "Five individual KAWAII LAB. official websites",
             "videos": "Official YouTube channel RSS feeds",
         },
-        "collection_warnings": failures,
+        "collection_warnings": warnings,
         "events": events,
     }
-    Path("data").mkdir(exist_ok=True)
-    Path("data/events.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(events)} unique official items; {len(failures)} source warnings.")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Mode={mode}: saved {len(events)} unique items; {len(failures)} source warnings.")
 
 if __name__ == "__main__":
     main()
