@@ -54,7 +54,6 @@ function getFilteredEvents() {
   const filtered = events.filter(event => {
     if (event.type === "video" || event.date_kind !== "event") return false;
     const eventGroups = Array.isArray(event.groups) ? event.groups : [event.group];
-    if (!eventGroups.some(group => GROUPS.includes(group) && selectedGroups.has(group))) return false;
     if (type !== "all" && event.type !== type && !(type === "live" && event.type === "ticket")) return false;
     const haystack = [event.title, ...eventGroups, event.detail, event.venue].join(" ").toLocaleLowerCase();
     return !query || haystack.includes(query);
@@ -77,7 +76,9 @@ function getFilteredEvents() {
       if ((event.title || "").length > (existing.title || "").length) existing.title = event.title;
     }
   }
-  return [...unique.values()].sort((a,b) => a.date.localeCompare(b.date) || (a.groups?.[0] || "").localeCompare(b.groups?.[0] || ""));
+  return [...unique.values()]
+    .filter(event => (event.groups || [event.group]).some(group => selectedGroups.has(group)))
+    .sort((a,b) => a.date.localeCompare(b.date) || (a.groups?.[0] || "").localeCompare(b.groups?.[0] || ""));
 }
 function renderCalendar() {
   const visible = getFilteredEvents();
