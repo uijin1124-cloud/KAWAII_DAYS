@@ -86,7 +86,7 @@ def classify_schedule(text):
         return "goods"
     if any(word in value for word in ["オンライン特典会", "オンラインお話し会", "オンラインサイン会",
                                       "オンラインミート", "オンラインミーグリ", "withlive", "talkport"]):
-        return "online_event"
+        return "event"
     if any(word in value for word in ["テレビ", "tv", "ラジオ", "radio", "放送", "番組", "雑誌"]):
         return "broadcast"
     if any(word in value for word in ["新曲", "楽曲", "リリース", "配信開始", "アルバム", "シングル", "音源"]):
