@@ -132,3 +132,21 @@ input, select { width:100%; min-height:42px; padding:0 13px; border:1px solid va
   .calendar-legend { gap:8px 10px; padding:12px 4px 3px; font-size:9px; }
   .selected-day-heading { margin-top:20px; }
 }
+
+
+/* Compact, collapsed selected-day schedule */
+.schedule-details { margin-top:22px; border:1px solid var(--line); border-radius:15px; background:#fff; overflow:hidden; }
+.schedule-details > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:15px 17px; cursor:pointer; list-style:none; }
+.schedule-details > summary::-webkit-details-marker { display:none; }
+.schedule-summary-copy { display:flex; min-width:0; flex-direction:column; gap:4px; }
+.schedule-summary-copy strong { font-size:15px; }
+.schedule-summary-copy small { color:var(--muted); font-size:10px; }
+.schedule-toggle-label { display:flex; flex:0 0 auto; align-items:center; gap:7px; color:var(--pink-dark); font-size:11px; font-weight:750; }
+.schedule-toggle-label i { font-size:16px; font-style:normal; transition:transform .18s ease; }
+.schedule-details[open] .schedule-toggle-label i { transform:rotate(180deg); }
+.schedule-details .schedule-list { margin:0 12px; padding:0 0 12px; }
+.schedule-details .empty-state { padding:24px 14px; }
+@media (max-width:560px) {
+  .schedule-details > summary { padding:13px 12px; }
+  .schedule-summary-copy strong { font-size:13px; }
+}
