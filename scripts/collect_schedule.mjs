@@ -67,6 +67,26 @@ function parseDetailDate(text, defaultYear) {
   }
   return null;
 }
+function extractTicketUrl($, baseUrl) {
+  const candidates = [];
+  $("a[href]").each((_, el) => {
+    const a = $(el), raw = a.attr("href");
+    if (!raw) return;
+    let url;
+    try { url = new URL(raw, baseUrl); } catch { return; }
+    if (url.protocol !== "https:") return;
+    const host = url.hostname.toLowerCase();
+    const label = clean(a.text() + " " + a.attr("aria-label") + " " + a.attr("title")).toLowerCase();
+    const ticketHost = /(ticket\.pia\.jp|t\.pia\.jp|eplus\.jp|l-tike\.com|lawson\.co\.jp|ticketboard\.site|ticketpay\.jp|asobiticket2\.com|livepocket\.jp|zaiko\.io|peatix\.com|passmarket\.yahoo\.co\.jp)/i.test(host);
+    const ticketPath = /ticket|\bentry\b|\bapply\b|\breserv/i.test(url.pathname + url.search);
+    const ticketLabel = /チケット|ticket|申込|申し込み|購入|受付|プレイガイド|予約/i.test(label);
+    if (ticketHost || (ticketLabel && (host !== new URL(baseUrl).hostname || ticketPath))) {
+      candidates.push({ url: url.href, score: (ticketHost ? 4 : 0) + (ticketLabel ? 2 : 0) + (ticketPath ? 1 : 0) });
+    }
+  });
+  candidates.sort((a,b) => b.score-a.score);
+  return candidates[0]?.url || "";
+}
 function classifySchedule(text) {
   const v=text.toLocaleLowerCase();
   if (["グッズ","goods","物販","オンラインストア","受注販売"].some(x=>v.includes(x))) return "goods";
@@ -111,18 +131,19 @@ async function collectSchedule(group, cfg, out) {
       if (!date) { console.warn(`DATE SKIPPED ${group}: no valid date in schedule entry: ${href} | ${anchorText}`); continue; }
       const title=anchorText.replace(/^\d{1,2}\s+\d{1,2}\s+\[[A-Z]{3}\]\s*/i,"").trim();
       if (!title) { console.warn(`TITLE SKIPPED ${group}: ${href}`); continue; }
-      let detailText="", detailDate=null;
+      let detailText="", detailDate=null, ticketUrl="";
       try {
         const detailHtml=await get(href), detail$=load(detailHtml);
         detailText=clean(detail$.root().text());
         detailDate=parseDetailDate(detailText,requested.year);
+        ticketUrl=extractTicketUrl(detail$,href);
       } catch(e) { console.warn(`DETAIL CHECK ${group}: ${href}: ${e.message}`); }
       if (detailDate && date!==detailDate) {
         console.warn(`DATE CONFLICT ${group}: schedule=${date}, detail=${detailDate}; excluded ${href}`);
         continue;
       }
       const venueMatch=title.match(/(?:＠|@)\s*([^@＠]+)/);
-      out.push({date,date_kind:"event",group,type:classifySchedule(title+" "+detailText),title,detail:"",venue:venueMatch?clean(venueMatch[1]):"",url:href,source:"OFFICIAL SCHEDULE",date_verification:detailDate?"schedule+detail":"schedule"});
+      out.push({date,date_kind:"event",group,type:classifySchedule(title+" "+detailText),title,detail:"",venue:venueMatch?clean(venueMatch[1]):"",url:href,...(ticketUrl?{ticket_url:ticketUrl}:{}),source:"OFFICIAL SCHEDULE",date_verification:detailDate?"schedule+detail":"schedule"});
       added++;
       await sleep(80);
     }
