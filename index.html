@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fb">
+  <meta name="description" content="KAWAII LAB. fan-made schedule hub">
+  <title>KAWAII DAYS</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="KAWAII DAYS home">
+      <span class="brand-mark">♡</span>
+      <span>KAWAII DAYS</span>
+    </a>
+    <p class="tagline">KAWAII LAB. schedule & news</p>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR DAILY KAWAII UPDATE</p>
+        <h1>오늘의 카와이,<br><span>놓치지 않게.</span></h1>
+        <p class="hero-copy">공연 · 방송 · 티켓 · 발매 · 영상 소식을 한곳에서</p>
+      </div>
+      <div class="hero-heart" aria-hidden="true">♡</div>
+    </section>
+
+    <section class="toolbar" aria-label="Schedule filters">
+      <div class="filter-heading">
+        <h2>일정 모아보기</h2>
+        <span id="result-count" class="result-count">불러오는 중…</span>
+      </div>
+      <div id="group-filters" class="chips" aria-label="그룹 필터"></div>
+      <div class="secondary-filters">
+        <label class="search-wrap">
+          <span class="sr-only">일정 검색</span>
+          <input id="search-input" type="search" placeholder="일정 검색하기">
+        </label>
+        <select id="type-filter" aria-label="일정 종류">
+          <option value="all">모든 종류</option>
+          <option value="live">공연</option>
+          <option value="broadcast">방송</option>
+          <option value="ticket">티켓</option>
+          <option value="release">발매</option>
+          <option value="video">영상</option>
+          <option value="news">공지</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="schedule-list" class="schedule-list" aria-live="polite">
+      <div class="empty-state">일정을 불러오고 있어요…</div>
+    </section>
+
+    <footer class="site-footer">
+      <p>♡ KAWAII DAYS</p>
+      <p>비공식 팬 프로젝트 · 공식 출처를 확인해 주세요.</p>
+      <p>Not affiliated with ASOBISYSTEM or KAWAII LAB.</p>
+    </footer>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
