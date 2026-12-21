@@ -1,4 +1,156 @@
 {
-  "updated_at": null,
-  "events": []
+  "updated_at": "2026-12-22T01:52:36+09:00",
+  "source": "https://kawaiilab.asobisystem.com/live_information/schedule/list/",
+  "events": [
+    {
+      "date": "2026-12-10",
+      "group": "CANDY TUNE",
+      "type": "live",
+      "title": "KAWAII LAB. Christmas SESSION 2026 Day1 @ 有明アリーナ",
+      "detail": "",
+      "venue": "有明アリーナ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/44571",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "CANDY TUNE",
+      "type": "live",
+      "title": "KAWAII LAB. Christmas SESSION 2026 Day2 @ 有明アリーナ",
+      "detail": "",
+      "venue": "有明アリーナ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/44572",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "CANDY TUNE",
+      "type": "live",
+      "title": "ONE AND ONLY Vol.48 Xmas SP@Zepp Shinjuku",
+      "detail": "",
+      "venue": "Zepp Shinjuku",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/48258",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "CANDY TUNE",
+      "type": "live",
+      "title": "らぶちゃんと！vol.4＠浅草花劇場",
+      "detail": "",
+      "venue": "浅草花劇場",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/47302",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "CANDY TUNE",
+      "type": "live",
+      "title": "ッスッゴイライブ -8th Anniversary SP-＠渋谷LOVEZ",
+      "detail": "",
+      "venue": "渋谷LOVEZ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "FRUITS ZIPPER",
+      "type": "live",
+      "title": "KAWAII LAB. Christmas SESSION 2026 Day1 @ 有明アリーナ",
+      "detail": "",
+      "venue": "有明アリーナ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/44571",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "FRUITS ZIPPER",
+      "type": "live",
+      "title": "KAWAII LAB. Christmas SESSION 2026 Day2 @ 有明アリーナ",
+      "detail": "",
+      "venue": "有明アリーナ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/44572",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "FRUITS ZIPPER",
+      "type": "live",
+      "title": "ONE AND ONLY Vol.48 Xmas SP@Zepp Shinjuku",
+      "detail": "",
+      "venue": "Zepp Shinjuku",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/48258",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "FRUITS ZIPPER",
+      "type": "live",
+      "title": "らぶちゃんと！vol.4＠浅草花劇場",
+      "detail": "",
+      "venue": "浅草花劇場",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/47302",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "FRUITS ZIPPER",
+      "type": "live",
+      "title": "ッスッゴイライブ -8th Anniversary SP-＠渋谷LOVEZ",
+      "detail": "",
+      "venue": "渋谷LOVEZ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "SWEET STEADY",
+      "type": "live",
+      "title": "KAWAII LAB. Christmas SESSION 2026 Day1 @ 有明アリーナ",
+      "detail": "",
+      "venue": "有明アリーナ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/44571",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "SWEET STEADY",
+      "type": "live",
+      "title": "KAWAII LAB. Christmas SESSION 2026 Day2 @ 有明アリーナ",
+      "detail": "",
+      "venue": "有明アリーナ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/44572",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "SWEET STEADY",
+      "type": "live",
+      "title": "ONE AND ONLY Vol.48 Xmas SP@Zepp Shinjuku",
+      "detail": "",
+      "venue": "Zepp Shinjuku",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/48258",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "SWEET STEADY",
+      "type": "live",
+      "title": "らぶちゃんと！vol.4＠浅草花劇場",
+      "detail": "",
+      "venue": "浅草花劇場",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/47302",
+      "source": "KAWAII LAB. OFFICIAL"
+    },
+    {
+      "date": "2026-12-10",
+      "group": "SWEET STEADY",
+      "type": "live",
+      "title": "ッスッゴイライブ -8th Anniversary SP-＠渋谷LOVEZ",
+      "detail": "",
+      "venue": "渋谷LOVEZ",
+      "url": "https://kawaiilab.asobisystem.com/live_information/detail/47375",
+      "source": "KAWAII LAB. OFFICIAL"
+    }
+  ]
 }
