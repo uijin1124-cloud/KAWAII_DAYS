@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T02:48:15+09:00",
-  "official_updated_at": "2026-12-22T02:47:43+09:00",
+  "updated_at": "2026-12-22T02:51:05+09:00",
+  "official_updated_at": "2026-12-22T02:51:05+09:00",
   "youtube_updated_at": "2026-12-22T02:48:15+09:00",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages",
@@ -34,6 +34,72 @@
     {
       "date": "2026-12-10",
       "date_kind": "event",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 01 [TUE] LIVE 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」大分公演",
+      "detail": "",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/live_information/detail/40741",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-10",
+      "date_kind": "event",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 03 [THU] LIVE 🩷🎂🩷村川緋杏 生誕祭2026🩷🎂🩷",
+      "detail": "",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/live_information/detail/45891",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-10",
+      "date_kind": "event",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 08 [TUE] LIVE 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
+      "detail": "",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/live_information/detail/40742",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-10",
+      "date_kind": "event",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 09 [WED] LIVE 「CANDY TUNE JAPAN TOUR 2026 - AUTUMN -」東京公演",
+      "detail": "",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/live_information/detail/40743",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-10",
+      "date_kind": "event",
+      "group": "MORE STAR",
+      "type": "goods",
+      "title": "12 04 [FRI] LIVE 2026/27明治安田Ｊ１リーグ 第18節 FC東京 vs 川崎フロンターレ",
+      "detail": "",
+      "venue": "",
+      "url": "https://morestar.asobisystem.com/live_information/detail/47519",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-10",
+      "date_kind": "event",
+      "group": "MORE STAR",
+      "type": "goods",
+      "title": "12 05 [SAT] LIVE HIROSHIMA CONTI-NeW FeS 2026 DAY1",
+      "detail": "",
+      "venue": "",
+      "url": "https://morestar.asobisystem.com/live_information/detail/47518",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-10",
+      "date_kind": "event",
       "group": "MORE STAR",
       "type": "goods",
       "title": "12 10 [THU] EVENT カワラボ楽曲カラオケPARTY特番",
@@ -56,6 +122,61 @@
     {
       "date": "2026-12-11",
       "date_kind": "event",
+      "group": "FRUITS ZIPPER",
+      "type": "goods",
+      "title": "12 02 [WED] EVENT 鎮西寿々歌 生誕オンライン特典会",
+      "detail": "",
+      "venue": "",
+      "url": "https://fruitszipper.asobisystem.com/live_information/detail/48037",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-11",
+      "date_kind": "event",
+      "group": "FRUITS ZIPPER",
+      "type": "goods",
+      "title": "12 05 [SAT] EVENT HIROSHIMA CONTI-NeW FeS 2026",
+      "detail": "",
+      "venue": "",
+      "url": "https://fruitszipper.asobisystem.com/live_information/detail/45872",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-11",
+      "date_kind": "event",
+      "group": "SWEET STEADY",
+      "type": "goods",
+      "title": "12 03 [THU] LIVE 『SWEET STEADY JAPAN TOUR 2026』@フェニーチェ堺 大ホール",
+      "detail": "",
+      "venue": "フェニーチェ堺 大ホール",
+      "url": "https://sweetsteady.asobisystem.com/live_information/detail/43907",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-11",
+      "date_kind": "event",
+      "group": "SWEET STEADY",
+      "type": "goods",
+      "title": "12 06 [SUN] LIVE 『SWEET STEADY JAPAN TOUR 2026』@Niterra 日本特殊陶業市民会館 フォレストホール",
+      "detail": "",
+      "venue": "Niterra 日本特殊陶業市民会館 フォレストホール",
+      "url": "https://sweetsteady.asobisystem.com/live_information/detail/43908",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-11",
+      "date_kind": "event",
+      "group": "SWEET STEADY",
+      "type": "goods",
+      "title": "12 08 [TUE] LIVE 『SWEET STEADY 白石まゆみ BIRTHDAY LIVE 2026』",
+      "detail": "",
+      "venue": "",
+      "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-11",
+      "date_kind": "event",
       "group": "SWEET STEADY",
       "type": "goods",
       "title": "12 11 [FRI] EVENT 『Pontaパス Listen with #2』",
@@ -73,6 +194,39 @@
       "detail": "",
       "venue": "",
       "url": "https://candytune.asobisystem.com/live_information/detail/44993",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-12",
+      "date_kind": "event",
+      "group": "CUTIE STREET",
+      "type": "goods",
+      "title": "12 02 [WED] EVENT 1st アルバム オンラインサイン会 @ CUTIE STREET YouTube",
+      "detail": "",
+      "venue": "CUTIE STREET YouTube",
+      "url": "https://cutiestreet.asobisystem.com/live_information/detail/47877",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-12",
+      "date_kind": "event",
+      "group": "CUTIE STREET",
+      "type": "goods",
+      "title": "12 05 [SAT] EVENT 『HIROSHIMA CONTI-NeW FeS 2026』@ 広島グリーンアリーナ",
+      "detail": "",
+      "venue": "広島グリーンアリーナ",
+      "url": "https://cutiestreet.asobisystem.com/live_information/detail/42404",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2026-12-12",
+      "date_kind": "event",
+      "group": "CUTIE STREET",
+      "type": "goods",
+      "title": "12 06 [SUN] EVENT 『大特典会 in 大阪』@インテックス大阪",
+      "detail": "",
+      "venue": "インテックス大阪",
+      "url": "https://cutiestreet.asobisystem.com/live_information/detail/46743",
       "source": "OFFICIAL SCHEDULE"
     },
     {
@@ -1477,10 +1631,32 @@
       "date_kind": "event",
       "group": "CANDY TUNE",
       "type": "goods",
+      "title": "1 09 [SAT] EVENT 「SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION」",
+      "detail": "",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/live_information/detail/47452",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2027-01-10",
+      "date_kind": "event",
+      "group": "CANDY TUNE",
+      "type": "goods",
       "title": "1 10 [SUN] LIVE 『KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC』",
       "detail": "",
       "venue": "",
       "url": "https://candytune.asobisystem.com/live_information/detail/48530",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2027-01-10",
+      "date_kind": "event",
+      "group": "CUTIE STREET",
+      "type": "goods",
+      "title": "1 09 [SAT] EVENT SDGs推進 TGC しずおか 2027 @ ツインメッセ静岡 北館大展示会",
+      "detail": "",
+      "venue": "ツインメッセ静岡 北館大展示会",
+      "url": "https://cutiestreet.asobisystem.com/live_information/detail/47476",
       "source": "OFFICIAL SCHEDULE"
     },
     {
@@ -1499,10 +1675,32 @@
       "date_kind": "event",
       "group": "FRUITS ZIPPER",
       "type": "goods",
+      "title": "1 09 [SAT] EVENT SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION（鎮西・櫻井）",
+      "detail": "",
+      "venue": "",
+      "url": "https://fruitszipper.asobisystem.com/live_information/detail/47463",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2027-01-10",
+      "date_kind": "event",
+      "group": "FRUITS ZIPPER",
+      "type": "goods",
       "title": "1 10 [SUN] EVENT カワコレTGC静岡@ツインメッセ静岡 北館大展示場",
       "detail": "",
       "venue": "ツインメッセ静岡 北館大展示場",
       "url": "https://fruitszipper.asobisystem.com/live_information/detail/47619",
+      "source": "OFFICIAL SCHEDULE"
+    },
+    {
+      "date": "2027-01-10",
+      "date_kind": "event",
+      "group": "SWEET STEADY",
+      "type": "goods",
+      "title": "1 07 [THU] LIVE 『SWEET STEADY 奥田彩友 BIRTHDAY LIVE 2027』",
+      "detail": "",
+      "venue": "",
+      "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
       "source": "OFFICIAL SCHEDULE"
     },
     {
