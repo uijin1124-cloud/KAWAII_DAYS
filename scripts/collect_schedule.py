@@ -69,6 +69,30 @@ def page_month_year(text, url):
     now = datetime.now(JST)
     return now.month, now.year
 
+def parse_official_event_date(text, default_year):
+    """Read an actual event date, preferably from the detail page's date field."""
+    text = clean(text)
+    weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+    label = re.search(r"(?:公演日|開催日|開催日時|日時|日程)\\s*[:：]?\\s*(.{0,120})", text)
+    if not label:
+        return None
+    tail = label.group(1)
+    patterns = [
+        re.compile(r"(?:(20\\d{2})[./年-])?(1[0-2]|0?[1-9])[./月-](3[01]|[12]?\\d)日?(?:\\s*\\[([A-Z]{3})\\])?", re.I),
+        re.compile(r"(?:(20\\d{2})年)?(1[0-2]|0?[1-9])月(3[01]|[12]?\\d)日", re.I),
+    ]
+    for pattern in patterns:
+        match = pattern.search(tail)
+        if match:
+            year = int(match.group(1)) if match.group(1) else int(default_year)
+            result = valid_date(year, int(match.group(2)), int(match.group(3)))
+            weekday = (match.group(4) or "").upper()
+            if result and (not weekday or weekdays[datetime.fromisoformat(result).weekday()] == weekday):
+                return result
+            return None
+    return None
+
+
 def find_card(anchor, pattern):
     node = anchor
     for _ in range(7):
@@ -108,29 +132,56 @@ def collect_schedule(group, config, output):
     next_year = now.year + (1 if now.month == 12 else 0)
     months.append((next_year, next_month))
     added = 0
-    for year, month in months:
-        url = config["schedule"]
-        response = SESSION.get(url, params={"year": year, "month": month, "viewMode": "default"}, timeout=30)
+    for requested_year, requested_month in months:
+        response = SESSION.get(
+            config["schedule"],
+            params={"year": requested_year, "month": requested_month, "viewMode": "default"},
+            timeout=30
+        )
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
-        text = clean(soup.get_text(" ", strip=True))
-        page_month, page_year = page_month_year(text, response.url)
         for anchor in soup.select('a[href*="/live_information/detail/"]'):
-            card, context = find_card(anchor, DATE_RE)
-            match = DATE_RE.search(context)
-            if not match:
-                continue
-            event_month, day = int(match.group(1)), int(match.group(2))
-            event_year = page_year + (1 if page_month == 12 and event_month == 1 else 0)
-            event_date = valid_date(event_year, event_month, day)
-            if not event_date:
-                continue
             title = clean(anchor.get_text(" ", strip=True))
-            if not title:
-                continue
             href = urljoin(config["site"], anchor.get("href", ""))
-            category = classify_schedule(context)
-            venue_match = re.search(r"(?:＠|@)\s*([^@＠]+)", title)
+            if not href or not title:
+                continue
+
+            # The official detail page is authoritative. Never take a date
+            # from the surrounding card, which may be its publication date.
+            event_date = None
+            detail_text = ""
+            try:
+                detail_response = SESSION.get(href, timeout=25)
+                detail_response.raise_for_status()
+                detail_soup = BeautifulSoup(detail_response.text, "html.parser")
+                detail_text = clean(detail_soup.get_text(" ", strip=True))
+                event_date = parse_official_event_date(detail_text, requested_year)
+            except Exception as exc:
+                print(f"DATE CHECK {group}: detail unavailable for {href}: {exc}")
+
+            # Fallback only to a date written in this item's own title,
+            # and require its weekday to agree with the calendar.
+            if not event_date:
+                title_match = DATE_RE.search(title)
+                if title_match:
+                    event_month, day = int(title_match.group(1)), int(title_match.group(2))
+                    event_year = requested_year
+                    if requested_month == 12 and event_month == 1:
+                        event_year += 1
+                    elif requested_month == 1 and event_month == 12:
+                        event_year -= 1
+                    candidate = valid_date(event_year, event_month, day)
+                    weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+                    if candidate and weekdays[datetime.fromisoformat(candidate).weekday()] == title_match.group(3):
+                        event_date = candidate
+
+            # No verified date means no calendar entry. Never guess.
+            if not event_date:
+                print(f"DATE SKIPPED {group}: no verified event date: {href}")
+                continue
+
+            category = classify_schedule(title + " " + detail_text)
+            venue_match = re.search(r"(?:＠|@)\\s*([^@＠]+)", title)
             venue = clean(venue_match.group(1)) if venue_match else ""
             output.append({
                 "date": event_date, "date_kind": "event", "group": group,
@@ -138,8 +189,9 @@ def collect_schedule(group, config, output):
                 "venue": venue, "url": href, "source": "OFFICIAL SCHEDULE"
             })
             added += 1
-    print(f"{group}: {added} schedule entries")
+    print(f"{group}: {added} verified schedule entries")
     return added
+
 
 def classify_notice(title, href, context=""):
     # Japanese official notice titles are the primary signal. Check specific
