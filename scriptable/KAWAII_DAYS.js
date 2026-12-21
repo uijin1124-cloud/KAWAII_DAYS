@@ -8,6 +8,13 @@ const BG = new Color("#FFF7FB");
 const INK = new Color("#493443");
 const MUTED = new Color("#9B8794");
 const PINK = new Color("#E879A8");
+const GROUP_SHORT = {
+  "FRUITS ZIPPER": "FZ",
+  "CANDY TUNE": "CT",
+  "SWEET STEADY": "SS",
+  "CUTIE STREET": "CS",
+  "MORE STAR": "MS"
+};
 
 function todayKey() {
   const d = new Date();
@@ -27,7 +34,9 @@ function dateLabel(value) {
 function selectedGroups() {
   const raw = (args.widgetParameter || "").trim();
   if (!raw) return GROUPS;
-  const wanted = raw.split(",").map(x => x.trim()).filter(Boolean);
+  const aliases = Object.fromEntries(Object.entries(GROUP_SHORT).map(([full, short]) => [short, full]));
+  const wanted = raw.split(",").map(x => x.trim().toUpperCase()).filter(Boolean)
+    .map(x => aliases[x] || x);
   const selected = GROUPS.filter(g => wanted.includes(g));
   return selected.length ? selected : GROUPS;
 }
@@ -54,7 +63,7 @@ function addEventRow(parent, event, compact=false) {
   title.textColor = INK;
   title.lineLimit = 1;
   title.minimumScaleFactor = 0.75;
-  const meta = body.addText(event.group || "");
+  const meta = body.addText(GROUP_SHORT[event.group] || event.group || "");
   meta.font = Font.systemFont(9);
   meta.textColor = MUTED;
   meta.lineLimit = 1;
@@ -99,7 +108,7 @@ function makeWidget(events, size, updatedAt) {
       title.font = Font.semiboldSystemFont(13);
       title.textColor = INK;
       title.lineLimit = 3;
-      const group = w.addText(next.group || "");
+      const group = w.addText(GROUP_SHORT[next.group] || next.group || "");
       group.font = Font.systemFont(10);
       group.textColor = MUTED;
       if (next.ticket_url) {
