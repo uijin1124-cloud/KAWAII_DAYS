@@ -1,8 +1,9 @@
-name: Update KAWAII DAYS schedule
+name: Update KAWAII DAYS data
 
 on:
   schedule:
-    - cron: "0 21 * * *" # 06:00 JST daily
+    - cron: "0 */6 * * *" # official schedule and ticket notices, every 6 hours (UTC)
+    - cron: "*/30 * * * *" # YouTube RSS, every 30 minutes
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,28 +14,65 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: kawaii-days-data-update
+  cancel-in-progress: false
+
 jobs:
-  collect:
+  official:
+    if: github.event_name != 'schedule' || github.event.schedule == '0 */6 * * *'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install requests beautifulsoup4
-      - name: Collect official schedule
-        run: python scripts/collect_schedule.py
-      - name: Commit updated schedule
+      - name: Collect official schedules and notices
+        run: python scripts/collect_schedule.py --mode official
+      - name: Commit updated data
         run: |
           if git diff --quiet -- data/events.json; then
-            echo "No schedule changes."
+            echo "No official data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/events.json
-          git commit -m "chore: update official schedule"
+          git commit -m "chore: refresh official schedules and ticket notices"
+          git pull --rebase origin main
+          git push
+
+  youtube:
+    if: github.event_name != 'schedule' || github.event.schedule == '*/30 * * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Collect official YouTube videos
+        run: python scripts/collect_schedule.py --mode youtube
+      - name: Commit updated data
+        run: |
+          if git diff --quiet -- data/events.json; then
+            echo "No YouTube data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.json
+          git commit -m "chore: refresh official YouTube uploads"
+          git pull --rebase origin main
           git push
