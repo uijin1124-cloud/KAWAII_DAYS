@@ -31,12 +31,21 @@ function dateLabel(value) {
   const days = ["일","월","화","수","목","금","토"];
   return `${d.getMonth()+1}/${d.getDate()} (${days[d.getDay()]})`;
 }
+function normalizeGroup(value) {
+  const name = String(value || "").trim().toUpperCase();
+  if (GROUPS.includes(name)) return name;
+  const alias = Object.entries(GROUP_SHORT).find(([full, short]) =>
+    short === name || full.replace(/[^A-Z]/g, "") === name
+  );
+  return alias ? alias[0] : String(value || "");
+}
+function groupLabel(value) {
+  return normalizeGroup(value);
+}
 function selectedGroups() {
   const raw = (args.widgetParameter || "").trim();
   if (!raw) return GROUPS;
-  const aliases = Object.fromEntries(Object.entries(GROUP_SHORT).map(([full, short]) => [short, full]));
-  const wanted = raw.split(",").map(x => x.trim().toUpperCase()).filter(Boolean)
-    .map(x => aliases[x] || x);
+  const wanted = raw.split(",").map(x => normalizeGroup(x)).filter(Boolean);
   const selected = GROUPS.filter(g => wanted.includes(g));
   return selected.length ? selected : GROUPS;
 }
@@ -63,7 +72,7 @@ function addEventRow(parent, event, compact=false) {
   title.textColor = INK;
   title.lineLimit = 1;
   title.minimumScaleFactor = 0.75;
-  const meta = body.addText(event.group || "");
+  const meta = body.addText(groupLabel(event.group));
   meta.font = Font.systemFont(9);
   meta.textColor = MUTED;
   meta.lineLimit = 1;
@@ -108,7 +117,7 @@ function makeWidget(events, size, updatedAt) {
       title.font = Font.semiboldSystemFont(13);
       title.textColor = INK;
       title.lineLimit = 3;
-      const group = w.addText(next.group || "");
+      const group = w.addText(groupLabel(next.group));
       group.font = Font.systemFont(10);
       group.textColor = MUTED;
       if (next.ticket_url) {
@@ -161,7 +170,7 @@ try {
   const today = todayKey();
   const events = (Array.isArray(data.events) ? data.events : [])
     .filter(e => e && e.date_kind === "event" && e.type !== "video")
-    .filter(e => groups.includes(e.group))
+    .filter(e => groups.includes(normalizeGroup(e.group)))
     .filter(e => e.date >= today && parseLocalDate(e.date))
     .sort((a,b) => a.date.localeCompare(b.date) || String(a.group).localeCompare(String(b.group)) || String(a.title).localeCompare(String(b.title)));
   widget = makeWidget(events, config.widgetFamily || "medium", data.updated_at);
