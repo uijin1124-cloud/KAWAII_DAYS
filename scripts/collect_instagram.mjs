@@ -7,8 +7,8 @@
  * wall or does not expose post data, it records a warning and optionally uses
  * the official Meta Graph API when credentials are configured.
  *
- * Output is review-only: data/instagram_candidates.json.
- * Never writes data/events.json.
+ * Saves public post candidates and automatically publishes clearly dated schedule posts
+ * to data/events.json. Undated or ambiguous posts remain candidates only.
  */
 import fs from "node:fs";
 
@@ -144,7 +144,58 @@ async function fetchMeta(username, token, igUserId) {
     };
   });
 }
-async function main() {
+
+function toIsoDate(value, publishedAt) {
+  const full = value.match(/^(20\\d{2})[年./-](0?\\d{1,2})[月./-](0?\\d{1,2})日?$/);
+  if (full) {
+    const year=Number(full[1]), month=Number(full[2]), day=Number(full[3]);
+    const check=new Date(Date.UTC(year,month-1,day));
+    if(check.getUTCFullYear()!==year || check.getUTCMonth()!==month-1 || check.getUTCDate()!==day) return null;
+    return `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+  }
+  const short = value.match(/^(0?\\d{1,2})月(0?\\d{1,2})日$/);
+  if (!short || !publishedAt) return null;
+  const published = new Date(publishedAt);
+  if (Number.isNaN(published.getTime())) return null;
+  let year=published.getUTCFullYear();
+  const month=Number(short[1]), day=Number(short[2]);
+  if(month < published.getUTCMonth()+1-2) year++;
+  const check=new Date(Date.UTC(year,month-1,day));
+  if(check.getUTCMonth()!==month-1 || check.getUTCDate()!==day) return null;
+  return `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+}
+function publishToCalendar(items) {
+  const path="data/events.json";
+  const data=JSON.parse(fs.readFileSync(path,"utf8"));
+  if(!Array.isArray(data.events)) throw new Error("events.json has no events array");
+  let added=0;
+  for(const item of items) {
+    if(!item.date_candidates?.length || item.category_candidate==="news") continue;
+    if(item.media_type && !["IMAGE","CAROUSEL_ALBUM","VIDEO","POST_OR_REEL"].includes(item.media_type)) continue;
+    const title=clean(item.caption).slice(0,180);
+    for(const rawDate of item.date_candidates) {
+      const date=toIsoDate(rawDate,item.published_at);
+      if(!date) continue;
+      const duplicate=data.events.some(event=>event.group===item.group && event.date===date &&
+        (event.source_post_url===item.url || clean(event.title).toLowerCase()===title.toLowerCase()));
+      if(duplicate) continue;
+      const event={
+        date,date_kind:"event",group:item.group,type:item.category_candidate,title,
+        detail:item.caption,venue:"",url:item.url,source:"OFFICIAL INSTAGRAM",
+        date_verification:"instagram_post_explicit_date",source_post_url:item.url
+      };
+      if(item.ticket_url_candidates?.length) event.ticket_url=item.ticket_url_candidates[0];
+      data.events.push(event); added++;
+    }
+    if(item.date_candidates.some(d=>toIsoDate(d,item.published_at))) item.status="published_to_calendar";
+  }
+  data.events.sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
+  data.instagram_updated_at=new Date().toISOString();
+  fs.writeFileSync(path,JSON.stringify(data,null,2)+"\\n");
+  console.log(`Automatically published ${added} Instagram-derived calendar events.`);
+  return added;
+}
+\nasync function main() {
   const previous = fs.existsSync(OUTPUT_PATH) ? JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8")) : { items: [] };
   const oldById = new Map((previous.items || []).map(x => [x.id, x]));
   const token = process.env.IG_ACCESS_TOKEN;
@@ -182,7 +233,7 @@ async function main() {
     source: "Public Instagram profile HTML; Meta Graph API fallback only when configured",
     collection_scope: "Five official group accounts; posts and Reels; Stories excluded",
     latest_fetch: { accounts: accountResults, newly_extracted_posts: fetched.length },
-    note: "Review-only candidates. Existing historical candidates are retained. Never automatically merged into data/events.json.",
+    note: "Clearly dated schedule-like posts are automatically merged into data/events.json; undated or ambiguous posts remain candidates only.",\n    calendar_events_published: publishedEvents,
     warnings,
     items
   };
