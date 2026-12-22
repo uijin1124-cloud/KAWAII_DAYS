@@ -1,0 +1,53 @@
+name: Collect KAWAII DAYS Instagram posts
+
+on:
+  schedule:
+    - cron: "45 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect_instagram.mjs"
+      - "data/instagram_sources.json"
+      - ".github/workflows/collect-instagram.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kawaii-days-instagram-collector
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate collector syntax
+        run: node --check scripts/collect_instagram.mjs
+      - name: Collect public official Instagram posts and Reels
+        run: node scripts/collect_instagram.mjs
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_GRAPH_VERSION: v25.0
+      - name: Commit Instagram candidates and calendar events
+        run: |
+          git add -N data/instagram_candidates.json
+          if git diff --quiet -- data/instagram_candidates.json data/events.json; then
+            echo "No Instagram data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/instagram_candidates.json data/events.json
+          git commit -m "chore: publish Instagram posts and refresh calendar"
+          git pull --rebase origin main
+          git push
