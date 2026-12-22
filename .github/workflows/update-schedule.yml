@@ -82,33 +82,6 @@ jobs:
           git pull --rebase origin main
           git push
 
-  instagram-public:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 */6 * * *')
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout latest main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Collect public Instagram post candidates
-        run: node scripts/collect_instagram_public.mjs
-      - name: Commit Instagram candidate data
-        run: |
-          if git diff --quiet -- data/instagram_candidates.json; then
-            echo "No Instagram candidate changes."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/instagram_candidates.json
-          git commit -m "chore: refresh public Instagram candidates"
-          git pull --rebase origin main
-          git push
-
   instagram:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 */6 * * *')
     runs-on: ubuntu-latest
