@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T04:12:32.210Z",
-  "official_updated_at": "2026-12-22T04:12:32.210Z",
+  "updated_at": "2026-12-22T06:53:14.579Z",
+  "official_updated_at": "2026-12-22T06:53:14.579Z",
   "youtube_updated_at": "2026-12-22T03:55:38.860Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
@@ -1570,6 +1570,17 @@
       "date_kind": "announcement",
       "group": "FRUITS ZIPPER",
       "type": "live",
+      "title": "12 22 [TUE] MAGAZINE 『JUNON 2月号』（真中）",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://fruitszipper.asobisystem.com/news/detail/100290",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "announcement",
+      "group": "FRUITS ZIPPER",
+      "type": "live",
       "title": "12 22 [TUE] RADIO MBSラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
@@ -1585,17 +1596,6 @@
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
       "url": "https://fruitszipper.asobisystem.com/news/detail/99932",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-22",
-      "date_kind": "announcement",
-      "group": "FRUITS ZIPPER",
-      "type": "live",
-      "title": "12 23 [WED] MAGAZINE Ray 2月号（櫻井）",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://fruitszipper.asobisystem.com/news/detail/98001",
       "source": "OFFICIAL WEBSITE"
     },
     {
@@ -2046,7 +2046,5 @@
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
     }
-  ],
-  "x_updated_at": "2026-12-22T04:15:21.573Z",
-  "instagram_updated_at": "2026-12-22T04:18:55.375Z"
+  ]
 }
