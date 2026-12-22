@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T12:47:27.721Z",
+  "updated_at": "2026-12-22T13:35:37.424Z",
   "official_updated_at": "2026-12-22T12:47:27.721Z",
-  "youtube_updated_at": "2026-12-22T12:14:20.053Z",
+  "youtube_updated_at": "2026-12-22T13:35:37.424Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -734,17 +734,6 @@
     {
       "date": "2026-12-19",
       "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "【⚠️最終視聴必須】櫻井優衣さんと💚🏹☺️ #PARTYTIME 💚板倉可奈 🩷桜庭遥花#CUTIESTREET #きゅーすと #FRUITSZIPPER #ふるっぱー",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/zV-lulmdhnI",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
       "group": "FRUITS ZIPPER",
       "type": "video",
       "title": "【2027年】#お正月ZIPPER ライブ2Days開催決定㊗️🎍新年一発目から調子に乗っちゃお🎊#FRUITSZIPPER #ふるっぱー #フルーツジッパー",
@@ -1398,6 +1387,17 @@
       "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
+      "title": "【密着】1st Album「CUTIE LAND」メイキング映像【CUTIE STREET】",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/watch?v=tz7ecu_JCK4",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
       "title": "【空耳】ギャルが可愛い👈？？ #川本笑瑠 #真鍋凪咲 #PARTYTIME #CUTIESTREET #きゅーすと",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
@@ -2041,6 +2041,5 @@
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
     }
-  ],
-  "x_updated_at": "2026-12-22T13:15:48.053Z"
+  ]
 }
