@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T08:06:32.896Z",
+  "updated_at": "2026-12-22T09:19:21.114Z",
   "official_updated_at": "2026-12-22T06:53:14.579Z",
-  "youtube_updated_at": "2026-12-22T08:06:32.896Z",
+  "youtube_updated_at": "2026-12-22T09:19:21.114Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -519,17 +519,6 @@
     },
     {
       "date": "2026-12-17",
-      "date_kind": "published",
-      "group": "FRUITS ZIPPER",
-      "type": "video",
-      "title": "12月17日 FRUITS ZIPPERオンライン特典会",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=mgnc9XRN2gU",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-17",
       "date_kind": "event",
       "group": "FRUITS ZIPPER",
       "type": "goods",
@@ -555,17 +544,6 @@
     {
       "date": "2026-12-17",
       "date_kind": "published",
-      "group": "FRUITS ZIPPER",
-      "type": "video",
-      "title": "ノエちゃんお誕生日おめでとう💛👑 おすずも生誕グッズのフリースを着用してお祝い✨ #早瀬ノエル #早瀬ノエル生誕祭2026#FRUITSZIPPER #ふるっぱー#フルーツジッパー",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/6Tu8Dx-3kaE",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-17",
-      "date_kind": "published",
       "group": "MORE STAR",
       "type": "video",
       "title": "【✨🩶MV Teaser 中山こはく💯✨】#MORESTAR NEW Music Video『 ひゃくまんぱーせんと！ 』#ひゃくまんぱーせんと#もあすた #WITHKAWAII",
@@ -584,17 +562,6 @@
       "venue": "",
       "url": "https://morestar.asobisystem.com/news/detail/99837",
       "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-18",
-      "date_kind": "published",
-      "group": "CANDY TUNE",
-      "type": "video",
-      "title": "「お歌詞もぐもぐ」 にて本日お誕生日の...❗️🎂FUNKY MONKEY BΛBY’S#ファンキー加藤 さん ありがとうございました✨お誕生日おめでとうございます🎉🥳",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/FlpgHgjuZqw",
-      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-18",
@@ -950,17 +917,6 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/watch?v=qLGXuCeFEPA",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "【初公開】『𝑆𝑛𝑜𝑤 𝑆𝑝𝑎𝑟𝑘𝑙𝑒』ライブ映像❄️☃️ #SnowSparkle #SWEETSTEADY #すいすて",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/KUTC4mbMEQc",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1486,6 +1442,17 @@
       "date_kind": "published",
       "group": "CANDY TUNE",
       "type": "video",
+      "title": "おきてーおきてー！起きて〜！！#備えあれば無問題 #CANDYTUNE #きゃんちゅー",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/sB6v5hxnyVE",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CANDY TUNE",
+      "type": "video",
       "title": "みんなが嬉しい時に嬉しいと伝えたい人はだれ？🤔💭🧡南なつ #スペシャル感謝祭 #CANDYTUNE #きゃんちゅー",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
@@ -1551,6 +1518,17 @@
     },
     {
       "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "FRUITS ZIPPER",
+      "type": "video",
+      "title": "【縦型PV 月足天音】FRUITS ZIPPER『じょい！×３』",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/watch?v=wmOSjrxexdY",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
       "date_kind": "announcement",
       "group": "FRUITS ZIPPER",
       "type": "live",
@@ -1595,6 +1573,17 @@
     },
     {
       "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "FRUITS ZIPPER",
+      "type": "video",
+      "title": "7人で調子乗っちゃった🩷🩵🧡💛💜💚❤️#FRUITSZIPPER #ふるっぱー#フルーツジッパー",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/-dTKcypqoww",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
       "date_kind": "event",
       "group": "MORE STAR",
       "type": "goods",
@@ -1614,6 +1603,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/FhE_Z9I4CNM",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "冬のデートどこ行く？❄️ #SnowSparkle #栗田なつか #SWEETSTEADY #すいすて",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/mrt6aWB_Stg",
       "source": "OFFICIAL YOUTUBE"
     },
     {
