@@ -89,14 +89,15 @@ async function fetchText(url) {
 }
 async function collect(group, source) {
   const errors=[];
-  if(source.feed_url) {
+  const feeds = [...new Set([...(source.feed_urls || []), source.feed_url].filter(Boolean))];
+  for (const feed of feeds) {
     try {
-      const {body,url}=await fetchText(source.feed_url);
-      if(!/<rss[\s>]|<feed[\s>]/i.test(body)) throw new Error("Response was not RSS/Atom XML ("+url+")");
+      const {body,url}=await fetchText(feed);
+      if(!/<rss[\\s>]|<feed[\\s>]/i.test(body)) throw new Error("Response was not RSS/Atom XML ("+url+")");
       const items=fromRss(body,source.username,group);
-      if(items.length) return {items,method:"fxembed_public_rss",warning:null};
-      errors.push("FxEmbed RSS loaded but contained no parseable posts.");
-    } catch(error) { errors.push("FxEmbed RSS: "+error.message); }
+      if(items.length) return {items,method:new URL(feed).hostname+"_public_rss",warning:null};
+      errors.push(new URL(feed).hostname+": feed loaded but contained no parseable posts.");
+    } catch(error) { errors.push(new URL(feed).hostname+": "+error.message); }
   }
   try {
     const {body,url}=await fetchText(source.url);
