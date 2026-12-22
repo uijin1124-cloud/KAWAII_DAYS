@@ -1,18 +1,13 @@
 {
-  "updated_at": "2026-12-22T06:53:14.579Z",
+  "updated_at": "2026-12-22T08:06:32.896Z",
   "official_updated_at": "2026-12-22T06:53:14.579Z",
-  "youtube_updated_at": "2026-12-22T03:55:38.860Z",
+  "youtube_updated_at": "2026-12-22T08:06:32.896Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
     "videos": "Official YouTube channel RSS feeds"
   },
-  "collection_warnings": [
-    "FRUITS ZIPPER youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCQG8tNnV4hKetLhMb4MopHQ",
-    "SWEET STEADY youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UC5s_kUbxX3P1q6lmDgygD-w",
-    "CUTIE STREET youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCEz-AFAg3EUKsxraad1puQA",
-    "MORE STAR youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCBkLxz038AbxBA8CMw6o9oA"
-  ],
+  "collection_warnings": [],
   "events": [
     {
       "date": "2026-10-14",
@@ -614,17 +609,6 @@
     },
     {
       "date": "2026-12-18",
-      "date_kind": "published",
-      "group": "CANDY TUNE",
-      "type": "video",
-      "title": "隠し味教えてくれてない🥺🧡💙 #CANDYTUNE #きゃんちゅー #キスミーパティシエ",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/IFF--COq0-I",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-18",
       "date_kind": "announcement",
       "group": "CUTIE STREET",
       "type": "goods",
@@ -818,17 +802,6 @@
       "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
-      "title": "【おや？】もう1つのPARTYが🎢 #PARTYTIME #CUTIESTREET #きゅーすと #シーパラダイス",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/PzGnx0r9GGE",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
       "title": "【ヤバい】胸ヒットｴｸﾞ過ぎる。。。 #板倉可奈 #真鍋凪咲 #PangPangPang #きゃりーぱみゅぱみゅ #CUTIESTREET #きゅーすと",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
@@ -851,32 +824,10 @@
       "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
-      "title": "【紅白歌唱曲🔴⚪️】起きて～。。。！！ #かわいいだけじゃだめですか？ #CUTIESTREET #きゅーすと",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/tpgx_RU68pc",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
       "title": "【自撮りVlog】アリーナツアー愛知 2DAYs🎠【CUTIE STREET】",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/watch?v=X8CM97VecxI",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "ヤバい動画でた……😭😭😭♡ #CUTIESTREET #きゅーすと",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/_FeIQeolvPE",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1032,17 +983,6 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/7lUlRNyikz8",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "全国4ヶ所ホールツアーありがとうございました❄️✨ #SnowSparkle #SWEETSTEADY #すいすて",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/FqCHJQIYA8U",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1535,10 +1475,32 @@
       "date_kind": "published",
       "group": "CANDY TUNE",
       "type": "video",
+      "title": "🎄🎅🏻Merry KAWAII X'mas にて❗️💎CUTIE STREET 💎💚板倉可奈💚🩷桜庭遥花🩷キス・ミー・パティシエありがとうございました✨",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/83VgmheEWJQ",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CANDY TUNE",
+      "type": "video",
       "title": "みんなが嬉しい時に嬉しいと伝えたい人はだれ？🤔💭🧡南なつ #スペシャル感謝祭 #CANDYTUNE #きゃんちゅー",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/BEkmgIBTZs0",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
+      "title": "2026年12月15日 佐野愛花 生誕オンライン特典会",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/watch?v=df-E-0V5bwQ",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1564,6 +1526,28 @@
       "url": "https://cutiestreet.asobisystem.com/live_information/detail/48771",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
+      "title": "こんな楽しそうに歌ってくれて私も嬉しい #フルーツバスケット #CUTIESTREET #きゅーすと",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/kUv9AwlLosE",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
+      "title": "罪な女になるにはまだ時間がかかりそうな2人…💭🫶🏻🩵高梨ゆな💙遠藤まりん🩷桜庭遥花💚板倉可奈#PARTYTIME#CUTIESTREET #きゅーすと#MORESTAR #もあすた",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/BFSMGwf4wbU",
+      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-22",
@@ -1620,6 +1604,17 @@
       "url": "https://morestar.asobisystem.com/live_information/detail/48348",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "【まっしろ3姉妹】もちろん全員いちばん可愛いよね？🤍 #SWEETSTEADY #すいすて #白石まゆみ #庄司なぎさ #山内咲奈",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/FhE_Z9I4CNM",
+      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-26",
@@ -2046,7 +2041,5 @@
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
     }
-  ],
-  "x_updated_at": "2026-12-22T07:25:15.364Z",
-  "instagram_updated_at": "2026-12-22T07:47:39.652Z"
+  ]
 }
