@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "scripts/collect_schedule.mjs"
+      - "scripts/collect_instagram.mjs"
       - ".github/workflows/update-schedule.yml"
 
 permissions:
@@ -83,7 +84,7 @@ jobs:
           git push
 
   instagram:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 */6 * * *')
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule == '0 */6 * * *')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest main
