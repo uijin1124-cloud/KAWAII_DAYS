@@ -1,0 +1,33 @@
+{
+  "description": "KAWAII DAYS Instagram sources. Official group accounts only; posts and Reels are in scope, Stories are excluded.",
+  "collection_status": "source_registry_only",
+  "groups": {
+    "FRUITS ZIPPER": {
+      "username": "fruits_zipper",
+      "url": "https://www.instagram.com/fruits_zipper/"
+    },
+    "CANDY TUNE": {
+      "username": "candy__tune",
+      "url": "https://www.instagram.com/candy__tune/"
+    },
+    "SWEET STEADY": {
+      "username": "sweet_steady_",
+      "url": "https://www.instagram.com/sweet_steady_/"
+    },
+    "CUTIE STREET": {
+      "username": "cutie_street_",
+      "url": "https://www.instagram.com/cutie_street_/"
+    },
+    "MORE STAR": {
+      "username": "more_star__",
+      "url": "https://www.instagram.com/more_star__/"
+    }
+  },
+  "content_types": ["posts", "reels"],
+  "excluded_content_types": ["stories"],
+  "notes": [
+    "Do not collect personal member accounts or unrelated KAWAII LAB. accounts.",
+    "Do not publish extracted event data automatically until date, group, and source URL have been validated.",
+    "Instagram feed collection transport is not configured yet; do not treat this registry as an active collector."
+  ]
+}
