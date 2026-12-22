@@ -1,0 +1,36 @@
+name: Collect public Instagram candidates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: kawaii-days-public-instagram
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate collector syntax
+        run: node --check scripts/collect_instagram_public.mjs
+      - name: Collect public posts from all five official accounts
+        run: node scripts/collect_instagram_public.mjs
+      - name: Save review candidates
+        run: |
+          if git diff --quiet -- data/instagram_candidates.json; then
+            echo "No candidate file changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/instagram_candidates.json
+          git commit -m "chore: refresh public Instagram candidates"
+          git pull --rebase origin main
+          git push
