@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T13:35:37.424Z",
+  "updated_at": "2026-12-22T14:47:24.599Z",
   "official_updated_at": "2026-12-22T12:47:27.721Z",
-  "youtube_updated_at": "2026-12-22T13:35:37.424Z",
+  "youtube_updated_at": "2026-12-22T14:47:24.599Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -946,17 +946,6 @@
       "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
-      "title": "とある撮影の合間〜♪ 🩷桜庭遥花 🧡川本笑瑠 💛古澤里紗 #BOYNEXTDOOR #12378_challenge #CUTIESTREET #きゅーすと",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/Wacj19tFLW0",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
       "title": "宮下パークで会える⁉️⁉️ 🧡南なつ さん💚小川奈々子 さん🩷桜庭遥花💚板倉可奈#PARTYTIME #CUTIESTREET #きゅーすと #CANDYTUNE #きゃんちゅー",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
@@ -1369,6 +1358,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/BEkmgIBTZs0",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
+      "title": "【👊】ｸﾘｽﾏｽﾂﾘｰｺﾝﾋﾞ❤️💚 みんな風邪には気を付けてね🤧 #板倉可奈 #佐野愛花 #クリスマス #CUTIESTREET #きゅーすと",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/TL0SmLCABo4",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -2041,6 +2041,5 @@
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
     }
-  ],
-  "instagram_updated_at": "2026-12-22T13:41:52.025Z"
+  ]
 }
