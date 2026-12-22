@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T09:19:21.114Z",
+  "updated_at": "2026-12-22T10:20:12.180Z",
   "official_updated_at": "2026-12-22T06:53:14.579Z",
-  "youtube_updated_at": "2026-12-22T09:19:21.114Z",
+  "youtube_updated_at": "2026-12-22T10:20:12.180Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -508,17 +508,6 @@
     },
     {
       "date": "2026-12-17",
-      "date_kind": "published",
-      "group": "FRUITS ZIPPER",
-      "type": "video",
-      "title": "【Concept video】FRUITS ZIPPER 早瀬ノエル生誕祭2026",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=x1SeNXnihro",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-17",
       "date_kind": "event",
       "group": "FRUITS ZIPPER",
       "type": "goods",
@@ -778,28 +767,6 @@
     {
       "date": "2026-12-19",
       "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "【手】と【足】をよーく見てください。 #エアロピクルス #CUTIESTREET #きゅーすと",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/ocLOKI_YcsU",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "【自撮りVlog】アリーナツアー愛知 2DAYs🎠【CUTIE STREET】",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=X8CM97VecxI",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
       "group": "FRUITS ZIPPER",
       "type": "video",
       "title": "【2027年】#お正月ZIPPER ライブ2Days開催決定㊗️🎍新年一発目から調子に乗っちゃお🎊#FRUITSZIPPER #ふるっぱー #フルーツジッパー",
@@ -895,28 +862,6 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/watch?v=1sTlbJTzFQM",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "【フルライブ映像公開】『ダイヤモンドデイズ』@ホールツアー東京公演💎 #SnowSparkle #SWEETSTEADY #すいすて",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/OSOE--6XkPQ",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "【ライブ映像】SWEET STEADY『ダイヤモンドデイズ』@ ホールツアー東京公演",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=qLGXuCeFEPA",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1464,10 +1409,32 @@
       "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
+      "title": "【空耳】ギャルが可愛い👈？？ #川本笑瑠 #真鍋凪咲 #PARTYTIME #CUTIESTREET #きゅーすと",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/7Ro4JiWXiXg",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
       "title": "2026年12月15日 佐野愛花 生誕オンライン特典会",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/watch?v=df-E-0V5bwQ",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
+      "title": "2026年12月15日 板倉可奈 生誕オンライン特典会",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/watch?v=78-L-E69_A8",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1525,6 +1492,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/watch?v=wmOSjrxexdY",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "FRUITS ZIPPER",
+      "type": "video",
+      "title": "【縦型PV】『じょい！×３』#月足天音 ver.❤️あまねきの歌声がみんなの元にも届く❔♩#ふるっぱーとじょいじょいじょい#FRUITSZIPPER #ふるっぱー#フルーツジッパー",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/STNLhgXNcC4",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1593,6 +1571,28 @@
       "url": "https://morestar.asobisystem.com/live_information/detail/48348",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "『ちょーだいHAPPY！』Choreography Video公開🌈🕺 #ちょーだいHAPPY！ #SWEETSTEADY #すいすて",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/yMz_Y-aGM3w",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "【Choreography Video】SWEET STEADY『ちょーだいHAPPY！』- MV edition -",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/watch?v=cuqKUCUi-tI",
+      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-22",
