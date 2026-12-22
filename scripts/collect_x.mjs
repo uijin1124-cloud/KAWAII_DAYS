@@ -82,6 +82,50 @@ function fromHtml(html, username, group) {
   });
   return [...found.values()].slice(0,LIMIT);
 }
+function toIsoDate(value, publishedAt) {
+  const full = value.match(/^(20\d{2})[年./-](0?\d{1,2})[月./-](0?\d{1,2})日?$/);
+  if (full) return `${full[1]}-${String(Number(full[2])).padStart(2,"0")}-${String(Number(full[3])).padStart(2,"0")}`;
+  const short = value.match(/^(0?\d{1,2})月(0?\d{1,2})日$/);
+  if (!short || !publishedAt) return null;
+  const published = new Date(publishedAt);
+  if (Number.isNaN(published.getTime())) return null;
+  let year = published.getUTCFullYear();
+  const month = Number(short[1]), day = Number(short[2]);
+  if (month < published.getUTCMonth() + 1 - 2) year += 1;
+  return `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+}
+function publishToCalendar(items) {
+  const data = JSON.parse(fs.readFileSync(EVENTS_PATH,"utf8"));
+  if (!Array.isArray(data.events)) throw new Error("events.json has no events array");
+  let added = 0;
+  for (const item of items) {
+    if (!item.date_candidates?.length || item.category_candidate === "news") continue;
+    const title = clean(item.caption).slice(0,180);
+    for (const rawDate of item.date_candidates) {
+      const date = toIsoDate(rawDate,item.published_at);
+      if (!date) continue;
+      const duplicate = data.events.some(event =>
+        event.group === item.group && event.date === date &&
+        (event.source_post_url === item.url || clean(event.title).toLowerCase() === title.toLowerCase())
+      );
+      if (duplicate) continue;
+      const event = {
+        date, date_kind:"event", group:item.group, type:item.category_candidate,
+        title, detail:item.caption, venue:"", url:item.url, source:"OFFICIAL X",
+        date_verification:"x_post_explicit_date", source_post_url:item.url
+      };
+      if (item.ticket_url_candidates?.length) event.ticket_url = item.ticket_url_candidates[0];
+      data.events.push(event);
+      added++;
+    }
+    item.status = "published_to_calendar";
+  }
+  data.events.sort((a,b) => String(a.date||"").localeCompare(String(b.date||"")));
+  data.x_updated_at = new Date().toISOString();
+  fs.writeFileSync(EVENTS_PATH,JSON.stringify(data,null,2)+"\n");
+  console.log(`Automatically published ${added} X-derived calendar events.`);
+  return added;
+}
 async function fetchText(url) {
   const response=await fetch(url,{headers:HEADERS,redirect:"follow",signal:AbortSignal.timeout(25000)});
   const body=await response.text();
