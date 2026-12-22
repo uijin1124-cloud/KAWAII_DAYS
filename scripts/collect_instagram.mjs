@@ -146,14 +146,14 @@ async function fetchMeta(username, token, igUserId) {
 }
 
 function toIsoDate(value, publishedAt) {
-  const full = value.match(/^(20\\d{2})[年./-](0?\\d{1,2})[月./-](0?\\d{1,2})日?$/);
+  const full = value.match(/^(20\d{2})[年./-](0?\d{1,2})[月./-](0?\d{1,2})日?$/);
   if (full) {
     const year=Number(full[1]), month=Number(full[2]), day=Number(full[3]);
     const check=new Date(Date.UTC(year,month-1,day));
     if(check.getUTCFullYear()!==year || check.getUTCMonth()!==month-1 || check.getUTCDate()!==day) return null;
     return `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
   }
-  const short = value.match(/^(0?\\d{1,2})月(0?\\d{1,2})日$/);
+  const short = value.match(/^(0?\d{1,2})月(0?\d{1,2})日$/);
   if (!short || !publishedAt) return null;
   const published = new Date(publishedAt);
   if (Number.isNaN(published.getTime())) return null;
@@ -191,11 +191,12 @@ function publishToCalendar(items) {
   }
   data.events.sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
   data.instagram_updated_at=new Date().toISOString();
-  fs.writeFileSync(path,JSON.stringify(data,null,2)+"\\n");
+  fs.writeFileSync(path,JSON.stringify(data,null,2)+"\n");
   console.log(`Automatically published ${added} Instagram-derived calendar events.`);
   return added;
 }
-\nasync function main() {
+
+async function main() {
   const previous = fs.existsSync(OUTPUT_PATH) ? JSON.parse(fs.readFileSync(OUTPUT_PATH, "utf8")) : { items: [] };
   const oldById = new Map((previous.items || []).map(x => [x.id, x]));
   const token = process.env.IG_ACCESS_TOKEN;
@@ -228,6 +229,7 @@ function publishToCalendar(items) {
   const combined = new Map((previous.items || []).map(x => [x.id, x]));
   for (const item of fetched) combined.set(item.id, { ...combined.get(item.id), ...item });
   const items = [...combined.values()].sort((a,b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
+  const publishedEvents = publishToCalendar(items);
   const payload = {
     updated_at: new Date().toISOString(),
     source: "Public Instagram profile HTML; Meta Graph API fallback only when configured",
