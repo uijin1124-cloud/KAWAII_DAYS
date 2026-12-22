@@ -104,6 +104,7 @@ jobs:
         run: node scripts/collect_x.mjs
       - name: Commit X candidate data
         run: |
+          git add -N data/x_candidates.json
           if git diff --quiet -- data/x_candidates.json; then
             echo "No X candidate changes."
             exit 0
