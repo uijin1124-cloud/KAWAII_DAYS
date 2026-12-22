@@ -235,7 +235,8 @@ async function main() {
     source: "Public Instagram profile HTML; Meta Graph API fallback only when configured",
     collection_scope: "Five official group accounts; posts and Reels; Stories excluded",
     latest_fetch: { accounts: accountResults, newly_extracted_posts: fetched.length },
-    note: "Clearly dated schedule-like posts are automatically merged into data/events.json; undated or ambiguous posts remain candidates only.",\n    calendar_events_published: publishedEvents,
+    note: "Clearly dated schedule-like posts are automatically merged into data/events.json; undated or ambiguous posts remain candidates only.",
+    calendar_events_published: publishedEvents,
     warnings,
     items
   };
