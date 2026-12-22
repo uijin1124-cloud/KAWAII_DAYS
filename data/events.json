@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T21:33:19.409Z",
+  "updated_at": "2026-12-22T22:37:41.369Z",
   "official_updated_at": "2026-12-22T18:40:50.244Z",
-  "youtube_updated_at": "2026-12-22T21:33:19.409Z",
+  "youtube_updated_at": "2026-12-22T22:37:41.369Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -955,17 +955,6 @@
     {
       "date": "2026-12-20",
       "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "必殺技\"ぷぷぷぅー\"！？😂itoできゅーすとの価値観まるわかり👀✨【CUTIE STREET】",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=z5W0idEqbEc",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "published",
       "group": "FRUITS ZIPPER",
       "type": "video",
       "title": "【縦型PV 鎮西寿々歌】FRUITS ZIPPER『じょい！×３』",
@@ -1614,6 +1603,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/mrt6aWB_Stg",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
+      "title": "今年は頭ふわふわｶｯﾌﾟｹｰｷにしない？🧁*.゜#ご褒美しよっ！#CUTIESTREET #きゅーすと",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/kexqc58iP2M",
       "source": "OFFICIAL YOUTUBE"
     },
     {
