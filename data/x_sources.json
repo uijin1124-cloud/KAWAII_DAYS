@@ -1,26 +1,31 @@
 {
   "description": "KAWAII DAYS official X sources. Public posts only; replies and repost-only items are excluded where identifiable. No API credentials or paid services.",
-  "collection_status": "free_public_html_test",
+  "collection_status": "free_public_html_and_fxembed_rss_test",
   "groups": {
     "FRUITS ZIPPER": {
       "username": "FRUITS_ZIPPER",
-      "url": "https://x.com/FRUITS_ZIPPER"
+      "url": "https://x.com/FRUITS_ZIPPER",
+      "feed_url": "https://fxtwitter.com/FRUITS_ZIPPER/feed.xml?count=30&with_replies=false"
     },
     "CANDY TUNE": {
       "username": "CANDY_TUNE_",
-      "url": "https://x.com/candy_tune_"
+      "url": "https://x.com/candy_tune_",
+      "feed_url": "https://fxtwitter.com/CANDY_TUNE_/feed.xml?count=30&with_replies=false"
     },
     "SWEET STEADY": {
       "username": "SWEET_STEADY",
-      "url": "https://x.com/sweet_steady"
+      "url": "https://x.com/sweet_steady",
+      "feed_url": "https://fxtwitter.com/SWEET_STEADY/feed.xml?count=30&with_replies=false"
     },
     "CUTIE STREET": {
       "username": "CUTIE_STREET_",
-      "url": "https://x.com/cutie_street_"
+      "url": "https://x.com/cutie_street_",
+      "feed_url": "https://fxtwitter.com/CUTIE_STREET_/feed.xml?count=30&with_replies=false"
     },
     "MORE STAR": {
       "username": "MORE_STAR_",
-      "url": "https://x.com/more_star_"
+      "url": "https://x.com/more_star_",
+      "feed_url": "https://fxtwitter.com/MORE_STAR_/feed.xml?count=30&with_replies=false"
     }
   },
   "content_types": [
@@ -35,6 +40,7 @@
   "notes": [
     "Official group account handles cross-checked against public official/producer references where available; verify account identity if X changes handles.",
     "Free unauthenticated public HTML only. No X API, paid API, login cookies, private endpoints, browser automation, or access-control bypass.",
-    "Extracted items are review-only candidates and are never automatically merged into data/events.json."
+    "Extracted items are review-only candidates and are never automatically merged into data/events.json.",
+    "Second route: public FxEmbed/FxTwitter RSS profile feed, no credentials and no X API. This is a third-party free feed and may be rate-limited or discontinued; candidates remain review-only."
   ]
 }
