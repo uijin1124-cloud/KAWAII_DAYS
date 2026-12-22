@@ -19,7 +19,7 @@ const API_VERSION = process.env.IG_GRAPH_VERSION || "v25.0";
 const GROUPS = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8")).groups;
 
 function clean(value) {
-  return String(value || "").replace(/\\s+/g, " ").trim();
+  return String(value || "").replace(/\s+/g, " ").trim();
 }
 function classify(text) {
   const t = text.toLowerCase();
@@ -34,9 +34,9 @@ function classify(text) {
 function extractDates(text) {
   const found = new Set();
   const patterns = [
-    /(?:20\\d{2})[年./-](?:0?[1-9]|1[0-2])[月./-](?:0?[1-9]|[12]\\d|3[01])日?/g,
-    /(?:20\\d{2})年(?:0?[1-9]|1[0-2])月(?:0?[1-9]|[12]\\d|3[01])日/g,
-    /(?:0?[1-9]|1[0-2])月(?:0?[1-9]|[12]\\d|3[01])日/g
+    /(?:20\d{2})[年./-](?:0?[1-9]|1[0-2])[月./-](?:0?[1-9]|[12]\d|3[01])日?/g,
+    /(?:20\d{2})年(?:0?[1-9]|1[0-2])月(?:0?[1-9]|[12]\d|3[01])日/g,
+    /(?:0?[1-9]|1[0-2])月(?:0?[1-9]|[12]\d|3[01])日/g
   ];
   for (const re of patterns) for (const m of text.matchAll(re)) found.add(m[0]);
   return [...found];
