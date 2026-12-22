@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T04:13:15.519Z",
-  "source": "Free public FxEmbed RSS, with public X HTML fallback only",
+  "updated_at": "2026-12-22T04:15:21.574Z",
+  "source": "Free public RSS/HTML feeds; automatic calendar publishing enabled",
   "collection_scope": "Five official group accounts; public posts only; replies disabled on RSS request; reposts without original text excluded where identifiable",
   "latest_fetch": {
     "accounts": [
@@ -37,13 +37,14 @@
     ],
     "newly_extracted_posts": 0
   },
-  "note": "Review-only candidates. Historical candidates retained. Never automatically merged into data/events.json.",
+  "note": "Dated schedule-like posts are automatically merged into data/events.json; unclear or undated posts remain collected only.",
+  "calendar_events_published": 0,
   "warnings": [
-    "FRUITS ZIPPER (@FRUITS_ZIPPER): nitter.mie.foundation: Response was not RSS/Atom XML (https://nitter.gq/FRUITS_ZIPPER/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/FRUITS_ZIPPER/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/FRUITS_ZIPPER/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/FRUITS_ZIPPER",
-    "CANDY TUNE (@CANDY_TUNE_): nitter.mie.foundation: Response was not RSS/Atom XML (https://xitter.gq/CANDY_TUNE_/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/CANDY_TUNE_/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/CANDY_TUNE_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/candy_tune_",
-    "SWEET STEADY (@SWEET_STEADY): nitter.mie.foundation: Response was not RSS/Atom XML (https://teapawt.net/SWEET_STEADY/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/SWEET_STEADY/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/SWEET_STEADY/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/sweet_steady",
-    "CUTIE STREET (@CUTIE_STREET_): nitter.mie.foundation: Response was not RSS/Atom XML (https://teapaw.org/CUTIE_STREET_/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/CUTIE_STREET_/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/CUTIE_STREET_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/cutie_street_",
-    "MORE STAR (@MORE_STAR_): nitter.mie.foundation: Response was not RSS/Atom XML (https://nitter.gq/MORE_STAR_/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/MORE_STAR_/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/MORE_STAR_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/more_star_"
+    "FRUITS ZIPPER (@FRUITS_ZIPPER): nitter.mie.foundation: fetch failed nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/FRUITS_ZIPPER/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/FRUITS_ZIPPER/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/FRUITS_ZIPPER",
+    "CANDY TUNE (@CANDY_TUNE_): nitter.mie.foundation: fetch failed nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/CANDY_TUNE_/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/CANDY_TUNE_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/candy_tune_",
+    "SWEET STEADY (@SWEET_STEADY): nitter.mie.foundation: Response was not RSS/Atom XML (https://teapawt.org/SWEET_STEADY/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/SWEET_STEADY/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/SWEET_STEADY/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/sweet_steady",
+    "CUTIE STREET (@CUTIE_STREET_): nitter.mie.foundation: Response was not RSS/Atom XML (https://teapawt.net/CUTIE_STREET_/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/CUTIE_STREET_/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/CUTIE_STREET_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/cutie_street_",
+    "MORE STAR (@MORE_STAR_): nitter.mie.foundation: Response was not RSS/Atom XML (https://xitter.gq/MORE_STAR_/rss) nitter.mizuki.st: Response was not RSS/Atom XML (https://ruf.st/MORE_STAR_/rss) fxtwitter.com: HTTP 404 at https://fxtwitter.com/MORE_STAR_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/more_star_"
   ],
   "items": []
 }
