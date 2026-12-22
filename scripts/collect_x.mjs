@@ -3,13 +3,14 @@
  * KAWAII DAYS X collector.
  * Tries a free public FxEmbed RSS feed, then the public X profile HTML.
  * No X API, credentials, cookies, paid services, private endpoints, or bypass.
- * All output is review-only; never writes data/events.json.
+ * Dated schedule-like posts are automatically published to data/events.json.
  */
 import fs from "node:fs";
 import { load } from "cheerio";
 
 const SOURCES_PATH = "data/x_sources.json";
 const OUTPUT_PATH = "data/x_candidates.json";
+const EVENTS_PATH = "data/events.json";
 const GROUPS = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8")).groups;
 const LIMIT = 30;
 const HEADERS = {
@@ -46,7 +47,7 @@ function candidate({id, group, username, published, url, caption, method}) {
   return {id:"x_"+username+"_"+id,group,username,published_at:published||null,
     url:url||"https://x.com/"+username+"/status/"+id,caption,
     category_candidate:classify(caption),date_candidates:dates(caption),
-    ticket_url_candidates:ticketLinks(caption),collection_method:method,status:"needs_review"};
+    ticket_url_candidates:ticketLinks(caption),collection_method:method,status:"collected"};
 }
 function fromRss(xml, username, group) {
   const $ = load(xml,{xmlMode:true}), found=[];
@@ -128,10 +129,12 @@ async function main() {
     }
   }
   const items=[...combined.values()].sort((a,b)=>String(b.published_at||"").localeCompare(String(a.published_at||"")));
-  const payload={updated_at:new Date().toISOString(),source:"Free public FxEmbed RSS, with public X HTML fallback only",
+  const publishedEvents = publishToCalendar(items);
+  const payload={updated_at:new Date().toISOString(),source:"Free public RSS/HTML feeds; automatic calendar publishing enabled",
     collection_scope:"Five official group accounts; public posts only; replies disabled on RSS request; reposts without original text excluded where identifiable",
     latest_fetch:{accounts,newly_extracted_posts:extracted},
-    note:"Review-only candidates. Historical candidates retained. Never automatically merged into data/events.json.",
+    note:"Dated schedule-like posts are automatically merged into data/events.json; unclear or undated posts remain collected only.",
+    calendar_events_published:publishedEvents,
     warnings,items};
   fs.mkdirSync("data",{recursive:true});
   const temp=OUTPUT_PATH+".tmp";
