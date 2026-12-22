@@ -5,27 +5,52 @@
     "FRUITS ZIPPER": {
       "username": "FRUITS_ZIPPER",
       "url": "https://x.com/FRUITS_ZIPPER",
-      "feed_url": "https://fxtwitter.com/FRUITS_ZIPPER/feed.xml?count=30&with_replies=false"
+      "feed_url": "https://fxtwitter.com/FRUITS_ZIPPER/feed.xml?count=30&with_replies=false",
+      "feed_urls": [
+        "https://nitter.mie.foundation/FRUITS_ZIPPER/rss",
+        "https://nitter.mizuki.st/FRUITS_ZIPPER/rss",
+        "https://fxtwitter.com/FRUITS_ZIPPER/feed.xml?count=30&with_replies=false"
+      ]
     },
     "CANDY TUNE": {
       "username": "CANDY_TUNE_",
       "url": "https://x.com/candy_tune_",
-      "feed_url": "https://fxtwitter.com/CANDY_TUNE_/feed.xml?count=30&with_replies=false"
+      "feed_url": "https://fxtwitter.com/CANDY_TUNE_/feed.xml?count=30&with_replies=false",
+      "feed_urls": [
+        "https://nitter.mie.foundation/CANDY_TUNE_/rss",
+        "https://nitter.mizuki.st/CANDY_TUNE_/rss",
+        "https://fxtwitter.com/CANDY_TUNE_/feed.xml?count=30&with_replies=false"
+      ]
     },
     "SWEET STEADY": {
       "username": "SWEET_STEADY",
       "url": "https://x.com/sweet_steady",
-      "feed_url": "https://fxtwitter.com/SWEET_STEADY/feed.xml?count=30&with_replies=false"
+      "feed_url": "https://fxtwitter.com/SWEET_STEADY/feed.xml?count=30&with_replies=false",
+      "feed_urls": [
+        "https://nitter.mie.foundation/SWEET_STEADY/rss",
+        "https://nitter.mizuki.st/SWEET_STEADY/rss",
+        "https://fxtwitter.com/SWEET_STEADY/feed.xml?count=30&with_replies=false"
+      ]
     },
     "CUTIE STREET": {
       "username": "CUTIE_STREET_",
       "url": "https://x.com/cutie_street_",
-      "feed_url": "https://fxtwitter.com/CUTIE_STREET_/feed.xml?count=30&with_replies=false"
+      "feed_url": "https://fxtwitter.com/CUTIE_STREET_/feed.xml?count=30&with_replies=false",
+      "feed_urls": [
+        "https://nitter.mie.foundation/CUTIE_STREET_/rss",
+        "https://nitter.mizuki.st/CUTIE_STREET_/rss",
+        "https://fxtwitter.com/CUTIE_STREET_/feed.xml?count=30&with_replies=false"
+      ]
     },
     "MORE STAR": {
       "username": "MORE_STAR_",
       "url": "https://x.com/more_star_",
-      "feed_url": "https://fxtwitter.com/MORE_STAR_/feed.xml?count=30&with_replies=false"
+      "feed_url": "https://fxtwitter.com/MORE_STAR_/feed.xml?count=30&with_replies=false",
+      "feed_urls": [
+        "https://nitter.mie.foundation/MORE_STAR_/rss",
+        "https://nitter.mizuki.st/MORE_STAR_/rss",
+        "https://fxtwitter.com/MORE_STAR_/feed.xml?count=30&with_replies=false"
+      ]
     }
   },
   "content_types": [
