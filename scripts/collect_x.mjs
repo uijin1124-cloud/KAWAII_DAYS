@@ -92,11 +92,12 @@ async function main() {
       for (const item of result.items) combined.set(item.id,{...combined.get(item.id),...item});
       extracted += result.items.length;
       accounts.push({group,username:source.username,extracted_posts:result.items.length});
-      if (result.warning) warnings.push(group + " (@" + source.username + "): " + result.warning);
+      if (result.warning) { warnings.push(group + " (@" + source.username + "): " + result.warning); console.log("WARNING " + group + ": " + result.warning); }
       console.log(group + ": " + result.items.length + " public posts extracted");
     } catch (error) {
       accounts.push({group,username:source.username,extracted_posts:0});
       warnings.push(group + " (@" + source.username + "): " + error.message);
+      console.log("WARNING " + group + ": " + error.message);
       console.log(group + ": 0 public posts extracted (" + error.message + ")");
     }
   }
