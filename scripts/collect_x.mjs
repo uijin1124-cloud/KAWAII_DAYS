@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * KAWAII DAYS X public-post candidate collector.
- * Free, unauthenticated public HTML only. No API keys, cookies, paid services,
- * private endpoints, or access-control bypass. Review-only output.
+ * KAWAII DAYS X collector.
+ * Tries a free public FxEmbed RSS feed, then the public X profile HTML.
+ * No X API, credentials, cookies, paid services, private endpoints, or bypass.
+ * All output is review-only; never writes data/events.json.
  */
 import fs from "node:fs";
 import { load } from "cheerio";
@@ -12,8 +13,8 @@ const OUTPUT_PATH = "data/x_candidates.json";
 const GROUPS = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8")).groups;
 const LIMIT = 30;
 const HEADERS = {
-  "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-  "accept": "text/html,application/xhtml+xml"
+  "user-agent": "KAWAII-DAYS public feed reader (+https://github.com/uijin1124-cloud/KAWAII_DAYS)",
+  "accept": "application/rss+xml, application/xml, text/xml, text/html;q=0.8"
 };
 const clean = value => String(value || "").replace(/\s+/g, " ").trim();
 function classify(text) {
@@ -33,79 +34,103 @@ function dates(text) {
   ]) for (const m of text.matchAll(re)) found.add(m[0]);
   return [...found];
 }
-function links(text) {
+function ticketLinks(text) {
   const found = new Set();
-  for (const m of text.matchAll(/https?:\/\/[^\s<>「」]+/g)) {
+  for (const m of text.matchAll(/https?:\/\/[^\s<>「」"'&]+/g)) {
     const url = m[0].replace(/[),，。]+$/, "");
     if (/ticket|eplus|pia|l-tike|tiget|livepocket|passmarket|zaiko|asobiticket|tixplus/i.test(url)) found.add(url);
   }
   return [...found];
+}
+function candidate({id, group, username, published, url, caption, method}) {
+  return {id:"x_"+username+"_"+id,group,username,published_at:published||null,
+    url:url||"https://x.com/"+username+"/status/"+id,caption,
+    category_candidate:classify(caption),date_candidates:dates(caption),
+    ticket_url_candidates:ticketLinks(caption),collection_method:method,status:"needs_review"};
+}
+function fromRss(xml, username, group) {
+  const $ = load(xml,{xmlMode:true}), found=[];
+  $("item").each((_,el)=>{
+    const item=$(el);
+    const url=clean(item.find("link").first().text()||item.find("guid").first().text());
+    const match=url.match(/(?:x\.com|twitter\.com)\/([^/]+)\/status\/(\d+)/i);
+    if(!match || match[1].toLowerCase()!==username.toLowerCase()) return;
+    const html=item.find("description").first().text() || item.find("content\\\\:encoded").first().text() || "";
+    const body=load(html);
+    body("script,style").remove();
+    const caption=clean(body("body").text()||body.root().text());
+    if(!caption || /^RT\s*@/i.test(caption)) return;
+    const published=clean(item.find("pubDate").first().text());
+    const parsed=published && !Number.isNaN(Date.parse(published)) ? new Date(published).toISOString() : null;
+    found.push(candidate({id:match[2],group,username,published:parsed,url:"https://x.com/"+username+"/status/"+match[2],caption,method:"fxembed_public_rss"}));
+  });
+  return found.slice(0,LIMIT);
 }
 function fromHtml(html, username, group) {
   const $ = load(html), found = new Map();
   $('[data-testid="tweet"]').each((_, el) => {
     const node = $(el);
     const status = node.find('a[href*="/status/"]').toArray()
-      .map(a => $(a).attr("href") || "").find(h => new RegExp("^/" + username + "/status/\\d+").test(h));
+      .map(a => $(a).attr("href") || "").find(h => new RegExp("^/" + username + "/status/\\d+","i").test(h));
     if (!status) return;
-    const id = status.match(/status\/(\d+)/)?.[1];
+    const id = status.match(/status\/(\d+)/i)?.[1];
     const caption = clean(node.find('[data-testid="tweetText"]').text());
     if (!id || !caption || found.has(id)) return;
     const published = node.find("time").attr("datetime") || null;
-    found.set(id, {id:"x_" + username + "_" + id, group, username, published_at:published,
-      url:"https://x.com/" + username + "/status/" + id, caption,
-      category_candidate:classify(caption), date_candidates:dates(caption),
-      ticket_url_candidates:links(caption), collection_method:"public_profile_html", status:"needs_review"});
+    found.set(id,candidate({id,group,username,published,url:"https://x.com/"+username+"/status/"+id,caption,method:"public_profile_html"}));
   });
-  // Parse only tweet objects already embedded in the publicly served profile HTML.
-  const jsonRe = /"tweet_results"\s*:\s*\{\s*"result"\s*:\s*\{[\s\S]{0,120000}?"rest_id"\s*:\s*"(\d+)"[\s\S]{0,30000}?"full_text"\s*:\s*"((?:\\.|[^"\\])*)"/g;
-  for (const m of html.matchAll(jsonRe)) {
-    try {
-      const caption = clean(JSON.parse('"' + m[2] + '"'));
-      if (!caption || found.has(m[1])) continue;
-      found.set(m[1], {id:"x_" + username + "_" + m[1], group, username, published_at:null,
-        url:"https://x.com/" + username + "/status/" + m[1], caption,
-        category_candidate:classify(caption), date_candidates:dates(caption),
-        ticket_url_candidates:links(caption), collection_method:"public_profile_embedded_json", status:"needs_review"});
-    } catch {}
-  }
-  return [...found.values()].slice(0, LIMIT);
+  return [...found.values()].slice(0,LIMIT);
+}
+async function fetchText(url) {
+  const response=await fetch(url,{headers:HEADERS,redirect:"follow",signal:AbortSignal.timeout(25000)});
+  const body=await response.text();
+  if(!response.ok) throw new Error("HTTP "+response.status+" at "+response.url);
+  return {body,url:response.url};
 }
 async function collect(group, source) {
-  const response = await fetch(source.url, {headers:HEADERS, redirect:"follow", signal:AbortSignal.timeout(25000)});
-  const html = await response.text();
-  const finalUrl = response.url || source.url;
-  const blocked = /login|i\/flow\/login/i.test(new URL(finalUrl).pathname) ||
-    (/Sign in to X|Log in to X|ログイン.*X/i.test(html) && !html.includes('data-testid="tweet"'));
-  if (!response.ok || blocked) return {items:[], warning:"Public page blocked or redirected (HTTP " + response.status + ", " + finalUrl + ")."};
-  const items = fromHtml(html, source.username, group);
-  return {items, warning:items.length ? null : "Page loaded, but no public post records were exposed in its HTML."};
+  const errors=[];
+  if(source.feed_url) {
+    try {
+      const {body,url}=await fetchText(source.feed_url);
+      if(!/<rss[\s>]|<feed[\s>]/i.test(body)) throw new Error("Response was not RSS/Atom XML ("+url+")");
+      const items=fromRss(body,source.username,group);
+      if(items.length) return {items,method:"fxembed_public_rss",warning:null};
+      errors.push("FxEmbed RSS loaded but contained no parseable posts.");
+    } catch(error) { errors.push("FxEmbed RSS: "+error.message); }
+  }
+  try {
+    const {body,url}=await fetchText(source.url);
+    if(/\/(login|i\/flow\/login)/i.test(new URL(url).pathname)) throw new Error("redirected to login");
+    const items=fromHtml(body,source.username,group);
+    if(items.length) return {items,method:"public_profile_html",warning:null};
+    errors.push("X public HTML exposed no post records.");
+  } catch(error) { errors.push("X HTML: "+error.message); }
+  return {items:[],method:null,warning:errors.join(" ")};
 }
 async function main() {
-  const previous = fs.existsSync(OUTPUT_PATH) ? JSON.parse(fs.readFileSync(OUTPUT_PATH,"utf8")) : {items:[]};
-  const combined = new Map((previous.items || []).map(x=>[x.id,x]));
-  const warnings=[], accounts=[];
+  const previous=fs.existsSync(OUTPUT_PATH)?JSON.parse(fs.readFileSync(OUTPUT_PATH,"utf8")):{items:[]};
+  const combined=new Map((previous.items||[]).map(x=>[x.id,x]));
+  const warnings=[],accounts=[];
   let extracted=0;
-  for (const [group, source] of Object.entries(GROUPS)) {
+  for(const [group,source] of Object.entries(GROUPS)) {
     try {
-      const result = await collect(group, source);
-      for (const item of result.items) combined.set(item.id,{...combined.get(item.id),...item});
-      extracted += result.items.length;
-      accounts.push({group,username:source.username,extracted_posts:result.items.length});
-      if (result.warning) { warnings.push(group + " (@" + source.username + "): " + result.warning); console.log("WARNING " + group + ": " + result.warning); }
-      console.log(group + ": " + result.items.length + " public posts extracted");
-    } catch (error) {
-      accounts.push({group,username:source.username,extracted_posts:0});
-      warnings.push(group + " (@" + source.username + "): " + error.message);
-      console.log("WARNING " + group + ": " + error.message);
-      console.log(group + ": 0 public posts extracted (" + error.message + ")");
+      const result=await collect(group,source);
+      for(const item of result.items) combined.set(item.id,{...combined.get(item.id),...item});
+      extracted+=result.items.length;
+      accounts.push({group,username:source.username,method:result.method,extracted_posts:result.items.length});
+      if(result.warning){warnings.push(group+" (@"+source.username+"): "+result.warning);console.log("WARNING "+group+": "+result.warning);}
+      console.log(group+": "+result.items.length+" public posts extracted via "+(result.method||"no route"));
+    } catch(error) {
+      accounts.push({group,username:source.username,method:null,extracted_posts:0});
+      warnings.push(group+" (@"+source.username+"): "+error.message);
+      console.log("WARNING "+group+": "+error.message);
     }
   }
   const items=[...combined.values()].sort((a,b)=>String(b.published_at||"").localeCompare(String(a.published_at||"")));
-  const payload={updated_at:new Date().toISOString(),source:"Free unauthenticated X public profile HTML only",
-    collection_scope:"Five official group accounts; public posts only; replies/reposts without original text excluded where identifiable",
+  const payload={updated_at:new Date().toISOString(),source:"Free public FxEmbed RSS, with public X HTML fallback only",
+    collection_scope:"Five official group accounts; public posts only; replies disabled on RSS request; reposts without original text excluded where identifiable",
     latest_fetch:{accounts,newly_extracted_posts:extracted},
-    note:"Review-only candidates. Historical candidates are retained. Never automatically merged into data/events.json.",
+    note:"Review-only candidates. Historical candidates retained. Never automatically merged into data/events.json.",
     warnings,items};
   fs.mkdirSync("data",{recursive:true});
   const temp=OUTPUT_PATH+".tmp";
