@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T11:15:03.939Z",
+  "updated_at": "2026-12-22T12:14:20.053Z",
   "official_updated_at": "2026-12-22T06:53:14.579Z",
-  "youtube_updated_at": "2026-12-22T11:15:03.939Z",
+  "youtube_updated_at": "2026-12-22T12:14:20.053Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -745,17 +745,6 @@
     {
       "date": "2026-12-19",
       "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "【ヤバい】胸ヒットｴｸﾞ過ぎる。。。 #板倉可奈 #真鍋凪咲 #PangPangPang #きゃりーぱみゅぱみゅ #CUTIESTREET #きゅーすと",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/oMyQ9KikFfY",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
       "group": "FRUITS ZIPPER",
       "type": "video",
       "title": "【2027年】#お正月ZIPPER ライブ2Days開催決定㊗️🎍新年一発目から調子に乗っちゃお🎊#FRUITSZIPPER #ふるっぱー #フルーツジッパー",
@@ -863,17 +852,6 @@
       "venue": "",
       "url": "https://sweetsteady.asobisystem.com/news/detail/100037",
       "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "Snow Sparkle MVもうみてくれた？❄️ #SnowSparkle #SWEETSTEADY #すいすて",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/7lUlRNyikz8",
-      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-20",
@@ -1409,6 +1387,17 @@
       "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
+      "title": "【うるさいww】逆に仲悪くなる方法教えて。笑 #真鍋凪咲 #増田彩乃 #CUTIESTREET #きゅーすと",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/1VYzCVRjYoE",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
       "title": "【空耳】ギャルが可愛い👈？？ #川本笑瑠 #真鍋凪咲 #PARTYTIME #CUTIESTREET #きゅーすと",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
@@ -1603,6 +1592,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/FhE_Z9I4CNM",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "どんな気分の時でも聴けちゃう、、かも🎧 #ちょーだいHAPPY！ #SWEETSTEADY #すいすて",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/Pj0KFIMq9Tk",
       "source": "OFFICIAL YOUTUBE"
     },
     {
