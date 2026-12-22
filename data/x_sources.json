@@ -1,0 +1,40 @@
+{
+  "description": "KAWAII DAYS official X sources. Public posts only; replies and repost-only items are excluded where identifiable. No API credentials or paid services.",
+  "collection_status": "free_public_html_test",
+  "groups": {
+    "FRUITS ZIPPER": {
+      "username": "FRUITS_ZIPPER",
+      "url": "https://x.com/FRUITS_ZIPPER"
+    },
+    "CANDY TUNE": {
+      "username": "candy_tune_",
+      "url": "https://x.com/candy_tune_"
+    },
+    "SWEET STEADY": {
+      "username": "sweet_steady",
+      "url": "https://x.com/sweet_steady"
+    },
+    "CUTIE STREET": {
+      "username": "cutie_street_",
+      "url": "https://x.com/cutie_street_"
+    },
+    "MORE STAR": {
+      "username": "more_star_",
+      "url": "https://x.com/more_star_"
+    }
+  },
+  "content_types": [
+    "public_posts"
+  ],
+  "excluded_content_types": [
+    "replies",
+    "reposts_without_original_text",
+    "protected_posts",
+    "direct_messages"
+  ],
+  "notes": [
+    "Official group account handles cross-checked against public official/producer references where available; verify account identity if X changes handles.",
+    "Free unauthenticated public HTML only. No X API, paid API, login cookies, private endpoints, browser automation, or access-control bypass.",
+    "Extracted items are review-only candidates and are never automatically merged into data/events.json."
+  ]
+}
