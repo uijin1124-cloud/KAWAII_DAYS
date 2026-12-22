@@ -1,0 +1,51 @@
+name: Collect KAWAII DAYS X posts
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect_x.mjs"
+      - "data/x_sources.json"
+      - ".github/workflows/collect-x.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kawaii-days-x-collector
+  cancel-in-progress: false
+
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install XML/HTML parser
+        run: npm install --no-save cheerio@1.0.0
+      - name: Validate collector syntax
+        run: node --check scripts/collect_x.mjs
+      - name: Collect free public X posts via RSS/HTML
+        run: node scripts/collect_x.mjs
+      - name: Commit review-only candidates
+        run: |
+          git add -N data/x_candidates.json
+          if git diff --quiet -- data/x_candidates.json; then
+            echo "No X candidate changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/x_candidates.json
+          git commit -m "chore: refresh X public-post candidates"
+          git pull --rebase origin main
+          git push
