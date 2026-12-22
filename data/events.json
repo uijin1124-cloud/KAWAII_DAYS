@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-22T01:58:06.025Z",
+  "updated_at": "2026-12-22T02:52:48.964Z",
   "official_updated_at": "2026-12-22T00:45:09.405Z",
-  "youtube_updated_at": "2026-12-22T01:58:06.025Z",
+  "youtube_updated_at": "2026-12-22T02:52:48.964Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -482,17 +482,6 @@
       "venue": "",
       "url": "https://candytune.asobisystem.com/news/detail/99838",
       "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-17",
-      "date_kind": "published",
-      "group": "CANDY TUNE",
-      "type": "video",
-      "title": "LIVE ver 🎤🍫【2人だけの甘い時間 】#CANDYTUNE #きゃんちゅー #キスミーパティシエ",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/lpXcW0EvyB0",
-      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-17",
@@ -1578,6 +1567,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/MGMRZnCGEr0",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "published",
+      "group": "CANDY TUNE",
+      "type": "video",
+      "title": "みんなが嬉しい時に嬉しいと伝えたい人はだれ？🤔💭🧡南なつ #スペシャル感謝祭 #CANDYTUNE #きゃんちゅー",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/BEkmgIBTZs0",
       "source": "OFFICIAL YOUTUBE"
     },
     {
