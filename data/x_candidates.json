@@ -1,0 +1,49 @@
+{
+  "updated_at": "2026-12-22T04:09:02.364Z",
+  "source": "Free public FxEmbed RSS, with public X HTML fallback only",
+  "collection_scope": "Five official group accounts; public posts only; replies disabled on RSS request; reposts without original text excluded where identifiable",
+  "latest_fetch": {
+    "accounts": [
+      {
+        "group": "FRUITS ZIPPER",
+        "username": "FRUITS_ZIPPER",
+        "method": null,
+        "extracted_posts": 0
+      },
+      {
+        "group": "CANDY TUNE",
+        "username": "CANDY_TUNE_",
+        "method": null,
+        "extracted_posts": 0
+      },
+      {
+        "group": "SWEET STEADY",
+        "username": "SWEET_STEADY",
+        "method": null,
+        "extracted_posts": 0
+      },
+      {
+        "group": "CUTIE STREET",
+        "username": "CUTIE_STREET_",
+        "method": null,
+        "extracted_posts": 0
+      },
+      {
+        "group": "MORE STAR",
+        "username": "MORE_STAR_",
+        "method": null,
+        "extracted_posts": 0
+      }
+    ],
+    "newly_extracted_posts": 0
+  },
+  "note": "Review-only candidates. Historical candidates retained. Never automatically merged into data/events.json.",
+  "warnings": [
+    "FRUITS ZIPPER (@FRUITS_ZIPPER): FxEmbed RSS: HTTP 404 at https://fxtwitter.com/FRUITS_ZIPPER/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/FRUITS_ZIPPER",
+    "CANDY TUNE (@CANDY_TUNE_): FxEmbed RSS: HTTP 500 at https://fxtwitter.com/CANDY_TUNE_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/candy_tune_",
+    "SWEET STEADY (@SWEET_STEADY): FxEmbed RSS: HTTP 500 at https://fxtwitter.com/SWEET_STEADY/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/sweet_steady",
+    "CUTIE STREET (@CUTIE_STREET_): FxEmbed RSS: HTTP 500 at https://fxtwitter.com/CUTIE_STREET_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/cutie_street_",
+    "MORE STAR (@MORE_STAR_): FxEmbed RSS: HTTP 500 at https://fxtwitter.com/MORE_STAR_/feed.xml?count=30&with_replies=false X HTML: HTTP 403 at https://x.com/more_star_"
+  ],
+  "items": []
+}
