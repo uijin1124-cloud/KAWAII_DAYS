@@ -9,8 +9,6 @@ on:
     branches: [main]
     paths:
       - "scripts/collect_schedule.mjs"
-      - "scripts/collect_x.mjs"
-      - "data/x_sources.json"
       - ".github/workflows/update-schedule.yml"
 
 permissions:
@@ -81,37 +79,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/events.json
           git commit -m "chore: refresh official YouTube uploads"
-          git pull --rebase origin main
-          git push
-
-  x:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule == '0 */6 * * *')
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout latest main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Install parser
-        run: npm install --no-save cheerio@1.0.0
-      - name: Validate X collector syntax
-        run: node --check scripts/collect_x.mjs
-      - name: Collect official X public-post candidates (free, no API)
-        run: node scripts/collect_x.mjs
-      - name: Commit X candidate data
-        run: |
-          git add -N data/x_candidates.json
-          if git diff --quiet -- data/x_candidates.json; then
-            echo "No X candidate changes."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/x_candidates.json
-          git commit -m "chore: refresh X public-post candidates"
           git pull --rebase origin main
           git push
