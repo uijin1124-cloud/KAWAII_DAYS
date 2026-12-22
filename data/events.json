@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T17:42:18.176Z",
-  "official_updated_at": "2026-12-22T12:47:27.721Z",
+  "updated_at": "2026-12-22T18:40:50.244Z",
+  "official_updated_at": "2026-12-22T18:40:50.244Z",
   "youtube_updated_at": "2026-12-22T17:42:18.176Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
@@ -557,6 +557,17 @@
       "date_kind": "announcement",
       "group": "CUTIE STREET",
       "type": "goods",
+      "title": "12 25 [FRI] TV テレビ朝日『ミュージックステーション SUPERLIVE 2026』",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://cutiestreet.asobisystem.com/news/detail/97775",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-18",
+      "date_kind": "announcement",
+      "group": "CUTIE STREET",
+      "type": "goods",
       "title": "2026.12.18 12/27（日）「COUNTDOWN JAPAN 26/27」CUTIE STREET 物販情報",
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
@@ -858,17 +869,6 @@
       "date_kind": "announcement",
       "group": "CANDY TUNE",
       "type": "goods",
-      "title": "12 22 [TUE] TV 「Battle Spirits [Re] 絶界の空」(宮野静)",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://candytune.asobisystem.com/news/detail/100065",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "announcement",
-      "group": "CANDY TUNE",
-      "type": "goods",
       "title": "12 24 [THU] OTHER 🩵福山梨乃 BIRTHDAY🩵",
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
@@ -884,6 +884,17 @@
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
       "url": "https://candytune.asobisystem.com/news/detail/99883",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-20",
+      "date_kind": "announcement",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 25 [FRI] TV 「ミュージックステーション SUPERLIVE 2026」",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/news/detail/97933",
       "source": "OFFICIAL WEBSITE"
     },
     {
@@ -1488,21 +1499,10 @@
       "date_kind": "announcement",
       "group": "FRUITS ZIPPER",
       "type": "live",
-      "title": "12 22 [TUE] MAGAZINE 『JUNON 2月号』（真中）",
+      "title": "12 23 [WED] MAGAZINE 『ViVi 2月号』（鎮西）",
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
-      "url": "https://fruitszipper.asobisystem.com/news/detail/100290",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-22",
-      "date_kind": "announcement",
-      "group": "FRUITS ZIPPER",
-      "type": "live",
-      "title": "12 22 [TUE] RADIO MBSラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://fruitszipper.asobisystem.com/news/detail/96201",
+      "url": "https://fruitszipper.asobisystem.com/news/detail/99932",
       "source": "OFFICIAL WEBSITE"
     },
     {
@@ -1514,6 +1514,17 @@
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
       "url": "https://fruitszipper.asobisystem.com/news/detail/98001",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-22",
+      "date_kind": "announcement",
+      "group": "FRUITS ZIPPER",
+      "type": "live",
+      "title": "12 25 [FRI] TV テレビ朝日『とっておきのクリスマスプレゼント！ GIFT 〜 Girls Idol Festival Tokyo 〜』 有料会員",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://fruitszipper.asobisystem.com/news/detail/100311",
       "source": "OFFICIAL WEBSITE"
     },
     {
