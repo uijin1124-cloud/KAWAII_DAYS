@@ -15,6 +15,18 @@ function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" i
 function visible(){return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>selected.has(s.group))})).filter(e=>e.groups.length&&(!favoritesOnly||favorites.has(eventKey(e))));}
 function renderCalendar(){const y=cursor.getFullYear(),m=cursor.getMonth(),todayKey=iso(new Date());$("month").textContent=y+"년 "+(m+1)+"월";const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),days=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(d);}const events=visible();$("calendar").innerHTML=days.map(d=>{const key=iso(d),items=events.filter(e=>e.date===key),dayGroups=[...new Set(items.flatMap(e=>e.groups))];return '<button class="day '+(d.getMonth()!==m?'muted ':'')+(key===todayKey?'today ':'')+(key===iso(chosen)?'selected':'')+'" data-date="'+key+'" aria-label="'+key+(items.length?', 일정 '+items.length+'개':'')+'"><span class="daynum">'+d.getDate()+'</span><span class="dotline">'+dayGroups.slice(0,5).map(g=>{const gi=groupIndex(g);return '<i class="dot '+(gi>=0?'g'+gi:'')+'"></i>';}).join("")+'</span>'+(items.length?'<span class="more">'+items.length+'개</span>':'')+(notes[key]?' <span class="note-mark" title="메모 있음">✎</span>':'')+'</button>';}).join("");$("calendar").onclick=e=>{const b=e.target.closest("[data-date]");if(!b)return;chosen=new Date(b.dataset.date+"T12:00:00");cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);$("date-jump").value=iso(chosen);renderCalendar();renderEvents();};}
 
+function renderEvents(){
+ const key=iso(chosen),items=visible().filter(e=>e.date===key);
+ $("selected-date").textContent=chosen.getFullYear()+"년 "+(chosen.getMonth()+1)+"월 "+chosen.getDate()+"일";
+ $("count").textContent=items.length+"개 행사";
+ $("events").innerHTML=items.length?items.map(e=>{
+  const sources=e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}],fav=favorites.has(eventKey(e));
+  const official=sources.map(s=>'<a class="event-group-link official-link" href="'+escapeHtml(s.url||e.url||"#")+'" target="_blank" rel="noopener">'+escapeHtml(s.group||"공식")+' 공식 사이트 ↗</a>').join("");
+  const tickets=(e.ticketLinks||[]).map(t=>'<a class="event-group-link ticket-link" href="'+escapeHtml(t.url)+'" target="_blank" rel="noopener">티켓 예매 ↗</a>').join("");
+  return '<article class="event"><button class="favorite-button'+(fav?' active':'')+'" data-favorite="'+escapeHtml(eventKey(e))+'" type="button" aria-label="'+(fav?'즐겨찾기 해제':'오시 일정으로 등록')+'">'+(fav?'♥':'♡')+'</button><div class="event-main"><div class="event-title">'+escapeHtml(e.title)+'</div><div class="event-meta">'+escapeHtml(e.category)+'</div><div class="event-links">'+official+tickets+'</div></div></article>';
+ }).join(""):'<p class="empty">'+(favoritesOnly?'오시로 등록한 일정이 없어요. 일정 옆 ♡를 눌러 등록해 보세요.':'등록된 일정이 없어요.')+'</p>';
+ renderNote();
+}
 $("events").addEventListener("click",e=>{const b=e.target.closest("[data-favorite]");if(!b)return;const key=b.dataset.favorite;favorites.has(key)?favorites.delete(key):favorites.add(key);saveFavorites();renderCalendar();renderEvents();});
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("day-note").addEventListener("input",()=>{saveNote();renderCalendar();});
