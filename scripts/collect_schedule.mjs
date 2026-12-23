@@ -134,7 +134,7 @@ function dateVariants(isoDate) {
     `${y}.${m}.${d}`, `${m}.${d}`
   ].map(normalizeMatchText);
 }
-async function findTicketFromGroupAnnouncements(cfg, title, date, venue) {
+async function findTicketFromGroupAnnouncements(cfg, title, date) {
   let html;
   try { html = await get(cfg.site); } catch { return ""; }
   const $ = load(html), origin = new URL(cfg.site).origin;
@@ -221,7 +221,7 @@ async function collectSchedule(group, cfg, out) {
       if (!date) { console.warn(`DATE SKIPPED ${group}: no valid date in schedule entry: ${href} | ${anchorText}`); continue; }
       const title=anchorText.replace(/^\d{1,2}\s+\d{1,2}\s+\[[A-Z]{3}\]\s*/i,"").trim();
       if (!title) { console.warn(`TITLE SKIPPED ${group}: ${href}`); continue; }
-      const venueMatch=title.match(/(?:＠|@)\\s*([^@＠]+)/);
+      const venueMatch=title.match(/(?:＠|@)\s*([^@＠]+)/);
       let detailText="", detailDate=null, ticketUrl="";
       try {
         const detailHtml=await get(href), detail$=load(detailHtml);
@@ -229,13 +229,12 @@ async function collectSchedule(group, cfg, out) {
         detailDate=parseDetailDate(detailText,requested.year);
         ticketUrl=extractTicketUrl(detail$,href);
         if (!ticketUrl) ticketUrl=await extractTicketFromOfficialAnnouncements(detail$,href);
-        if (!ticketUrl && /生誕|バースデー|birthday|live|ライブ|公演|concert|ツアー/i.test(title)) ticketUrl=await findTicketFromGroupAnnouncements(cfg,title,date,venueMatch?.[1]||"");
+        if (!ticketUrl && /生誕|バースデー|birthday|live|ライブ|公演|concert|ツアー/i.test(title)) ticketUrl=await findTicketFromGroupAnnouncements(cfg,title,date);
       } catch(e) { console.warn(`DETAIL CHECK ${group}: ${href}: ${e.message}`); }
       if (detailDate && date!==detailDate) {
         console.warn(`DATE CONFLICT ${group}: schedule=${date}, detail=${detailDate}; excluded ${href}`);
         continue;
       }
-      const venueMatch=title.match(/(?:＠|@)\s*([^@＠]+)/);
       out.push({date,date_kind:"event",group,type:classifySchedule(title+" "+detailText),title,detail:"",venue:venueMatch?clean(venueMatch[1]):"",url:href,...(ticketUrl?{ticket_url:ticketUrl}:{}),source:"OFFICIAL SCHEDULE",date_verification:detailDate?"schedule+detail":"schedule"});
       added++;
       await sleep(80);
@@ -291,7 +290,7 @@ async function collectYoutube(group,cfg,out) {
     if(!id || !title) continue;
     const rawDate=clean(video.upload_date||"");
     let published=null;
-    if(/^\\d{8}$/.test(rawDate)) published=new Date(`${rawDate.slice(0,4)}-${rawDate.slice(4,6)}-${rawDate.slice(6,8)}T12:00:00Z`);
+    if(/^\d{8}$/.test(rawDate)) published=new Date(`${rawDate.slice(0,4)}-${rawDate.slice(4,6)}-${rawDate.slice(6,8)}T12:00:00Z`);
     else if(Number.isFinite(video.release_timestamp)) published=new Date(video.release_timestamp*1000);
     else if(Number.isFinite(video.timestamp)) published=new Date(video.timestamp*1000);
     if(!published || Number.isNaN(published.getTime())) continue;
