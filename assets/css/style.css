@@ -52,3 +52,11 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 /* Separate official information and ticket booking links */
 .event-group-link.official-link{background:#fff5f9;color:#bd7896}
 .event-group-link.ticket-link{background:#f1fbf7;border-color:#cdeadd;color:#57977c}
+
+
+.ticket-entry{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ticket-status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 7px;font-size:10px;font-weight:800;line-height:1;white-space:nowrap}
+.ticket-status.available{background:#e5f6ec;color:#36865c;border:1px solid #c4e8d1}
+.ticket-status.upcoming{background:#fff4dc;color:#a97924;border:1px solid #f1dfb4}
+.ticket-status.soldout{background:#fff0f0;color:#c36b72;border:1px solid #f0d0d2}
+.ticket-status.unknown{background:#f5f1f4;color:#8d7d88;border:1px solid #e8dfe5}
