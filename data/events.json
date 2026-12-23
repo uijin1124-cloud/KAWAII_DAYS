@@ -2095,8 +2095,8 @@
     "ticketLinks": [
       {
         "label": "チケットぴあ",
-        "url": "https://lp.p.pia.jp/event/music/515844/index.html",
-        "source": "manual-web-verified"
+        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643526",
+        "source": "verified-web"
       }
     ]
   },
@@ -2348,9 +2348,9 @@
     "venue": "",
     "ticketLinks": [
       {
-        "label": "LIVET / Melon Ticket",
-        "url": "https://to.livet.one/CS2027WINTERG",
-        "source": "manual-web-verified"
+        "label": "Melon Ticket Global",
+        "url": "https://tkglobal.melon.com/",
+        "source": "official-ticket-platform"
       }
     ]
   },
