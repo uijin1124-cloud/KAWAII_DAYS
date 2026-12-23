@@ -276,7 +276,6 @@ async function collectYoutube(group,cfg,out) {
     "--skip-download",
     "--no-warnings",
     "--ignore-errors",
-    "--extractor-args","youtube:player_client=web",
     channelUrl
   ],{encoding:"utf8",maxBuffer:80*1024*1024,timeout:240000});
   if(result.error) throw new Error(`yt-dlp failed for ${group}: ${result.error.message}`);
