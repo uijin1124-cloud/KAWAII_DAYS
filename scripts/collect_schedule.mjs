@@ -88,6 +88,7 @@ function ticketPlatformLabel(host){
  return "チケット";
 }
 const searchDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let searchedEventCount=0,matchedTicketCount=0;
 async function searchTicketLinks(event){
  if(!["LIVE","EVENT"].includes(event.category))return [];
  const groupText=(event.groups||[]).join(" ");
@@ -95,7 +96,7 @@ async function searchTicketLinks(event){
  try{
   const endpoint="https://www.bing.com/search?format=rss&q="+encodeURIComponent(query);
   const response=await fetch(endpoint,{headers:{"user-agent":"Mozilla/5.0 (compatible; KAWAII-DAYS/1.0)"},signal:AbortSignal.timeout(12000)});
-  if(!response.ok)return [];
+  if(!response.ok){console.log("Bing search HTTP",response.status,event.title);return [];}
   const xml=await response.text(),$=cheerio.load(xml,{xmlMode:true}),results=[];
   $("item").each((_,item)=>{
    const title=$(item).find("title").first().text().trim();
@@ -106,14 +107,15 @@ async function searchTicketLinks(event){
    if(!/^https?:$/.test(parsed.protocol)||!ticketHosts.test(parsed.hostname))return;
    const haystack=normalize(title+" "+description);
    const eventName=normalize(event.title);
-   const meaningful=eventName.length>=5?eventName:normalize(event.title.replace(/[「」『』【】]/g,""));
-   const titleHit=meaningful.length>=5&&haystack.includes(meaningful);
+   const titleScore=commonRun(eventName,haystack);
+   const titleHit=titleScore>=Math.max(6,Math.min(14,Math.floor(eventName.length*0.45)));
    const dateHit=eventDateTerms(event.date).some(term=>haystack.includes(normalize(term)));
-   if(!titleHit||!dateHit)return;
+   const groupHit=(event.groups||[]).some(group=>haystack.includes(normalize(group)));
+   if(!titleHit||!dateHit||!groupHit)return;
    if(!results.some(x=>x.url===parsed.href))results.push({label:ticketPlatformLabel(parsed.hostname),url:parsed.href,source:"web-search",verifiedBy:"title+date"});
   });
   return results.slice(0,3);
- }catch(error){console.log("Ticket web search skipped:",event.title,error.message);return [];}
+ }catch(error){console.log("Ticket web search failed:",event.date,event.title,error.message);return [];}
 }
 const knownTicketLinks=[
  {date:"2027-01-07",title:"奥田彩友 BIRTHDAY",label:"チケットぴあ",url:"https://lp.p.pia.jp/event/music/515844/index.html"},
@@ -130,6 +132,8 @@ for(const event of merged){
   }
  }
  const searched=await searchTicketLinks(event);
+ searchedEventCount++;
+ matchedTicketCount+=searched.length;
  for(const link of searched)if(!foundLinks.some(x=>x.url===link.url))foundLinks.push(link);
  for(const link of knownTicketLinks.filter(x=>x.date===event.date&&event.title.includes(x.title)))if(!foundLinks.some(x=>x.url===link.url))foundLinks.push({...link,source:"verified-manual"});
  event.ticketLinks=foundLinks;
@@ -141,3 +145,4 @@ if(!events.length)throw new Error("No schedule events collected; keeping previou
 await fs.mkdir("data",{recursive:true});
 await fs.writeFile("data/events.json",JSON.stringify(events,null,2)+"\n");
 console.log("Collected",found.length,"source entries into",events.length,"calendar events.");
+console.log("Ticket web search:",searchedEventCount,"events checked;",matchedTicketCount,"matching links found.");
