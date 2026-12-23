@@ -2091,7 +2091,14 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/47116",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://lp.p.pia.jp/event/music/515844/index.html",
+        "source": "manual-web-verified"
+      }
+    ]
   },
   {
     "date": "2027-01-09",
@@ -2314,7 +2321,14 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/46305",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
+        "source": "manual-web-verified"
+      }
+    ]
   },
   {
     "date": "2027-01-23",
@@ -2331,7 +2345,14 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/42855",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "LIVET / Melon Ticket",
+        "url": "https://to.livet.one/CS2027WINTERG",
+        "source": "manual-web-verified"
+      }
+    ]
   },
   {
     "date": "2027-01-23",
@@ -2440,7 +2461,14 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/46295",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+        "source": "manual-web-verified"
+      }
+    ]
   },
   {
     "date": "2027-01-31",
@@ -2481,6 +2509,13 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/46296",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
+        "source": "manual-web-verified"
+      }
+    ]
   }
 ]
