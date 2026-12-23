@@ -1,14 +1,16 @@
 {
-  "updated_at": "2026-12-23T03:48:21.328Z",
+  "updated_at": "2026-12-23T04:50:38.247Z",
   "official_updated_at": "2026-12-23T00:45:17.781Z",
-  "youtube_updated_at": "2026-12-23T03:48:21.328Z",
+  "youtube_updated_at": "2026-12-23T04:50:38.247Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
     "videos": "Official YouTube channel RSS feeds"
   },
   "collection_warnings": [
+    "FRUITS ZIPPER youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCQG8tNnV4hKetLhMb4MopHQ",
     "CANDY TUNE youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCU0PgOXf0lxzVxN2TLzMJkw",
+    "CUTIE STREET youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCEz-AFAg3EUKsxraad1puQA",
     "MORE STAR youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCBkLxz038AbxBA8CMw6o9oA"
   ],
   "events": [
