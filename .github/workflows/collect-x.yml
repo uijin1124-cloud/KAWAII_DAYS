@@ -1,15 +1,7 @@
 name: Collect KAWAII DAYS X posts
 
 on:
-  schedule:
-    - cron: "15 */6 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/collect_x.mjs"
-      - "data/x_sources.json"
-      - ".github/workflows/collect-x.yml"
 
 permissions:
   contents: write
