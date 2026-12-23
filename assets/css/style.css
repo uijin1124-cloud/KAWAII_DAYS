@@ -48,3 +48,7 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 @media(max-width:760px){.favorite-filter{padding:6px 9px;font-size:10px}.groups{gap:6px}}
 
 [hidden]{display:none!important}
+
+/* Separate official information and ticket booking links */
+.event-group-link.official-link{background:#fff5f9;color:#bd7896}
+.event-group-link.ticket-link{background:#f1fbf7;border-color:#cdeadd;color:#57977c}
