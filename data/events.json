@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T13:35:29.697Z",
+  "updated_at": "2026-12-23T14:50:00.719Z",
   "official_updated_at": "2026-12-23T12:47:25.285Z",
-  "youtube_updated_at": "2026-12-23T13:35:29.697Z",
+  "youtube_updated_at": "2026-12-23T14:50:00.719Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -2074,6 +2074,5 @@
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
     }
-  ],
-  "instagram_updated_at": "2026-12-23T13:40:31.783Z"
+  ]
 }
