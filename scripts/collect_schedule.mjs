@@ -47,6 +47,37 @@ for(const item of found){
   merged.push({date:item.date,title:item.title,category:item.category,groups:[item.group],sources:[{group:item.group,url:item.url,title:item.title}],url:item.url,venue:item.venue});
  }
 }
+// Collect booking links only from recognized ticketing platforms.
+const ticketHosts=/(^|\\.)((eplus\\.jp)|(l-tike\\.com)|(pia\\.jp)|(t\\.pia\\.jp)|(livepocket\\.jp)|(tiget\\.net)|(asobistage\\.com)|(tixplus\\.jp)|(ticket\\.tickebo\\.jp)|(ticket\\.rakuten\\.co\\.jp)|(teket\\.jp)|(zaiko\\.io)|(passmarket\\.yahoo\\.co\\.jp)|(cnplayguide\\.com)|(ticket\\.dmm\\.com))$/i;
+const ticketCache=new Map();
+async function getTicketLinks(source){
+ if(ticketCache.has(source.url))return ticketCache.get(source.url);
+ const task=(async()=>{
+  try{
+   const response=await fetch(source.url,{headers:{"user-agent":"KAWAII-DAYS schedule collector/1.0"},signal:AbortSignal.timeout(10000)});
+   if(!response.ok)return [];
+   const html=await response.text(),$=cheerio.load(html),links=[];
+   $("a[href]").each((_,a)=>{
+    const href=$(a).attr("href");if(!href)return;
+    let parsed;try{parsed=new URL(href,source.url);}catch{return;}
+    if(!/^https?:$/.test(parsed.protocol)||!ticketHosts.test(parsed.hostname))return;
+    const label=$(a).text().replace(/\\s+/g," ").trim()||parsed.hostname;
+    if(!links.some(x=>x.url===parsed.href))links.push({label:label.slice(0,60),url:parsed.href});
+   });
+   return links;
+  }catch{return [];}
+ })();
+ ticketCache.set(source.url,task);return task;
+}
+for(const event of merged){
+ const foundLinks=[];
+ for(const source of event.sources){
+  for(const link of await getTicketLinks(source)){
+   if(!foundLinks.some(x=>x.url===link.url))foundLinks.push({...link,group:source.group});
+  }
+ }
+ event.ticketLinks=foundLinks;
+}
 const events=merged.sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
 if(!events.length)throw new Error("No schedule events collected; keeping previous data.");
 await fs.mkdir("data",{recursive:true});
