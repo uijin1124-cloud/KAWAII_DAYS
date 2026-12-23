@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fb">
+  <meta name="description" content="KAWAII LAB. 공식 유튜브 영상 추천">
+  <title>유튜브 추천 | KAWAII DAYS</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="videos-page">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="KAWAII DAYS home"><span class="brand-mark">♡</span><span>KAWAII DAYS</span></a>
+    <p class="tagline">KAWAII LAB. video picks</p>
+    <nav class="main-nav" aria-label="메인 메뉴">
+      <a class="nav-link" href="./">일정 캘린더</a>
+      <a class="nav-link active" href="videos.html">유튜브 추천 <span>▶</span></a>
+    </nav>
+  </header>
+  <main class="page">
+    <section class="video-hero">
+      <div>
+        <p class="eyebrow">FRESH FROM KAWAII LAB.</p>
+        <h1>오늘의 카와이,<br><span>영상으로 만나기.</span></h1>
+        <p class="hero-copy">다섯 그룹의 공식 유튜브 영상 중 마음에 드는 콘텐츠를 발견해 보세요 ♡</p>
+      </div>
+      <div class="hero-heart" aria-hidden="true">▶</div>
+    </section>
+    <section class="video-page-section" aria-labelledby="featured-heading">
+      <div class="section-heading">
+        <div><p class="section-eyebrow">TODAY'S PICK</p><h2 id="featured-heading">오늘의 추천 ♡</h2></div>
+        <span class="section-note">공식 채널 영상</span>
+      </div>
+      <div id="featured-video" class="featured-video"><div class="empty-state">추천 영상을 불러오고 있어요…</div></div>
+    </section>
+    <section class="video-page-section" aria-labelledby="all-videos-heading">
+      <div class="section-heading video-list-heading">
+        <div><p class="section-eyebrow">WATCH MORE</p><h2 id="all-videos-heading">최신 영상 모아보기</h2></div>
+        <span id="video-count" class="result-count">불러오는 중…</span>
+      </div>
+      <div id="video-filters" class="chips video-filters" aria-label="그룹 필터"></div>
+      <div id="all-videos" class="video-grid video-page-grid"><div class="empty-state">영상을 불러오고 있어요…</div></div>
+    </section>
+    <footer class="site-footer">
+      <p>♡ KAWAII DAYS</p>
+      <p>비공식 팬 프로젝트 · 영상은 각 공식 YouTube 채널에서 재생됩니다.</p>
+      <p>Not affiliated with ASOBISYSTEM or KAWAII LAB.</p>
+    </footer>
+  </main>
+  <script src="assets/js/videos.js"></script>
+</body>
+</html>
