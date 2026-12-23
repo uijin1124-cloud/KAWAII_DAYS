@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T12:12:53.032Z",
-  "official_updated_at": "2026-12-23T06:52:26.961Z",
+  "updated_at": "2026-12-23T12:47:25.285Z",
+  "official_updated_at": "2026-12-23T12:47:25.285Z",
   "youtube_updated_at": "2026-12-23T12:12:53.032Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
@@ -407,17 +407,6 @@
     },
     {
       "date": "2026-12-16",
-      "date_kind": "announcement",
-      "group": "CANDY TUNE",
-      "type": "live",
-      "title": "2026.12.16 12/16(水)「CANDY TUNE 福山梨乃 生誕祭 2026」当日券販売のお知らせ",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://candytune.asobisystem.com/news/detail/99742",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-16",
       "date_kind": "event",
       "group": "CANDY TUNE",
       "type": "goods",
@@ -517,28 +506,6 @@
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
       "url": "https://morestar.asobisystem.com/news/detail/99837",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-18",
-      "date_kind": "announcement",
-      "group": "CUTIE STREET",
-      "type": "goods",
-      "title": "12 23 [WED] TV テレビ東京『KAWAII FARM』",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://cutiestreet.asobisystem.com/news/detail/100207",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-18",
-      "date_kind": "announcement",
-      "group": "CUTIE STREET",
-      "type": "goods",
-      "title": "12 25 [FRI] TV テレビ朝日『ミュージックステーション SUPERLIVE 2026』",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://cutiestreet.asobisystem.com/news/detail/97775",
       "source": "OFFICIAL WEBSITE"
     },
     {
@@ -808,39 +775,6 @@
       "venue": "",
       "url": "https://www.youtube.com/shorts/FtQtRVEzE70",
       "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "announcement",
-      "group": "CANDY TUNE",
-      "type": "goods",
-      "title": "12 23 [WED] MAGAZINE 「CanCam」2月号 (立花琴未)",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://candytune.asobisystem.com/news/detail/100411",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "announcement",
-      "group": "CANDY TUNE",
-      "type": "goods",
-      "title": "12 24 [THU] OTHER 🩵福山梨乃 BIRTHDAY🩵",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://candytune.asobisystem.com/news/detail/91604",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "announcement",
-      "group": "CANDY TUNE",
-      "type": "goods",
-      "title": "12 24 [THU] TV NTV「Oha!4 NEWS LIVE」(福山梨乃・桐原美月)",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://candytune.asobisystem.com/news/detail/100408",
-      "source": "OFFICIAL WEBSITE"
     },
     {
       "date": "2026-12-20",
@@ -1486,6 +1420,50 @@
     },
     {
       "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 23 [WED] MAGAZINE 「CanCam」2月号 (立花琴未)",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/news/detail/100411",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 24 [THU] OTHER 🩵福山梨乃 BIRTHDAY🩵",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/news/detail/91604",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CANDY TUNE",
+      "type": "goods",
+      "title": "12 24 [THU] TV NTV「Oha!4 NEWS LIVE」(福山梨乃・桐原美月)",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/news/detail/100408",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CANDY TUNE",
+      "type": "live",
+      "title": "2026.12.23 「ユニ春！ライブ 2027 CANDY TUNE at UNIVERSAL STUDIOS JAPAN」出演決定！FC先行開始！",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/news/detail/98076",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-23",
       "date_kind": "published",
       "group": "CANDY TUNE",
       "type": "video",
@@ -1527,6 +1505,50 @@
       "venue": "",
       "url": "https://www.youtube.com/shorts/MSzf3MRBXNs",
       "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CUTIE STREET",
+      "type": "goods",
+      "title": "12 23 [WED] TV テレビ東京『KAWAII FARM』",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://cutiestreet.asobisystem.com/news/detail/100207",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CUTIE STREET",
+      "type": "goods",
+      "title": "12 24 [THU] TV NHK『ほっとニュース北海道』",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://cutiestreet.asobisystem.com/news/detail/100497",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CUTIE STREET",
+      "type": "goods",
+      "title": "12 25 [FRI] TV テレビ朝日『ミュージックステーション SUPERLIVE 2026』",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://cutiestreet.asobisystem.com/news/detail/97775",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "announcement",
+      "group": "CUTIE STREET",
+      "type": "live",
+      "title": "2026.12.23 「ユニ春！ライブ 2027 CUTIE STREET at UNIVERSAL STUDIOS JAPAN」出演決定！FC先行開始！",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://cutiestreet.asobisystem.com/news/detail/98077",
+      "source": "OFFICIAL WEBSITE"
     },
     {
       "date": "2026-12-23",
