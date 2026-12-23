@@ -5,6 +5,7 @@
  * so dates are never borrowed from a neighbouring card.
  */
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import { load } from "cheerio";
 
 const JST = "Asia/Tokyo";
@@ -266,17 +267,43 @@ async function collectHomepage(group,cfg,out) {
   return added;
 }
 async function collectYoutube(group,cfg,out) {
-  const xml=await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${cfg.youtubeId}`);
-  const $=load(xml,{xmlMode:true}); let added=0;
-  $("entry").each((_,el)=>{
-    const e=$(el), title=clean(e.find("title").first().text()), link=e.find("link").attr("href"), published=e.find("published").first().text();
-    if(!title||!link||!published) return;
-    const d=new Date(published); if(Number.isNaN(d.getTime())) return;
-    const date=new Intl.DateTimeFormat("en-CA",{timeZone:JST,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
-    out.push({date,date_kind:"published",group,type:"video",title,detail:"공식 YouTube 채널 공개 영상",venue:"",url:link,source:"OFFICIAL YOUTUBE"});
+  // yt-dlp reads the channel's complete /videos playlist, not just the
+  // small recent window exposed by YouTube's RSS feed.
+  const channelUrl=`https://www.youtube.com/channel/${cfg.youtubeId}/videos`;
+  const result=spawnSync("yt-dlp",[
+    "--flat-playlist",
+    "--dump-single-json",
+    "--skip-download",
+    "--no-warnings",
+    "--ignore-errors",
+    "--extractor-args","youtube:player_client=web",
+    channelUrl
+  ],{encoding:"utf8",maxBuffer:80*1024*1024,timeout:240000});
+  if(result.error) throw new Error(`yt-dlp failed for ${group}: ${result.error.message}`);
+  if(result.status!==0 && !result.stdout) throw new Error(`yt-dlp exited ${result.status} for ${group}: ${clean(result.stderr).slice(0,500)}`);
+  let playlist;
+  try { playlist=JSON.parse(result.stdout); }
+  catch { throw new Error(`Could not parse yt-dlp playlist for ${group}: ${clean(result.stderr).slice(0,500)}`); }
+  const entries=Array.isArray(playlist.entries)?playlist.entries:[];
+  let added=0;
+  for(const video of entries) {
+    if(!video || video.is_live || video.was_live) continue;
+    const id=clean(video.id);
+    const title=clean(video.title);
+    if(!id || !title) continue;
+    const rawDate=clean(video.upload_date||"");
+    let published=null;
+    if(/^\\d{8}$/.test(rawDate)) published=new Date(`${rawDate.slice(0,4)}-${rawDate.slice(4,6)}-${rawDate.slice(6,8)}T12:00:00Z`);
+    else if(Number.isFinite(video.release_timestamp)) published=new Date(video.release_timestamp*1000);
+    else if(Number.isFinite(video.timestamp)) published=new Date(video.timestamp*1000);
+    if(!published || Number.isNaN(published.getTime())) continue;
+    const date=new Intl.DateTimeFormat("en-CA",{timeZone:JST,year:"numeric",month:"2-digit",day:"2-digit"}).format(published);
+    const url=`https://www.youtube.com/watch?v=${id}`;
+    out.push({date,date_kind:"published",group,type:"video",title,detail:"공식 YouTube 채널 업로드 영상",venue:"",url,source:"OFFICIAL YOUTUBE"});
     added++;
-  });
-  console.log(`${group}: ${added} YouTube uploads`);
+  }
+  if(!added) throw new Error(`No dated videos found for ${group}; refusing to replace its existing archive.`);
+  console.log(`${group}: ${added} videos found in channel upload playlist`);
   return added;
 }
 async function main() {
@@ -319,7 +346,7 @@ async function main() {
   if(!collected.length || !events.length) throw new Error(`No fresh items collected in ${mode}; refusing to overwrite data.`);
   const warnings=[...(mode==="official"? (previous.collection_warnings||[]).filter(x=>x.toLowerCase().includes("youtube")):mode==="youtube"?(previous.collection_warnings||[]).filter(x=>!x.toLowerCase().includes("youtube")):[]),...failures];
   const now=new Date().toISOString();
-  const payload={updated_at:now,official_updated_at:mode==="youtube"?previous.official_updated_at:now,youtube_updated_at:mode==="official"?previous.youtube_updated_at:now,sources:{schedules:"Five individual KAWAII LAB. official schedule pages (JavaScript collector)",notices:"Five individual KAWAII LAB. official websites",videos:"Official YouTube channel RSS feeds"},collection_warnings:warnings,events};
+  const payload={updated_at:now,official_updated_at:mode==="youtube"?previous.official_updated_at:now,youtube_updated_at:mode==="official"?previous.youtube_updated_at:now,sources:{schedules:"Five individual KAWAII LAB. official schedule pages (JavaScript collector)",notices:"Five individual KAWAII LAB. official websites",videos:"Official YouTube channel upload playlists (yt-dlp)"},collection_warnings:warnings,events};
   fs.mkdirSync("data",{recursive:true});
   const temp=path+".tmp"; fs.writeFileSync(temp,JSON.stringify(payload,null,2)+"\n");
   JSON.parse(fs.readFileSync(temp,"utf8"));
