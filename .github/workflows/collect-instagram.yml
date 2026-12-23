@@ -1,15 +1,7 @@
 name: Collect KAWAII DAYS Instagram posts
 
 on:
-  schedule:
-    - cron: "45 */6 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/collect_instagram.mjs"
-      - "data/instagram_sources.json"
-      - ".github/workflows/collect-instagram.yml"
 
 permissions:
   contents: write
@@ -48,6 +40,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/instagram_candidates.json data/events.json
-          git commit -m "chore: publish Instagram posts and refresh calendar"
+          git commit -m "chore: publish Instagram candidates and refresh calendar"
           git pull --rebase origin main
           git push
