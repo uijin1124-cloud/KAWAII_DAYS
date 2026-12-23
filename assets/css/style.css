@@ -36,3 +36,13 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 .day.today:not(.selected){background:#fffdf7}
 .weekdays span+span{border-left:1px solid #f0dfe7}
 @media(max-width:760px){.calendar-controls{gap:7px}.calendar-controls .month{order:0}.today-btn,.date-jump-wrap{height:33px}.date-jump-wrap{padding:0 10px}.day .more{font-size:8px;padding:2px 4px}}
+
+
+/* Oshi favorites */
+.favorite-filter{border:1px solid #efc3d3;background:#fff7fa;color:#c47b99;border-radius:20px;padding:7px 11px;font:800 10px Nunito,'Noto Sans KR',sans-serif;cursor:pointer;box-shadow:0 2px 6px #f4e7ed66;white-space:nowrap;transition:all .18s}
+.favorite-filter.active{background:#f9dce8;border-color:#e99bb8;color:#b95e82;box-shadow:0 3px 9px #eacbd866}
+.favorite-filter:hover{transform:translateY(-1px)}
+.favorite-button{flex:0 0 27px;width:27px;height:27px;border:1px solid #f1dce5;border-radius:50%;background:#fff7fa;color:#d69ab1;font-size:17px;line-height:1;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.favorite-button:hover{background:#ffeaf2;border-color:#e8abc2;transform:scale(1.06)}
+.favorite-button.active{background:#fce4ed;border-color:#e9a3bd;color:#e2769e}
+@media(max-width:760px){.favorite-filter{padding:6px 9px;font-size:10px}.groups{gap:6px}}
