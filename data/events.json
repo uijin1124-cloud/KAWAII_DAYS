@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T04:50:38.247Z",
-  "official_updated_at": "2026-12-23T00:45:17.781Z",
+  "updated_at": "2026-12-23T06:52:26.961Z",
+  "official_updated_at": "2026-12-23T06:52:26.961Z",
   "youtube_updated_at": "2026-12-23T04:50:38.247Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
@@ -874,6 +874,17 @@
       "date_kind": "announcement",
       "group": "CANDY TUNE",
       "type": "goods",
+      "title": "12 23 [WED] MAGAZINE 「CanCam」2月号 (立花琴未)",
+      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
+      "venue": "",
+      "url": "https://candytune.asobisystem.com/news/detail/100411",
+      "source": "OFFICIAL WEBSITE"
+    },
+    {
+      "date": "2026-12-20",
+      "date_kind": "announcement",
+      "group": "CANDY TUNE",
+      "type": "goods",
       "title": "12 24 [THU] OTHER 🩵福山梨乃 BIRTHDAY🩵",
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
@@ -885,21 +896,10 @@
       "date_kind": "announcement",
       "group": "CANDY TUNE",
       "type": "goods",
-      "title": "12 24 [THU] WEB 放課後きゃんちゅー部 ＃15",
+      "title": "12 24 [THU] TV NTV「Oha!4 NEWS LIVE」(福山梨乃・桐原美月)",
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
-      "url": "https://candytune.asobisystem.com/news/detail/99883",
-      "source": "OFFICIAL WEBSITE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "announcement",
-      "group": "CANDY TUNE",
-      "type": "goods",
-      "title": "12 25 [FRI] TV 「ミュージックステーション SUPERLIVE 2026」",
-      "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
-      "venue": "",
-      "url": "https://candytune.asobisystem.com/news/detail/97933",
+      "url": "https://candytune.asobisystem.com/news/detail/100408",
       "source": "OFFICIAL WEBSITE"
     },
     {
@@ -1515,7 +1515,7 @@
       "date_kind": "announcement",
       "group": "FRUITS ZIPPER",
       "type": "live",
-      "title": "12 25 [FRI] TV テレビ朝日『とっておきのクリスマスプレゼント！ GIFT 〜 Girls Idol Festival Tokyo 〜』 有料会員",
+      "title": "12 25 [FRI] TV テレビ朝日『とっておきのクリスマスプレゼント！ GIFT 〜 Girls Idol Festival Tokyo 〜』",
       "detail": "공식 홈페이지 공지일 · 상세 페이지에서 일정/판매 기간 확인",
       "venue": "",
       "url": "https://fruitszipper.asobisystem.com/news/detail/100311",
@@ -1807,9 +1807,9 @@
       "date_kind": "event",
       "group": "FRUITS ZIPPER",
       "type": "goods",
-      "title": "LIVE お正月ZIPPER！2027",
+      "title": "LIVE お正月ZIPPER！2027＠LaLa arena TOKYO-BAY",
       "detail": "",
-      "venue": "",
+      "venue": "LaLa arena TOKYO-BAY",
       "url": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
@@ -1831,9 +1831,9 @@
       "date_kind": "event",
       "group": "FRUITS ZIPPER",
       "type": "goods",
-      "title": "LIVE お正月ZIPPER！2027",
+      "title": "LIVE お正月ZIPPER！2027＠LaLa arena TOKYO-BAY",
       "detail": "",
-      "venue": "",
+      "venue": "LaLa arena TOKYO-BAY",
       "url": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
