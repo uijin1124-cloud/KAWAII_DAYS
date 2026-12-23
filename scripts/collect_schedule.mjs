@@ -7,10 +7,48 @@ const groups=[
 {name:"CUTIE STREET",base:"https://cutiestreet.asobisystem.com/live_information/schedule/list/"},
 {name:"MORE STAR",base:"https://morestar.asobisystem.com/live_information/schedule/list/"}
 ];
-const now=new Date();const months=[new Date(now.getFullYear(),now.getMonth(),1),new Date(now.getFullYear(),now.getMonth()+1,1)];const found=new Map();
-for(const group of groups){for(const month of months){const year=month.getFullYear(),m=month.getMonth()+1,url=group.base+"?viewMode=default&year="+year+"&month="+m;
-try{const response=await fetch(url,{headers:{"user-agent":"KAWAII-DAYS schedule collector/1.0"}});if(!response.ok)throw new Error("HTTP "+response.status);const html=await response.text();const $=cheerio.load(html);
-$("a").each((_,a)=>{const titleText=$(a).text().replace(/\s+/g," ").trim();const match=titleText.match(/^(\d{1,2})\s+(\d{1,2})\s+\[[A-Z]{3}\]\s+(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\s+(.+)$/i);if(!match)return;const [,mm,dd,cat,title]=match;const date=new Date(Number(year),Number(mm)-1,Number(dd));if(date.getMonth()!==Number(mm)-1)return;const href=$(a).attr("href");const eventUrl=href?new URL(href,url).href:url;const key=date.toISOString().slice(0,10)+"|"+title.trim().toLowerCase();const prev=found.get(key);if(prev){if(!prev.groups.includes(group.name))prev.groups.push(group.name);}else found.set(key,{date:date.toISOString().slice(0,10),title:title.trim(),category:cat.toUpperCase(),groups:[group.name],url:eventUrl,venue:""});});
-}catch(error){console.error(group.name,year,m,error.message);}}
+const now=new Date();
+const months=[new Date(now.getFullYear(),now.getMonth(),1),new Date(now.getFullYear(),now.getMonth()+1,1)];
+const found=[];
+const normalize=s=>String(s||"").toLocaleLowerCase().replace(/[\s　・･.,，。:：;；!！?？「」『』【】［］()（）［］\-_〜～☆★♡♥]/g,"");
+function commonRun(a,b){
+ const prev=new Array(b.length+1).fill(0);let best=0;
+ for(let i=1;i<=a.length;i++){let diagonal=0;for(let j=1;j<=b.length;j++){const old=prev[j];prev[j]=a[i-1]===b[j-1]?diagonal+1:0;if(prev[j]>best)best=prev[j];diagonal=old;}}
+ return best;
 }
-const events=[...found.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));if(!events.length)throw new Error("No schedule events collected; keeping previous data.");await fs.mkdir("data",{recursive:true});await fs.writeFile("data/events.json",JSON.stringify(events,null,2)+"\n");console.log("Collected",events.length,"events.");
+function sameEvent(a,b){
+ if(a.date!==b.date||a.category!==b.category)return false;
+ return commonRun(normalize(a.title),normalize(b.title))>=7;
+}
+for(const group of groups){for(const month of months){
+ const year=month.getFullYear(),m=month.getMonth(),url=group.base+"?viewMode=default&year="+year+"&month="+(m+1);
+ try{
+  const response=await fetch(url,{headers:{"user-agent":"KAWAII-DAYS schedule collector/1.0"}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const html=await response.text(),$=cheerio.load(html);
+  $("a").each((_,a)=>{
+   const titleText=$(a).text().replace(/\s+/g," ").trim();
+   const match=titleText.match(/^(\d{1,2})\s+(\d{1,2})\s+\[[A-Z]{3}\]\s+(LIVE|EVENT|TV|RADIO|MAGAZINE|WEB|OTHER)\s+(.+)$/i);
+   if(!match)return;
+   const [,mm,dd,cat,title]=match,date=new Date(year,Number(mm)-1,Number(dd));
+   if(date.getMonth()!==Number(mm)-1)return;
+   const href=$(a).attr("href"),eventUrl=href?new URL(href,url).href:url;
+   found.push({date:[year,String(Number(mm)).padStart(2,"0"),String(Number(dd)).padStart(2,"0")].join("-"),title:title.trim(),category:cat.toUpperCase(),group:group.name,url:eventUrl,venue:""});
+  });
+ }catch(error){console.error(group.name,year,m+1,error.message);}
+}}
+const merged=[];
+for(const item of found){
+ const existing=merged.find(event=>sameEvent(event,item));
+ if(existing){
+  if(!existing.sources.some(source=>source.group===item.group))existing.sources.push({group:item.group,url:item.url,title:item.title});
+  existing.groups=[...new Set(existing.sources.map(source=>source.group))];
+ }else{
+  merged.push({date:item.date,title:item.title,category:item.category,groups:[item.group],sources:[{group:item.group,url:item.url,title:item.title}],url:item.url,venue:item.venue});
+ }
+}
+const events=merged.sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
+if(!events.length)throw new Error("No schedule events collected; keeping previous data.");
+await fs.mkdir("data",{recursive:true});
+await fs.writeFile("data/events.json",JSON.stringify(events,null,2)+"\n");
+console.log("Collected",found.length,"source entries into",events.length,"calendar events.");
