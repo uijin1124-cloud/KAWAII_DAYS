@@ -48,7 +48,7 @@ for(const item of found){
  }
 }
 // Collect booking links only from recognized ticketing platforms.
-const ticketHosts=/(^|\.)((eplus\.jp)|(l-tike\.com)|(pia\.jp)|(t\.pia\.jp)|(livepocket\.jp)|(tiget\.net)|(asobistage\.com)|(tixplus\.jp)|(ticket\.tickebo\.jp)|(ticket\.rakuten\.co\.jp)|(teket\.jp)|(zaiko\.io)|(passmarket\.yahoo\.co\.jp)|(cnplayguide\.com)|(ticket\.dmm\.com))$/i;
+const ticketHosts=/(^|\.)((eplus\.jp)|(l-tike\.com)|(pia\.jp)|(t\.pia\.jp)|(livepocket\.jp)|(tiget\.net)|(asobistage\.com)|(tixplus\.jp)|(ticket\.tickebo\.jp)|(ticket\.rakuten\.co\.jp)|(teket\.jp)|(zaiko\.io)|(passmarket\.yahoo\.co\.jp)|(cnplayguide\.com)|(ticket\.dmm\.com)|(melon\.com)|(livet\.one))$/i;
 const ticketCache=new Map();
 async function getTicketLinks(source){
  if(ticketCache.has(source.url))return ticketCache.get(source.url);
