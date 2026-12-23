@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T10:20:32.287Z",
+  "updated_at": "2026-12-23T11:14:59.042Z",
   "official_updated_at": "2026-12-23T06:52:26.961Z",
-  "youtube_updated_at": "2026-12-23T10:20:32.287Z",
+  "youtube_updated_at": "2026-12-23T11:14:59.042Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -659,17 +659,6 @@
       "date_kind": "published",
       "group": "CANDY TUNE",
       "type": "video",
-      "title": "【Love Options】💃🧡🍊 #CANDYTUNE #きゃんちゅー",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/yqmIGf5pksg",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "CANDY TUNE",
-      "type": "video",
       "title": "【裏側密着】CANDY TUNE「HOT!SCOOP!」MVメイキング映像",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
@@ -685,17 +674,6 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/watch?v=mgo7qXnd3yM",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-19",
-      "date_kind": "published",
-      "group": "CANDY TUNE",
-      "type": "video",
-      "title": "この撮り方がかわいすぎる🎄✨イルミネーションのライトアップの前で撮るとさらにかわいい2人だけの甘い時間になるよ💗🍰みんなも真似してみてね💡✨(最後るんるんしてるなちなつかわいすぎる)",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/pHLyFY8JZ84",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -974,28 +952,6 @@
       "url": "https://morestar.asobisystem.com/live_information/detail/48835",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "【YouTube公開】謎解き名コンビ誕生⁉︎リアル謎解き脱出ゲームに挑戦🕵️‍♀️ #音井結衣 #白石まゆみ #SWEETSTEADY #すいすて",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/cwoum-FggNM",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "【謎解き名コンビ誕生⁉︎】リアル謎解き脱出ゲームに挑戦🕵️‍♀️",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=clgY1cacDWg",
-      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-20",
@@ -1531,6 +1487,28 @@
     {
       "date": "2026-12-23",
       "date_kind": "published",
+      "group": "CANDY TUNE",
+      "type": "video",
+      "title": "🎄🎅🏻 Merry KAWAII X'mas⭐️🎄🎄クリスマスイベント🎄🎁入場料無料でどなたでもお楽しみいただけます❄️遊びに行ってみてね🏃‍♀️💨",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/PAw5D99_oO0",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "CANDY TUNE",
+      "type": "video",
+      "title": "頭・肩・膝(うぇい) #備えあれば無問題 #CANDYTUNE #きゃんちゅー",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/ZIJXjFoTuN8",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
       "title": "【思春期】でも、一緒にデビューしたもんね。 #桜庭遥花🩷 #古澤里紗💛#CUTIESTREET #きゅーすと",
@@ -1603,6 +1581,28 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/BFT2lsmKc40",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "【ホールツアー】ケータリングもぐもぐ動画-東京-＠ SGC HALL ARIAKE",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/watch?v=G25RhR-KX_U",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "ケータリングもぐもぐ動画公開🍹🍗【ホールツアー東京】 #SnowSparkle #SWEETSTEADY #すいすて #塩川莉世 #庄司なぎさ",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/jvUI2KuqXLw",
       "source": "OFFICIAL YOUTUBE"
     },
     {
