@@ -3,7 +3,7 @@ name: Update KAWAII DAYS data
 on:
   schedule:
     - cron: "0 */6 * * *" # official schedule and ticket notices, every 6 hours (UTC)
-    - cron: "*/30 * * * *" # YouTube RSS, every 30 minutes
+    - cron: "*/30 * * * *" # YouTube upload playlist refresh, every 30 minutes
   workflow_dispatch:
   push:
     branches: [main]
