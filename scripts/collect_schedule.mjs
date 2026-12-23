@@ -69,19 +69,7 @@ async function getTicketLinks(source){
  })();
  ticketCache.set(source.url,task);return task;
 }
-async function detectTicketStatus(url){
- try{
-  const response=await fetch(url,{headers:{"user-agent":"Mozilla/5.0 (compatible; KAWAII-DAYS/1.0)"},signal:AbortSignal.timeout(10000)});
-  if(!response.ok)return "";
-  const html=await response.text(),$=cheerio.load(html);
-  const text=normalize($("body").text());
-  if(/予定枚数終了|完売|soldout|soldout|판매완료|매진/.test(text))return "매진";
-  if(/受付終了|販売終了|発売終了|申込終了|受付期間終了|예매종료|판매종료/.test(text))return "예매 종료";
-  if(/受付前|販売開始前|発売前|販売開始予定|受付開始前|예매예정|판매예정/.test(text))return "예매 예정";
-  if(/受付中|販売中|発売中|チケット購入|購入はこちら|ご購入|예매하기|예매가능|판매중|티켓구매/.test(text))return "예매 가능";
-  return "";
- }catch{return "";}
-}
+
 function eventDateTerms(date){
  const [y,m,d]=date.split("-").map(Number);
  return [`${y}/${m}/${d}`,`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`,`${m}月${d}日`,`${m}/${d}`];
@@ -149,10 +137,6 @@ for(const event of merged.filter(event=>["LIVE","EVENT"].includes(event.category
  matchedTicketCount+=searched.length;
  for(const link of searched)if(!foundLinks.some(x=>x.url===link.url))foundLinks.push(link);
  for(const link of knownTicketLinks.filter(x=>x.date===event.date&&event.title.includes(x.title)))if(!foundLinks.some(x=>x.url===link.url))foundLinks.push({...link,source:"verified-manual"});
- for(const link of foundLinks){
-  const status=await detectTicketStatus(link.url);
-  if(status)link.status=status;
- }
  event.ticketLinks=foundLinks;
  if(searched.length)console.log("Found ticket search results:",event.date,event.title,searched.length);
  await searchDelay(900);
