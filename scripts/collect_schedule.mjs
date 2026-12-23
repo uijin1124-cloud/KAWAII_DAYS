@@ -160,8 +160,6 @@ async function findTicketFromGroupAnnouncements(cfg, title, date, venue) {
       const label = normalizeMatchText(candidate.label);
       const titleMatch = target.length >= 5 && (body.includes(target) || label.includes(target));
       const dateMatch = variants.some(v => v.length >= 5 && body.includes(v));
-      const venueText = normalizeMatchText(venue);
-      const venueMatch = !venueText || body.includes(venueText);
       if (!titleMatch || !dateMatch) continue;
       const ticket = extractTicketUrl(page, candidate.url);
       if (ticket) {
@@ -223,6 +221,7 @@ async function collectSchedule(group, cfg, out) {
       if (!date) { console.warn(`DATE SKIPPED ${group}: no valid date in schedule entry: ${href} | ${anchorText}`); continue; }
       const title=anchorText.replace(/^\d{1,2}\s+\d{1,2}\s+\[[A-Z]{3}\]\s*/i,"").trim();
       if (!title) { console.warn(`TITLE SKIPPED ${group}: ${href}`); continue; }
+      const venueMatch=title.match(/(?:＠|@)\\s*([^@＠]+)/);
       let detailText="", detailDate=null, ticketUrl="";
       try {
         const detailHtml=await get(href), detail$=load(detailHtml);
