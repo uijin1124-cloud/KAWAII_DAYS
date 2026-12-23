@@ -17,7 +17,7 @@ function commonRun(a,b){
  return best;
 }
 function sameEvent(a,b){
- if(a.date!==b.date||a.category!==b.category)return false;
+ if(a.date!==b.date)return false;
  return commonRun(normalize(a.title),normalize(b.title))>=7;
 }
 for(const group of groups){for(const month of months){
