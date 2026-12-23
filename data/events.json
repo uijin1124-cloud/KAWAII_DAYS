@@ -1,13 +1,16 @@
 {
-  "updated_at": "2026-12-23T02:51:23.158Z",
+  "updated_at": "2026-12-23T03:48:21.328Z",
   "official_updated_at": "2026-12-23T00:45:17.781Z",
-  "youtube_updated_at": "2026-12-23T02:51:23.158Z",
+  "youtube_updated_at": "2026-12-23T03:48:21.328Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
     "videos": "Official YouTube channel RSS feeds"
   },
-  "collection_warnings": [],
+  "collection_warnings": [
+    "CANDY TUNE youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCU0PgOXf0lxzVxN2TLzMJkw",
+    "MORE STAR youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCBkLxz038AbxBA8CMw6o9oA"
+  ],
   "events": [
     {
       "date": "2026-10-14",
