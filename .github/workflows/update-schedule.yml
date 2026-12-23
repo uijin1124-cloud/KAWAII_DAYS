@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install cheerio
+      - run: node --check scripts/collect_schedule.mjs
       - run: node scripts/collect_schedule.mjs
       - name: Commit updated schedules
         run: |
