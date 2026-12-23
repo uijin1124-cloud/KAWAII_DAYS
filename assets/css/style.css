@@ -25,3 +25,14 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 .date-jump-wrap input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.65;margin:0}
 .details-head h2:before{content:none}
 @media(max-width:760px){.calendar-controls{width:100%;justify-content:center}.date-jump-wrap{flex:0 0 auto}}
+
+
+/* Calendar usability refinements */
+.day.today .daynum{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 4px;border-radius:50%;background:#fff1d8;color:#bd8751}
+.day.selected .daynum{color:#d96f9b}
+.day.selected.today .daynum{background:#f8dce8;color:#b75f83}
+.day .more{display:inline-block;margin-top:4px;padding:2px 5px;border-radius:8px;background:#fff3f7;color:#bd7896;font-weight:800;line-height:1.2}
+.day.muted .more{background:#fff8fa;color:#d2aebe}
+.day.today:not(.selected){background:#fffdf7}
+.weekdays span+span{border-left:1px solid #f0dfe7}
+@media(max-width:760px){.calendar-controls{gap:7px}.calendar-controls .month{order:0}.today-btn,.date-jump-wrap{height:33px}.date-jump-wrap{padding:0 10px}.day .more{font-size:8px;padding:2px 4px}}
