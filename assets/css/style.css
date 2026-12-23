@@ -46,3 +46,12 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 .favorite-button:hover{background:#ffeaf2;border-color:#e8abc2;transform:scale(1.06)}
 .favorite-button.active{background:#fce4ed;border-color:#e9a3bd;color:#e2769e}
 @media(max-width:760px){.favorite-filter{padding:6px 9px;font-size:10px}.groups{gap:6px}}
+
+/* Venue lookup and trip planning */
+.venue-tools{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.venue-input{min-width:130px;flex:1;height:30px;border:1px solid #f0dfe7;border-radius:9px;padding:0 9px;background:#fff;font:500 10px Nunito,'Noto Sans KR',sans-serif;color:#66515b;outline:none}
+.venue-input:focus{border-color:#e8a9c1;box-shadow:0 0 0 2px #fcebf2}
+.venue-search,.venue-save{height:30px;border:1px solid #efd6e1;border-radius:9px;padding:0 9px;background:#fff5f9;color:#bd7896;font:800 10px Nunito,'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap}
+.venue-search{background:#fce8f0;border-color:#efc3d3}
+.venue-save{background:#fff}
+.venue-status{font-size:9px;color:#bba4ae;margin-top:4px}
