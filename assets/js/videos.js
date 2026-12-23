@@ -37,7 +37,7 @@ function render() {
   });
   countRoot.textContent = `${filtered.length}개 영상`;
   const featured = query ? null : filtered[0];
-  featuredRoot.innerHTML = featured ? videoCard(featured, true) : '<div class="empty-state">추천할 영상이 아직 없어요 ♡</div>';
+  featuredRoot.innerHTML = searchQuery.trim() ? "" : (featured ? videoCard(featured, true) : '<div class="empty-state">추천할 영상이 아직 없어요 ♡</div>');
   const rest = featured ? filtered.slice(1) : filtered;
   gridRoot.innerHTML = rest.length ? rest.map(video => videoCard(video)).join("") : '<div class="empty-state">더 보여드릴 영상이 아직 없어요 ♡</div>';
 }
