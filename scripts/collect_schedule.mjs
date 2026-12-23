@@ -48,7 +48,7 @@ for(const item of found){
  }
 }
 // Collect booking links only from recognized ticketing platforms.
-const ticketHosts=/(^|\\.)((eplus\\.jp)|(l-tike\\.com)|(pia\\.jp)|(t\\.pia\\.jp)|(livepocket\\.jp)|(tiget\\.net)|(asobistage\\.com)|(tixplus\\.jp)|(ticket\\.tickebo\\.jp)|(ticket\\.rakuten\\.co\\.jp)|(teket\\.jp)|(zaiko\\.io)|(passmarket\\.yahoo\\.co\\.jp)|(cnplayguide\\.com)|(ticket\\.dmm\\.com))$/i;
+const ticketHosts=/(^|\.)((eplus\.jp)|(l-tike\.com)|(pia\.jp)|(t\.pia\.jp)|(livepocket\.jp)|(tiget\.net)|(asobistage\.com)|(tixplus\.jp)|(ticket\.tickebo\.jp)|(ticket\.rakuten\.co\.jp)|(teket\.jp)|(zaiko\.io)|(passmarket\.yahoo\.co\.jp)|(cnplayguide\.com)|(ticket\.dmm\.com))$/i;
 const ticketCache=new Map();
 async function getTicketLinks(source){
  if(ticketCache.has(source.url))return ticketCache.get(source.url);
@@ -61,7 +61,7 @@ async function getTicketLinks(source){
     const href=$(a).attr("href");if(!href)return;
     let parsed;try{parsed=new URL(href,source.url);}catch{return;}
     if(!/^https?:$/.test(parsed.protocol)||!ticketHosts.test(parsed.hostname))return;
-    const label=$(a).text().replace(/\\s+/g," ").trim()||parsed.hostname;
+    const label=$(a).text().replace(/\s+/g," ").trim()||parsed.hostname;
     if(!links.some(x=>x.url===parsed.href))links.push({label:label.slice(0,60),url:parsed.href});
    });
    return links;
