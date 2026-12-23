@@ -1,18 +1,13 @@
 {
-  "updated_at": "2026-12-23T06:52:26.961Z",
+  "updated_at": "2026-12-23T08:06:29.674Z",
   "official_updated_at": "2026-12-23T06:52:26.961Z",
-  "youtube_updated_at": "2026-12-23T04:50:38.247Z",
+  "youtube_updated_at": "2026-12-23T08:06:29.674Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
     "videos": "Official YouTube channel RSS feeds"
   },
-  "collection_warnings": [
-    "FRUITS ZIPPER youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCQG8tNnV4hKetLhMb4MopHQ",
-    "CANDY TUNE youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCU0PgOXf0lxzVxN2TLzMJkw",
-    "CUTIE STREET youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCEz-AFAg3EUKsxraad1puQA",
-    "MORE STAR youtube: HTTP 503 for https://www.youtube.com/feeds/videos.xml?channel_id=UCBkLxz038AbxBA8CMw6o9oA"
-  ],
+  "collection_warnings": [],
   "events": [
     {
       "date": "2026-10-14",
@@ -411,17 +406,6 @@
       "date_verification": "schedule+detail"
     },
     {
-      "date": "2026-12-15",
-      "date_kind": "published",
-      "group": "MORE STAR",
-      "type": "video",
-      "title": "【✨💙MV Teaser 遠藤まりん💯✨】#MORESTAR NEW Music Video『 ひゃくまんぱーせんと！ 』💙#ひゃくまんぱーせんと#もあすた #うぃずもあ",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/WFbR0119QZU",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
       "date": "2026-12-16",
       "date_kind": "announcement",
       "group": "CANDY TUNE",
@@ -488,17 +472,6 @@
       "url": "https://cutiestreet.asobisystem.com/live_information/detail/48776",
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
-    },
-    {
-      "date": "2026-12-17",
-      "date_kind": "published",
-      "group": "FRUITS ZIPPER",
-      "type": "video",
-      "title": "【Concept video】「Solitude」 #早瀬ノエル #早瀬ノエル生誕祭2026#FRUITSZIPPER #フルーツジッパー#ふるっぱー",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/pDZ9hbZLLZY",
-      "source": "OFFICIAL YOUTUBE"
     },
     {
       "date": "2026-12-17",
@@ -949,17 +922,6 @@
     {
       "date": "2026-12-20",
       "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "宮下パークで会える⁉️⁉️ 🧡南なつ さん💚小川奈々子 さん🩷桜庭遥花💚板倉可奈#PARTYTIME #CUTIESTREET #きゅーすと #CANDYTUNE #きゃんちゅー",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/0QrTWGxWFyg",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "published",
       "group": "FRUITS ZIPPER",
       "type": "video",
       "title": "【縦型PV 鎮西寿々歌】FRUITS ZIPPER『じょい！×３』",
@@ -1066,17 +1028,6 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/watch?v=clgY1cacDWg",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
-      "title": "過去1シンプルな名前出ました🤯 #SWEETSTEP #SWEETSTEADY #すいすて",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/owK-Fx5t4bs",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1615,10 +1566,43 @@
       "date_kind": "published",
       "group": "CUTIE STREET",
       "type": "video",
+      "title": "【思春期】でも、一緒にデビューしたもんね。 #桜庭遥花🩷 #古澤里紗💛#CUTIESTREET #きゅーすと",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/pAOmFN4pXj8",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
       "title": "今年は頭ふわふわｶｯﾌﾟｹｰｷにしない？🧁*.゜#ご褒美しよっ！#CUTIESTREET #きゅーすと",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/kexqc58iP2M",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "FRUITS ZIPPER",
+      "type": "video",
+      "title": "クリスマスプレゼントを届けるために、ただいま特訓中〜っ🎁✨#真中まな #松本かれん #FRUITSZIPPER #ふるっぱー #フルーツジッパー",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/yiXrbkZgFpY",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "MORE STAR",
+      "type": "video",
+      "title": "【無敵でしょ？💪ꕀ𖤐˒˒】#MORESTAR NEW Music Video『 ひゃくまんぱーせんと！ 』公開💯#ひゃくまんぱーせんと#もあすた #WITHKAWAII",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/PZ8Kh5SvT-8",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1630,6 +1614,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/BFT2lsmKc40",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "そろそろ帰ろうと思ったら... #SWEETSTEADY #すいすて #奥田彩友 #音井結衣 #塩川莉世 #庄司なぎさ",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/xQx4smInIfI",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -2057,7 +2052,5 @@
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
     }
-  ],
-  "x_updated_at": "2026-12-23T07:23:57.347Z",
-  "instagram_updated_at": "2026-12-23T07:47:48.887Z"
+  ]
 }
