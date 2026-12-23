@@ -111,7 +111,7 @@ async function searchTicketLinks(event){
    const titleHit=titleScore>=Math.max(6,Math.min(14,Math.floor(eventName.length*0.45)));
    const dateHit=eventDateTerms(event.date).some(term=>haystack.includes(normalize(term)));
    const groupHit=(event.groups||[]).some(group=>haystack.includes(normalize(group)));
-   if(!titleHit||!dateHit||!groupHit)return;
+   if(!titleHit||!dateHit||(!groupHit&&titleScore<12))return;
    if(!results.some(x=>x.url===parsed.href))results.push({label:ticketPlatformLabel(parsed.hostname),url:parsed.href,source:"web-search",verifiedBy:"title+date"});
   });
   return results.slice(0,3);
