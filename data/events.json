@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T08:06:29.674Z",
+  "updated_at": "2026-12-23T09:19:46.069Z",
   "official_updated_at": "2026-12-23T06:52:26.961Z",
-  "youtube_updated_at": "2026-12-23T08:06:29.674Z",
+  "youtube_updated_at": "2026-12-23T09:19:46.069Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -1013,17 +1013,6 @@
       "date_kind": "published",
       "group": "SWEET STEADY",
       "type": "video",
-      "title": "【あいうえお作文】「すのくる」で振り帰るホールツアー❄️ #SnowSparkle #SWEETSTEADY #すいすて",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/shorts/VperRLS0Uq4",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-20",
-      "date_kind": "published",
-      "group": "SWEET STEADY",
-      "type": "video",
       "title": "【謎解き名コンビ誕生⁉︎】リアル謎解き脱出ゲームに挑戦🕵️‍♀️",
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
@@ -1625,6 +1614,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/xQx4smInIfI",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "SWEET STEADY",
+      "type": "video",
+      "title": "絶対にデートに遅刻しないために集合場所に前日待機したい🧣 #SnowSparkle #塩川莉世 #SWEETSTEADY #すいすて",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/f9aDPUOE4J4",
       "source": "OFFICIAL YOUTUBE"
     },
     {
