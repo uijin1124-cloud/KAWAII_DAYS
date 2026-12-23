@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T12:47:25.285Z",
+  "updated_at": "2026-12-23T13:35:29.697Z",
   "official_updated_at": "2026-12-23T12:47:25.285Z",
-  "youtube_updated_at": "2026-12-23T12:12:53.032Z",
+  "youtube_updated_at": "2026-12-23T13:35:29.697Z",
   "sources": {
     "schedules": "Five individual KAWAII LAB. official schedule pages (JavaScript collector)",
     "notices": "Five individual KAWAII LAB. official websites",
@@ -532,17 +532,6 @@
     },
     {
       "date": "2026-12-18",
-      "date_kind": "published",
-      "group": "FRUITS ZIPPER",
-      "type": "video",
-      "title": "12月18日 FRUITS ZIPPERオンライン特典会",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=p4HeNyRVGIo",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-18",
       "date_kind": "event",
       "group": "FRUITS ZIPPER",
       "type": "goods",
@@ -918,17 +907,6 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/Wjww5U_G9VQ",
-      "source": "OFFICIAL YOUTUBE"
-    },
-    {
-      "date": "2026-12-21",
-      "date_kind": "published",
-      "group": "CUTIE STREET",
-      "type": "video",
-      "title": "【30人超えLIVE映像】キュートなキューたい📍有明アリーナ(2026/12/13)【CUTIE STREET】",
-      "detail": "공식 YouTube 채널 공개 영상",
-      "venue": "",
-      "url": "https://www.youtube.com/watch?v=arepcy4DZZo",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -1508,6 +1486,17 @@
     },
     {
       "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "CUTIE STREET",
+      "type": "video",
+      "title": "【音割れPick up】元気すぎて…⚡️🩵真中まなさん💜宮野静さん🧡南なつさん💙遠藤まりんちゃん🩷桜庭遥花 #カワラボ#キュートなキューたい#CUTIESTREET #きゅーすと",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/shorts/bPIiBajfNEs",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
       "date_kind": "announcement",
       "group": "CUTIE STREET",
       "type": "goods",
@@ -1581,6 +1570,17 @@
       "detail": "공식 YouTube 채널 공개 영상",
       "venue": "",
       "url": "https://www.youtube.com/shorts/H7NDXMMZ8gs",
+      "source": "OFFICIAL YOUTUBE"
+    },
+    {
+      "date": "2026-12-23",
+      "date_kind": "published",
+      "group": "FRUITS ZIPPER",
+      "type": "video",
+      "title": "月足天音がもつ鍋食べながらアイドル愛を語る❤️【vlog】",
+      "detail": "공식 YouTube 채널 공개 영상",
+      "venue": "",
+      "url": "https://www.youtube.com/watch?v=LqM_d4HnPdc",
       "source": "OFFICIAL YOUTUBE"
     },
     {
@@ -2074,6 +2074,5 @@
       "source": "OFFICIAL SCHEDULE",
       "date_verification": "schedule+detail"
     }
-  ],
-  "x_updated_at": "2026-12-23T13:15:50.663Z"
+  ]
 }
