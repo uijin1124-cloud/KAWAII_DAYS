@@ -1,10 +1,12 @@
 const GROUPS = ["FRUITS ZIPPER", "CANDY TUNE", "SWEET STEADY", "CUTIE STREET", "MORE STAR"];
 let videos = [];
 let selectedGroup = "all";
+let searchQuery = "";
 const featuredRoot = document.querySelector("#featured-video");
 const gridRoot = document.querySelector("#all-videos");
 const filtersRoot = document.querySelector("#video-filters");
 const countRoot = document.querySelector("#video-count");
+const searchInput = document.querySelector("#video-search");
 
 function safeText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
@@ -27,13 +29,22 @@ function renderFilters() {
   filtersRoot.innerHTML = options.map(item => `<button class="chip ${selectedGroup === item.id ? "active" : ""}" data-group="${safeText(item.id)}" aria-pressed="${selectedGroup === item.id}">${safeText(item.label)}</button>`).join("");
 }
 function render() {
-  const filtered = videos.filter(video => selectedGroup === "all" || video.group === selectedGroup);
+  const query = searchQuery.trim().toLocaleLowerCase();
+  const filtered = videos.filter(video => {
+    const groupMatch = selectedGroup === "all" || video.group === selectedGroup;
+    const textMatch = !query || `${video.title || ""} ${video.group || ""}`.toLocaleLowerCase().includes(query);
+    return groupMatch && textMatch;
+  });
   countRoot.textContent = `${filtered.length}개 영상`;
-  const featured = filtered[0];
+  const featured = query ? null : filtered[0];
   featuredRoot.innerHTML = featured ? videoCard(featured, true) : '<div class="empty-state">추천할 영상이 아직 없어요 ♡</div>';
-  const rest = featured ? filtered.slice(1) : [];
+  const rest = featured ? filtered.slice(1) : filtered;
   gridRoot.innerHTML = rest.length ? rest.map(video => videoCard(video)).join("") : '<div class="empty-state">더 보여드릴 영상이 아직 없어요 ♡</div>';
 }
+searchInput?.addEventListener("input", event => {
+  searchQuery = event.target.value;
+  render();
+});
 filtersRoot.addEventListener("click", event => {
   const button = event.target.closest("button[data-group]");
   if (!button) return;
