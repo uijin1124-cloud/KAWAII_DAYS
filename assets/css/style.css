@@ -60,3 +60,10 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 .ticket-status.upcoming{background:#fff4dc;color:#a97924;border:1px solid #f1dfb4}
 .ticket-status.soldout{background:#fff0f0;color:#c36b72;border:1px solid #f0d0d2}
 .ticket-status.unknown{background:#f5f1f4;color:#8d7d88;border:1px solid #e8dfe5}
+
+/* Ticket availability marker inside calendar cells */
+.ticket-day-mark{display:inline-flex;align-items:center;max-width:100%;margin-top:3px;padding:2px 4px;border-radius:5px;font-size:8px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticket-day-mark.available{background:#e5f6ec;color:#36865c}
+.ticket-day-mark.upcoming{background:#fff4dc;color:#a97924}
+.ticket-day-mark.soldout{background:#fff0f0;color:#c36b72}
+.ticket-day-mark.ended{background:#f5f1f4;color:#8d7d88}
