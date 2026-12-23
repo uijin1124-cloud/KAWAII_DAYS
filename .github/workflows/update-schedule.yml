@@ -63,8 +63,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install parser
-        run: npm install --no-save cheerio@1.0.0
+      - name: Install parser and YouTube extractor
+        run: |
+          npm install --no-save cheerio@1.0.0
+          python -m pip install --user --upgrade yt-dlp
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Validate JavaScript syntax
         run: node --check scripts/collect_schedule.mjs
       - name: Collect official YouTube videos
