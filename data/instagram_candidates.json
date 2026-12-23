@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T19:30:03.799Z",
+  "updated_at": "2026-12-23T01:45:19.009Z",
   "source": "Public Instagram profile HTML; Meta Graph API fallback only when configured",
   "collection_scope": "Five official group accounts; posts and Reels; Stories excluded",
   "latest_fetch": {
@@ -40,11 +40,11 @@
   "note": "Clearly dated schedule-like posts are automatically merged into data/events.json; undated or ambiguous posts remain candidates only.",
   "calendar_events_published": 0,
   "warnings": [
-    "FRUITS ZIPPER (@fruits_zipper): Public profile unavailable without login (HTTP 429, login redirect/wall).",
-    "CANDY TUNE (@candy__tune): Public profile unavailable without login (HTTP 429, login redirect/wall).",
-    "SWEET STEADY (@sweet_steady_): Public profile unavailable without login (HTTP 429, login redirect/wall).",
-    "CUTIE STREET (@cutie_street_): Public profile unavailable without login (HTTP 429, login redirect/wall).",
-    "MORE STAR (@more_star__): Public profile unavailable without login (HTTP 429, login redirect/wall)."
+    "FRUITS ZIPPER (@fruits_zipper): Public profile unavailable without login (HTTP 200, login redirect/wall).",
+    "CANDY TUNE (@candy__tune): Public profile unavailable without login (HTTP 200, login redirect/wall).",
+    "SWEET STEADY (@sweet_steady_): Public profile unavailable without login (HTTP 200, login redirect/wall).",
+    "CUTIE STREET (@cutie_street_): Public profile unavailable without login (HTTP 200, login redirect/wall).",
+    "MORE STAR (@more_star__): Public profile unavailable without login (HTTP 200, login redirect/wall)."
   ],
   "items": []
 }
