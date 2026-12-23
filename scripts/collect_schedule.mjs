@@ -69,6 +69,52 @@ async function getTicketLinks(source){
  })();
  ticketCache.set(source.url,task);return task;
 }
+function eventDateTerms(date){
+ const [y,m,d]=date.split("-").map(Number);
+ return [`${y}/${m}/${d}`,`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`,`${m}月${d}日`,`${m}/${d}`];
+}
+function ticketPlatformLabel(host){
+ if(host.includes("eplus"))return "イープラス";
+ if(host.includes("l-tike"))return "ローチケ";
+ if(host.includes("pia"))return "チケットぴあ";
+ if(host.includes("livepocket"))return "LivePocket";
+ if(host.includes("tiget"))return "TIGET";
+ if(host.includes("asobistage"))return "ASOBI STAGE";
+ if(host.includes("tixplus")||host.includes("tickebo"))return "チケプラ";
+ if(host.includes("teket"))return "teket";
+ if(host.includes("zaiko"))return "ZAIKO";
+ if(host.includes("passmarket"))return "PassMarket";
+ if(host.includes("rakuten"))return "楽天チケット";
+ return "チケット";
+}
+const searchDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function searchTicketLinks(event){
+ if(!["LIVE","EVENT"].includes(event.category))return [];
+ const groupText=(event.groups||[]).join(" ");
+ const query=[`"${event.title}"`,groupText,eventDateTerms(event.date)[0],"チケット"].filter(Boolean).join(" ");
+ try{
+  const endpoint="https://www.bing.com/search?format=rss&q="+encodeURIComponent(query);
+  const response=await fetch(endpoint,{headers:{"user-agent":"Mozilla/5.0 (compatible; KAWAII-DAYS/1.0)"},signal:AbortSignal.timeout(12000)});
+  if(!response.ok)return [];
+  const xml=await response.text(),$=cheerio.load(xml,{xmlMode:true}),results=[];
+  $("item").each((_,item)=>{
+   const title=$(item).find("title").first().text().trim();
+   const description=$(item).find("description").first().text().replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").trim();
+   const raw=$(item).find("link").first().text().trim();
+   if(!raw)return;
+   let parsed;try{parsed=new URL(raw);}catch{return;}
+   if(!/^https?:$/.test(parsed.protocol)||!ticketHosts.test(parsed.hostname))return;
+   const haystack=normalize(title+" "+description);
+   const eventName=normalize(event.title);
+   const meaningful=eventName.length>=5?eventName:normalize(event.title.replace(/[「」『』【】]/g,""));
+   const titleHit=meaningful.length>=5&&haystack.includes(meaningful);
+   const dateHit=eventDateTerms(event.date).some(term=>haystack.includes(normalize(term)));
+   if(!titleHit||!dateHit)return;
+   if(!results.some(x=>x.url===parsed.href))results.push({label:ticketPlatformLabel(parsed.hostname),url:parsed.href,source:"web-search",verifiedBy:"title+date"});
+  });
+  return results.slice(0,3);
+ }catch(error){console.log("Ticket web search skipped:",event.title,error.message);return [];}
+}
 for(const event of merged){
  const foundLinks=[];
  for(const source of event.sources){
@@ -76,7 +122,11 @@ for(const event of merged){
    if(!foundLinks.some(x=>x.url===link.url))foundLinks.push({...link,group:source.group});
   }
  }
+ const searched=await searchTicketLinks(event);
+ for(const link of searched)if(!foundLinks.some(x=>x.url===link.url))foundLinks.push(link);
  event.ticketLinks=foundLinks;
+ if(searched.length)console.log("Found ticket search results:",event.date,event.title,searched.length);
+ await searchDelay(900);
 }
 const events=merged.sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title));
 if(!events.length)throw new Error("No schedule events collected; keeping previous data.");
