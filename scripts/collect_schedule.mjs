@@ -124,7 +124,7 @@ const knownTicketLinks=[
  {date:"2027-01-30",title:"KAWAII LAB. 5th ANNIVERSARY",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028"},
  {date:"2027-01-31",title:"KAWAII LAB. 5th ANNIVERSARY",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028"}
 ];
-for(const event of merged){
+for(const event of merged.filter(event=>["LIVE","EVENT"].includes(event.category))){
  const foundLinks=[];
  for(const source of event.sources){
   for(const link of await getTicketLinks(source)){
