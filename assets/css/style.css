@@ -1,3 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+@font-face {
+  font-family: 'Cafe24Ssurround';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #292a30;
@@ -7,7 +17,7 @@
   --line: #e9eaee;
   --paper: #f8f9fb;
   --white: #fff;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans KR", sans-serif;
+  font-family: "Cafe24Ssurround", "Zen Maru Gothic", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
