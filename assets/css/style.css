@@ -409,3 +409,7 @@ h1 { font-size: clamp(32px, 5vw, 51px); }
   .featured-video-card .video-info h3 { margin:6px 0 10px; font-size:16px; }
   .video-page-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
 }
+
+.video-search-wrap { margin:0 0 14px; max-width:520px; }
+.video-search-wrap label { display:block; margin:0 0 7px; color:var(--muted); font-size:12px; font-weight:700; }
+.video-search-wrap input { min-height:44px; }
