@@ -14,7 +14,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/40741",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-01",
@@ -65,7 +66,8 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/47877",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-02",
@@ -116,7 +118,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48037",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-03",
@@ -150,7 +153,8 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/43907",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-03",
@@ -167,7 +171,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/45891",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-03",
@@ -218,7 +223,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/47519",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-04",
@@ -281,7 +287,14 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/45872",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "https://eplus.jp/hiroshima-continew/",
+        "url": "https://eplus.jp/hiroshima-continew/",
+        "group": "CUTIE STREET"
+      }
+    ]
   },
   {
     "date": "2026-12-05",
@@ -349,7 +362,8 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/43908",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-06",
@@ -366,7 +380,8 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/46743",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-06",
@@ -468,7 +483,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/40742",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-08",
@@ -485,7 +501,8 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/46635",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-08",
@@ -570,7 +587,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/40743",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-09",
@@ -655,7 +673,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/48349",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-10",
@@ -672,7 +691,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/47350",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-11",
@@ -689,7 +709,8 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/48542",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-11",
@@ -781,7 +802,14 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/42961",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "https://t.pia.jp/pia/event/event.do?eventCd=2631397",
+        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2631397",
+        "group": "MORE STAR"
+      }
+    ]
   },
   {
     "date": "2026-12-12",
@@ -890,7 +918,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/42962",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-13",
@@ -924,7 +953,14 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/47281",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+        "group": "MORE STAR"
+      }
+    ]
   },
   {
     "date": "2026-12-14",
@@ -1027,7 +1063,8 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/48775",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-15",
@@ -1095,7 +1132,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/45890",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-17",
@@ -1135,7 +1173,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/46190",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-17",
@@ -1192,7 +1231,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48370",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-18",
@@ -1209,7 +1249,8 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/43909",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-18",
@@ -1226,7 +1267,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/48519",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-18",
@@ -1277,7 +1319,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48371",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-19",
@@ -1362,7 +1405,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48874",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-20",
@@ -1396,7 +1440,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/48835",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-20",
@@ -1521,7 +1566,8 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/48770",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-22",
@@ -1555,7 +1601,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/48348",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-23",
@@ -1783,7 +1830,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/46325",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-26",
@@ -1817,7 +1865,8 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/47682",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-27",
@@ -1851,7 +1900,8 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/46324",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-27",
@@ -1925,7 +1975,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/47738",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2026-12-29",
@@ -2094,9 +2145,11 @@
     "venue": "",
     "ticketLinks": [
       {
+        "date": "2027-01-07",
+        "title": "奥田彩友 BIRTHDAY",
         "label": "チケットぴあ",
         "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643526",
-        "source": "verified-web"
+        "source": "verified-manual"
       }
     ]
   },
@@ -2127,7 +2180,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/47463",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-10",
@@ -2150,7 +2204,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/48530",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-10",
@@ -2173,7 +2228,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/47619",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-12",
@@ -2224,7 +2280,8 @@
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/48756",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-16",
@@ -2241,7 +2298,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/48629",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-16",
@@ -2258,7 +2316,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-17",
@@ -2275,7 +2334,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-18",
@@ -2292,7 +2352,8 @@
       }
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-19",
@@ -2324,9 +2385,16 @@
     "venue": "",
     "ticketLinks": [
       {
+        "label": "https://w.pia.jp/t/charityconcert2027/",
+        "url": "https://w.pia.jp/t/charityconcert2027/",
+        "group": "SWEET STEADY"
+      },
+      {
+        "date": "2027-01-19",
+        "title": "災害支援基金コンサート",
         "label": "チケットぴあ",
         "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791",
-        "source": "manual-web-verified"
+        "source": "verified-manual"
       }
     ]
   },
@@ -2348,9 +2416,11 @@
     "venue": "",
     "ticketLinks": [
       {
+        "date": "2027-01-23",
+        "title": "CUTIE STREET Live in Korea",
         "label": "Melon Ticket Global",
         "url": "https://tkglobal.melon.com/",
-        "source": "official-ticket-platform"
+        "source": "verified-manual"
       }
     ]
   },
@@ -2369,7 +2439,8 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/44470",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-24",
@@ -2386,7 +2457,8 @@
       }
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/48630",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-27",
@@ -2420,7 +2492,8 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/46962",
-    "venue": ""
+    "venue": "",
+    "ticketLinks": []
   },
   {
     "date": "2027-01-30",
@@ -2464,9 +2537,11 @@
     "venue": "",
     "ticketLinks": [
       {
+        "date": "2027-01-30",
+        "title": "KAWAII LAB. 5th ANNIVERSARY",
         "label": "チケットぴあ",
         "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
-        "source": "manual-web-verified"
+        "source": "verified-manual"
       }
     ]
   },
@@ -2512,9 +2587,11 @@
     "venue": "",
     "ticketLinks": [
       {
+        "date": "2027-01-31",
+        "title": "KAWAII LAB. 5th ANNIVERSARY",
         "label": "チケットぴあ",
         "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
-        "source": "manual-web-verified"
+        "source": "verified-manual"
       }
     ]
   }
