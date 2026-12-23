@@ -9,7 +9,6 @@ let selectedDate = toISO(now);
 const filterRoot = document.querySelector("#group-filters");
 const listRoot = document.querySelector("#schedule-list");
 const countRoot = document.querySelector("#result-count");
-const searchInput = document.querySelector("#search-input");
 const calendarRoot = document.querySelector("#calendar-grid");
 const monthLabel = document.querySelector("#calendar-month");
 const selectedDayLabel = document.querySelector("#selected-day-label");
@@ -33,16 +32,11 @@ function formatDate(dateString) {
   if (Number.isNaN(date.getTime())) return null;
   return { month: date.toLocaleDateString("ko-KR", { month:"long", timeZone:"Asia/Seoul" }), day: date.toLocaleDateString("ko-KR", { day:"numeric", timeZone:"Asia/Seoul" }), weekday: date.toLocaleDateString("ko-KR", { weekday:"short", timeZone:"Asia/Seoul" }) };
 }
-function eventOfficialLinks(event) {
-  return event.url ? [{ group: event.group, url: event.url }] : [];
-}
 function getFilteredEvents() {
-  const query = (searchInput?.value || "").trim().toLocaleLowerCase();
   return events.filter(event => {
     if (event.type === "video" || event.date_kind !== "event") return false;
     if (!selectedGroups.has(event.group)) return false;
-    const haystack = [event.title, event.group, event.detail, event.venue].join(" ").toLocaleLowerCase();
-    return !query || haystack.includes(query);
+    return true;
   }).sort((a,b) => a.date.localeCompare(b.date) || a.group.localeCompare(b.group) || (a.title || "").localeCompare(b.title || ""));
 }
 function renderCalendar() {
@@ -79,8 +73,9 @@ function renderCalendar() {
     return;
   }
   listRoot.innerHTML = selectedEvents.map(event => {
-    const links = eventOfficialLinks(event).filter(item => /^https:\/\//i.test(item.url || ""));
-    const officialMarkup = links.map(item => `<a class="event-link" href="${safeText(item.url)}" target="_blank" rel="noopener noreferrer">공식 상세 ↗</a>`).join("");
+    const officialMarkup = /^https:\/\//i.test(event.url || "")
+      ? `<a class="event-link" href="${safeText(event.url)}" target="_blank" rel="noopener noreferrer">공식 상세 ↗</a>`
+      : "";
     const isLivePerformance = /\bLIVE\b|生誕|バースデー|BIRTHDAY|CONCERT|コンサート|ワンマン|ツアー|公演|ライブ/i.test(event.title || "");
     const ticketHref = /^https:\/\//i.test(event.ticket_url || "") ? event.ticket_url : (isLivePerformance ? event.url : "");
     const ticketLabel = event.ticket_label || (event.ticket_url ? "티켓 예매" : "티켓 정보 확인");
@@ -93,31 +88,7 @@ function renderCalendar() {
     </article>`;
   }).join("");
 }
-function renderVideoRecommendations() {
-  const root = document.querySelector("#video-recommendations");
-  if (!root) return;
-  const query = (searchInput?.value || "").trim().toLocaleLowerCase();
-  const videos = events.filter(event => {
-    if (event.type !== "video" || !GROUPS.includes(event.group)) return false;
-    if (!selectedGroups.has(event.group)) return false;
-    const haystack = [event.title, event.group].join(" ").toLocaleLowerCase();
-    return !query || haystack.includes(query);
-  }).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-  if (!videos.length) {
-    root.innerHTML = '<div class="empty-state">새로운 추천 영상이 아직 없어요 ♡</div>';
-    return;
-  }
-  root.innerHTML = videos.map(video => {
-    const url = /^https:\/\//i.test(video.url || "") ? video.url : "";
-    const idMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
-    const thumbnail = idMatch ? `https://i.ytimg.com/vi/${idMatch[1]}/hqdefault.jpg` : "";
-    return `<a class="video-card" href="${safeText(url)}" target="_blank" rel="noopener noreferrer">
-      <div class="video-thumb">${thumbnail ? `<img src="${thumbnail}" alt="" loading="lazy">` : '<span class="video-placeholder">▶</span>'}<span class="play-mark">▶</span></div>
-      <div class="video-info"><span class="video-group">${safeText(video.group)} · ${safeText(video.date || "")}</span><h3>${safeText(video.title)}</h3><span class="video-open">YouTube에서 보기 ↗</span></div>
-    </a>`;
-  }).join("");
-}
-function render() { renderCalendar(); renderVideoRecommendations(); }
+function render() { renderCalendar(); }
 
 filterRoot.addEventListener("click", event => {
   const button = event.target.closest("button[data-group]");
@@ -154,7 +125,6 @@ document.querySelector("#next-month").addEventListener("click", () => {
 document.querySelector("#today-button").addEventListener("click", () => {
   calendarYear=now.getFullYear(); calendarMonth=now.getMonth(); selectedDate=toISO(now); render();
 });
-if (searchInput) searchInput.addEventListener("input", render);
 
 async function init() {
   renderGroupFilters();
