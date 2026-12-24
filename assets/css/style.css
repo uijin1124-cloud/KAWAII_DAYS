@@ -299,3 +299,33 @@ body.member-theme-muted .notes-panel{
 body.member-theme-muted .notes-panel textarea{
  background:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 2%,#fff)!important;
 }
+
+
+/* Neutral OFF state: no member color is shown unless a theme is active. */
+.oshi-select-wrap,
+.oshi-select-wrap select,
+.theme-toggle,
+.birthday-theme-toggle{
+  background:#fff!important;
+  border-color:#eee!important;
+  color:#827781!important;
+}
+body.birthday-theme .oshi-select-wrap,
+body.birthday-theme .oshi-select-wrap select,
+body.birthday-theme .birthday-theme-toggle.active,
+body.birthday-theme .theme-toggle.active,
+body.oshi-theme .oshi-select-wrap,
+body.oshi-theme .oshi-select-wrap select,
+body.oshi-theme .birthday-theme-toggle.active,
+body.oshi-theme .theme-toggle.active{
+  background:color-mix(in srgb,var(--birthday-theme-color) 12%,#fff)!important;
+  border-color:color-mix(in srgb,var(--birthday-theme-color) 48%,#fff)!important;
+  color:color-mix(in srgb,var(--birthday-theme-color) 86%,#51434a)!important;
+}
+body:not(.birthday-theme):not(.oshi-theme){
+  background:linear-gradient(180deg,#fff7fb 0,#fffafc 230px,#fffafc 100%)!important;
+}
+body:not(.birthday-theme):not(.oshi-theme) .top{
+  background:rgba(255,250,252,.94)!important;
+  border-bottom-color:#f4e5eb!important;
+}
