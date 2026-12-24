@@ -171,3 +171,8 @@ html body header.top .oshi-select-wrap select{
   flex:0 0 170px!important;width:170px!important;min-width:170px!important;max-width:170px!important;
  }
 }
+
+/* Project-wide Apple-style continuous squircle corners. */
+@supports (corner-shape: squircle){
+  *,*::before,*::after{corner-shape:squircle}
+}
