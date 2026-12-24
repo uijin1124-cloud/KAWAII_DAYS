@@ -22,5 +22,5 @@ body.integrated-page>.top{position:fixed!important;inset:0 0 auto 0!important;wi
 
 /* Project-wide Apple-style continuous squircle corners. */
 @supports (corner-shape: squircle){
-  *,*::before,*::after{corner-shape:squircle}
+  *,*::before,*::after{corner-shape:superellipse(1.765)}
 }
