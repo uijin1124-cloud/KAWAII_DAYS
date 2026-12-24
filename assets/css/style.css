@@ -264,3 +264,38 @@ body.oshi-theme .birthday-theme-toggle.active{
   border-color:color-mix(in srgb,var(--birthday-theme-color) 42%,#fff)!important;
   color:color-mix(in srgb,var(--birthday-theme-color) 84%,#51434a)!important;
 }
+
+
+/* Muted member color remains as a subtle identity when both themes are OFF. */
+body.member-theme-muted{
+ background:linear-gradient(180deg,
+  color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 5%,#fff) 0,
+  color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 2%,#fff) 280px,
+  #fff 100%)!important;
+}
+body.member-theme-muted .top,
+body.member-theme-muted .oshi-select-wrap{
+ background:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 5%,#fff)!important;
+ border-color:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 18%,#fff)!important;
+}
+body.member-theme-muted .oshi-select-wrap,
+body.member-theme-muted .oshi-select-wrap select{
+ color:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 58%,#827781)!important;
+}
+body.member-theme-muted .weekdays{
+ background:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 8%,#fff)!important;
+ border-bottom-color:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 18%,#d5d0d3)!important;
+}
+body.member-theme-muted .day{
+ background:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 2%,#fff)!important;
+}
+body.member-theme-muted .details,
+body.member-theme-muted .notes-panel{
+ border-color:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 18%,#eee)!important;
+}
+body.member-theme-muted .notes-panel{
+ background:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 4%,#fff)!important;
+}
+body.member-theme-muted .notes-panel textarea{
+ background:color-mix(in srgb,var(--birthday-theme-color,#ef9fbd) 2%,#fff)!important;
+}
