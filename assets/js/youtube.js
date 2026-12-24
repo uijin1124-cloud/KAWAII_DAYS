@@ -534,6 +534,7 @@ function applySharedTheme(){
  document.body.classList.toggle("birthday-theme",birthdayActive);
  document.body.classList.toggle("oshi-theme",!birthdayActive&&oshiThemeEnabled&&!!oshi);
  document.body.classList.toggle("member-theme-muted",!birthdayActive&&!oshiThemeEnabled&&!!oshi);
+ const page=$("youtube-view");if(page){page.classList.toggle("birthday-theme",birthdayActive);page.classList.toggle("oshi-theme",!birthdayActive&&oshiThemeEnabled&&!!oshi);page.classList.toggle("member-theme-muted",!birthdayActive&&!oshiThemeEnabled&&!!oshi);}
  const ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle"),sel=$("oshi-member-select");
  if(ob){ob.disabled=!oshi;ob.setAttribute("aria-pressed",String(oshiThemeEnabled));ob.classList.toggle("active",oshiThemeEnabled);ob.textContent=oshiThemeEnabled?"💗 오시 테마 ON":"💗 오시 테마 OFF";ob.title=oshi?oshi.group+" · "+oshi.name+" 테마":"먼저 대표 오시를 선택해 주세요";}
  if(bb){bb.setAttribute("aria-pressed",String(birthdayThemeEnabled));bb.classList.toggle("active",birthdayActive);bb.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";bb.title=todays.length?"오늘 생일: "+todays.map(x=>x.name).join(", "):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";}
