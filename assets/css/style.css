@@ -499,3 +499,19 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 .weekdays span:last-child{border-top-right-radius:20px!important}
 .day:nth-last-child(7){border-bottom-left-radius:20px!important}
 .day:last-child{border-bottom-right-radius:20px!important}
+
+
+/* Desktop calendar balance: give the calendar and detail column a fuller shared height. */
+@media(min-width:761px){
+  .calendar-layout{align-items:stretch;gap:18px}
+  .day{min-height:clamp(76px,calc((100vh - 340px)/6),104px);padding:9px 9px}
+  .calendar-wrap{align-self:stretch}
+  .details{
+    display:flex;flex-direction:column;min-height:100%;max-height:none;
+    overflow:visible;padding:15px 16px;
+  }
+  .details-head{flex:0 0 auto}
+  .events-panel{flex:1 1 auto;min-height:150px;max-height:none;overflow-y:auto}
+  .notes-panel{flex:0 0 auto;margin-top:16px;padding:14px}
+  .notes-panel textarea{min-height:108px}
+}
