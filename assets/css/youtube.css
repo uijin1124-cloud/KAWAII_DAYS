@@ -292,3 +292,11 @@ body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-b
 /* Figma Squircle path is applied by assets/js/squircle.js; these remain graceful fallbacks. */
 .video-hero,.daily-pick-section,.video-tools,.recommend-section,.channel-section{border-radius:30px!important;filter:drop-shadow(0 5px 11px #efdce744)}
 .daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:20px!important}
+
+
+/* Match all YouTube content cards to the thumbnail's 20px corner radius. */
+.video-hero,.video-tools,.recommend-section,.channel-section,.daily-pick-section,
+.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{
+  border-radius:20px!important;
+  clip-path:none!important;
+}
