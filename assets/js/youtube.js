@@ -495,6 +495,13 @@ const VIDEOS=[
     "title": "KAKUMEI",
     "thumbnail": "https://i.ytimg.com/vi/uBqr5peAiGo/hqdefault.jpg",
     "link": "https://www.youtube.com/watch?v=uBqr5peAiGo"
+  },
+  {
+    "id": "41Z8NRBW5Ys",
+    "group": "MORE STAR",
+    "title": "ANKI WITH ME",
+    "thumbnail": "https://i.ytimg.com/vi/41Z8NRBW5Ys/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=41Z8NRBW5Ys"
   }
 ];
 let selected=new Set(GROUPS.map(g=>g.name)),displayed=[];
