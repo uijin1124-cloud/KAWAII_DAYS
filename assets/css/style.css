@@ -440,6 +440,15 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 }
 
 /* Apple-like continuous squircle corners: keeps existing radii as fallback. */
-@supports (corner-shape: squircle){
-  *,*::before,*::after{corner-shape:superellipse(1.765)}
+@supports (corner-shape: superellipse(2.1)){ *,*::before,*::after{corner-shape:superellipse(2.1)} }
+
+/* Softer Apple-like continuous corners for the calendar surface */
+@supports (corner-shape: superellipse(2.1)){
+  *,*::before,*::after{corner-shape:superellipse(2.1)}
 }
+.calendar-wrap,.details,.anniversary-section,.anniversary-card,.notes-panel,
+.month,.calendar-controls .today-btn,.calendar-controls .date-jump-wrap,
+.event,.favorite-filter,.group,.ticket-status{border-radius:22px}
+.calendar-wrap,.details{border-radius:26px}
+.month{border-radius:999px}
+.event{border-radius:17px}
