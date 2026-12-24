@@ -171,6 +171,4 @@ html body header.top .oshi-select-wrap select{
   flex:0 0 170px!important;width:170px!important;min-width:170px!important;max-width:170px!important;
  }
 }
-
-/* Project-wide Apple-style continuous squircle corners. */
-@supports (corner-shape: superellipse(1.765)){ *,*::before,*::after{corner-shape:superellipse(1.765)} }
+/* SVG squircle geometry is provided by figma-squircle; CSS radius is the fallback. */
