@@ -19,3 +19,8 @@ body.integrated-page>.top{position:fixed!important;inset:0 0 auto 0!important;wi
 @media(min-width:1101px){body.integrated-page>.top{height:58px!important;min-height:58px!important}}
 @media(max-width:1100px){.app-view{top:108px}}
 @media(max-width:680px){.app-view{top:108px}}
+
+/* Project-wide Apple-style continuous squircle corners. */
+@supports (corner-shape: squircle){
+  *,*::before,*::after{corner-shape:squircle}
+}
