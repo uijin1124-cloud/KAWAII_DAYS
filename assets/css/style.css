@@ -617,3 +617,38 @@ body *{
   }
   #calendar-view .notes-panel textarea{min-height:90px!important}
 }
+
+
+/* Mobile: prevent the calendar page and its grid rows from stretching below the memo. */
+@media(max-width:760px){
+  #calendar-view>main{
+    min-height:0!important;
+    height:auto!important;
+    padding-bottom:12px!important;
+  }
+  #calendar-view .calendar-layout{
+    height:auto!important;
+    min-height:0!important;
+    align-content:start!important;
+    grid-auto-rows:max-content!important;
+  }
+  #calendar-view .calendar-wrap,
+  #calendar-view .details{
+    align-self:start!important;
+    height:auto!important;
+    min-height:0!important;
+  }
+  #calendar-view .details{
+    margin-bottom:0!important;
+  }
+  #calendar-view .notes-panel{
+    height:auto!important;
+    min-height:0!important;
+    margin-bottom:0!important;
+    padding-bottom:10px!important;
+  }
+  #calendar-view footer{
+    margin-top:10px!important;
+    padding-bottom:0!important;
+  }
+}
