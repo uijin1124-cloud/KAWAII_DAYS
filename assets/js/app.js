@@ -2,6 +2,8 @@ const GROUPS=["FRUITS ZIPPER","CANDY TUNE","SWEET STEADY","CUTIE STREET","MORE S
 const groupIndex=g=>GROUPS.indexOf(g);
 const NOTE_KEY="kawaii-days-notes-v1";
 const FAVORITE_KEY="kawaii-days-favorites-v1";
+const BIRTHDAY_THEME_KEY="kawaii-days-birthday-theme-v1";
+let birthdayThemeEnabled=true;try{birthdayThemeEnabled=localStorage.getItem(BIRTHDAY_THEME_KEY)!=="off";}catch(e){}
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(FAVORITE_KEY)||"[]"));}catch(e){favorites=new Set();}
 let favoritesOnly=false;
 const eventKey=e=>String(e.date||"")+"|"+String(e.title||"").normalize("NFKC").replace(/\s+/g," ").trim();
@@ -27,6 +29,41 @@ function nextAnniversary(item,now=new Date()){
  }
  return null;
 }
+function applyBirthdayTheme(){
+ const today=new Date();
+ const todaysBirthdays=anniversaries.filter(a=>a.type==="birthday"&&a.month===today.getMonth()+1&&a.day===today.getDate()&&selected.has(a.group));
+ const active= birthdayThemeEnabled && todaysBirthdays.length>0;
+ const root=document.documentElement;
+ const button=$("birthday-theme-toggle");
+ if(active){
+  const chosenBirthday=todaysBirthdays.sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0];
+  const color=/^#[0-9a-f]{6}$/i.test(chosenBirthday.color||"")?chosenBirthday.color:"#ef9fbd";
+  root.style.setProperty("--birthday-theme-color",color);
+  root.style.setProperty("--birthday-theme-tint",color+"20");
+  document.body.classList.add("birthday-theme");
+  document.body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");
+  if(button)button.title="오늘 생일: "+todaysBirthdays.map(a=>a.name).join(", ");
+ }else{
+  document.body.classList.remove("birthday-theme");
+  delete document.body.dataset.birthdayNames;
+  root.style.removeProperty("--birthday-theme-color");
+  root.style.removeProperty("--birthday-theme-tint");
+  if(button)button.title=todaysBirthdays.length?"오늘 생일 테마가 꺼져 있어요":"오늘은 선택한 그룹의 생일이 없어요";
+ }
+ if(button){
+  button.setAttribute("aria-pressed",String(birthdayThemeEnabled));
+  button.classList.toggle("active",birthdayThemeEnabled);
+  button.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";
+ }
+}
+function initBirthdayThemeToggle(){
+ const button=$("birthday-theme-toggle");if(!button)return;
+ button.addEventListener("click",()=>{
+  birthdayThemeEnabled=!birthdayThemeEnabled;
+  try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(e){}
+  applyBirthdayTheme();
+ });
+}
 function renderAnniversaries(){
  const host=$("anniversaries");if(!host)return;
  const now=new Date();
@@ -51,7 +88,7 @@ function renderAnniversaries(){
  }
 }
 
-function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">♡ 오시만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");$("groups").addEventListener("click",e=>{if(e.target.closest("#favorites-toggle")){favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"♥ 오시만 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;}const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);anniversaryPage=0;b.classList.toggle("active",selected.has(g));renderCalendar();renderEvents();renderAnniversaries();});}
+function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">♡ 오시만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");$("groups").addEventListener("click",e=>{if(e.target.closest("#favorites-toggle")){favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"♥ 오시만 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;}const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);anniversaryPage=0;b.classList.toggle("active",selected.has(g));applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();});}
 function visible(){return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>selected.has(s.group))})).filter(e=>e.groups.length&&(!favoritesOnly||favorites.has(eventKey(e))));}
 function renderCalendar(){
  const y=cursor.getFullYear(),m=cursor.getMonth(),todayKey=iso(new Date());
@@ -89,4 +126,4 @@ $("clear-note").addEventListener("click",()=>{$("day-note").value="";saveNote();
 $("prev").onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCalendar();};$("next").onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCalendar();};
 $("today").onclick=()=>{chosen=new Date();cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();$("date-jump").value=iso(chosen);};
 $("date-jump").addEventListener("change",e=>{if(!e.target.value)return;chosen=new Date(e.target.value+"T12:00:00");cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();});
-async function init(){renderGroups();try{const r=await fetch("data/events.json",{cache:"no-store"});all=await r.json();}catch(e){all=[];}try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaries=await r.json();}catch(e){anniversaries=[];}renderCalendar();renderEvents();renderAnniversaries();$("date-jump").value=iso(chosen);}init();
+async function init(){renderGroups();initBirthdayThemeToggle();try{const r=await fetch("data/events.json",{cache:"no-store"});all=await r.json();}catch(e){all=[];}try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaries=await r.json();}catch(e){anniversaries=[];}applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();$("date-jump").value=iso(chosen);}init();
