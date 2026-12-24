@@ -441,5 +441,5 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 
 /* Apple-like continuous squircle corners: keeps existing radii as fallback. */
 @supports (corner-shape: squircle){
-  *{corner-shape:squircle}
+  *,*::before,*::after{corner-shape:superellipse(1.765)}
 }
