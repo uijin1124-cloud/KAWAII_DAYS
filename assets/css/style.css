@@ -67,3 +67,20 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 .ticket-day-mark.upcoming{background:#fff4dc;color:#a97924}
 .ticket-day-mark.soldout{background:#fff0f0;color:#c36b72}
 .ticket-day-mark.ended{background:#f5f1f4;color:#8d7d88}
+
+/* Birthday and group debut countdown */
+.anniversary-section{margin:14px 0 16px;padding:12px 13px;border:1px solid #f1e2e9;border-radius:15px;background:linear-gradient(110deg,#fff7fa,#fffdfd);box-shadow:0 4px 15px #efdce744}
+.anniversary-heading{display:flex;align-items:baseline;gap:9px;margin-bottom:9px}
+.anniversary-heading h2{font-size:12px;letter-spacing:.04em;margin:0;color:#986b7e;font-weight:900}
+.anniversary-heading span{font-size:10px;color:#b99eaa}
+.anniversary-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.anniversary-card{min-width:0;display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid #f2e3e9;border-radius:11px;background:#fff;text-decoration:none;transition:transform .15s,border-color .15s}
+.anniversary-card:hover{transform:translateY(-2px);border-color:#eab4c9}
+.anniversary-kind{font-size:8px;font-weight:900;letter-spacing:.1em;color:#d58aa7}
+.debut-card .anniversary-kind{color:#9a91c8}
+.anniversary-card strong{font-size:12px;color:#634e58;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anniversary-meta{font-size:9px;color:#b29ba5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anniversary-dday{font-size:12px;font-weight:900;color:#df83a5;margin-top:2px}
+.debut-card .anniversary-dday{color:#9286c2}
+.anniversary-empty{font-size:10px;color:#bda9b1;margin:6px 0}
+@media(max-width:760px){.anniversary-list{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;padding-bottom:3px}.anniversary-section{padding:10px}.anniversary-card{padding:8px}}
