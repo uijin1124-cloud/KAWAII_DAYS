@@ -111,3 +111,18 @@ body.birthday-theme .official-video-info a,body.oshi-theme .official-video-info 
 .youtube-page.member-theme-muted .video-group.active{background:var(--group-tint)!important;border-color:var(--group-color)!important;color:#6b515d!important}
 .youtube-page.member-theme-muted .official-video-card{border-color:#f0e3e9!important}
 .youtube-page.member-theme-muted .official-video-info a{color:#bd7896!important}
+
+/* Reliable native Oshi picker and theme-aware navigation / video controls. */
+.youtube-page .top{z-index:20}
+.youtube-page .top-actions{position:relative;z-index:21}
+.youtube-page .oshi-select-wrap{position:relative;z-index:22;pointer-events:auto}
+.youtube-page .oshi-select-wrap select{position:relative;z-index:23;display:inline-block;min-width:105px;max-width:155px;min-height:30px;pointer-events:auto;cursor:pointer;opacity:1}
+.youtube-page.birthday-theme .page-nav a.current, .youtube-page.oshi-theme .page-nav a.current{background:var(--birthday-theme-color)!important;color:#fff!important}
+.youtube-page.member-theme-muted .page-nav a.current{background:var(--selected-member-tint)!important;color:color-mix(in srgb,var(--selected-member-color) 82%,#51434a)!important;box-shadow:none!important}
+.youtube-page.member-theme-muted .video-hero{border-color:color-mix(in srgb,var(--selected-member-color) 25%,#fff)!important;background:linear-gradient(110deg,var(--selected-member-tint),#fff 70%)!important}
+.youtube-page.member-theme-muted .hero-label{color:var(--selected-member-color)!important}
+.youtube-page.member-theme-muted .hero-decoration{color:var(--selected-member-tint)!important}
+.youtube-page.member-theme-muted .video-tools, .youtube-page.member-theme-muted .recommend-section, .youtube-page.member-theme-muted .channel-section{border-color:var(--selected-member-border)!important}
+.youtube-page.member-theme-muted .section-heading h2{color:color-mix(in srgb,var(--selected-member-color) 78%,#51434a)!important}
+.youtube-page.member-theme-muted .primary-video-btn{background:color-mix(in srgb,var(--selected-member-color) 72%,#fff)!important}
+.youtube-page.member-theme-muted .secondary-video-btn{background:var(--selected-member-tint)!important;border-color:var(--selected-member-border)!important;color:color-mix(in srgb,var(--selected-member-color) 82%,#51434a)!important}
