@@ -443,3 +443,9 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 .anniversary-section,.notes-panel{border-radius:26px!important;filter:drop-shadow(0 4px 9px #efdce744)}
 .anniversary-card,.event{border-radius:20px!important}
 .figma-squircle{clip-path:inherit;}
+
+
+/* Keep calendar content clear of aggressive corner clipping. */
+.calendar-wrap{border-radius:24px!important;}
+.details{border-radius:26px!important;}
+.anniversary-section,.notes-panel{border-radius:22px!important;}
