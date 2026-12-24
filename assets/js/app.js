@@ -40,14 +40,14 @@ function applyBirthdayTheme(){
  const birthdayActive=birthdayThemeEnabled&&todaysBirthdays.length>0;
  const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
  const oshiActive=!birthdayActive&&oshiThemeEnabled&&!!oshi;
- const activeItem=birthdayActive?([...todaysBirthdays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0]):(oshiActive?oshi:(oshi||null));
+ const activeItem=birthdayActive?([...todaysBirthdays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0]):(oshiActive?oshi:null);
  const root=document.documentElement;
  const color=activeItem&&/^#[0-9a-f]{6}$/i.test(activeItem.color||"")?activeItem.color:"#ef9fbd";
  if(activeItem){root.style.setProperty("--birthday-theme-color",color);root.style.setProperty("--birthday-theme-tint",color+"20");}
  else{root.style.removeProperty("--birthday-theme-color");root.style.removeProperty("--birthday-theme-tint");}
  document.body.classList.toggle("birthday-theme",birthdayActive);
  document.body.classList.toggle("oshi-theme",oshiActive);
- document.body.classList.toggle("member-theme-muted",!birthdayActive&&!oshiActive&&!!oshi);
+ document.body.classList.remove("member-theme-muted");
  if(birthdayActive)document.body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");
  else delete document.body.dataset.birthdayNames;
  const birthdayButton=$("birthday-theme-toggle");
