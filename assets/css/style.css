@@ -438,16 +438,8 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
  .top .theme-toggle{width:94px!important}
  .top .birthday-theme-toggle{width:102px!important}
 }
-
-/* Apple-inspired continuous squircle corners.
-   Approximation: preserve the original radius r, then scale to 1.5287r. */
-@supports (corner-shape: superellipse(1.5)){
-  *,*::before,*::after{corner-shape:superellipse(1.5)}
-}
-.calendar-wrap,.details,.anniversary-section,.anniversary-card,.notes-panel,
-.month,.calendar-controls .today-btn,.calendar-controls .date-jump-wrap,
-.event,.favorite-filter,.group,.ticket-status{border-radius:46px}
-.calendar-wrap,.details{border-radius:56px}
-.anniversary-section,.notes-panel{border-radius:42px}
-.anniversary-card,.event{border-radius:38px}
-.month{border-radius:999px}
+/* Figma Squircle path is applied by assets/js/squircle.js; these remain graceful fallbacks. */
+.calendar-wrap,.details{border-radius:30px!important;filter:drop-shadow(0 6px 12px #efdce766)}
+.anniversary-section,.notes-panel{border-radius:26px!important;filter:drop-shadow(0 4px 9px #efdce744)}
+.anniversary-card,.event{border-radius:20px!important}
+.figma-squircle{clip-path:inherit;}
