@@ -479,3 +479,23 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 .day:last-child{border-bottom-right-radius:21px}
 .details,.notes-panel{clip-path:none!important;border-radius:22px!important}
 .details{overflow-y:auto;}
+
+
+/* Unified corner language: match the official YouTube thumbnail card (20px).
+   Native rounded corners keep content visible; the calendar is never clipped. */
+.calendar-wrap,.details,.notes-panel,.anniversary-section,.anniversary-card,
+.video-hero,.video-tools,.recommend-section,.channel-section,.daily-pick-section,
+.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{
+  border-radius:20px!important;
+}
+.calendar-wrap,.details,.notes-panel,.anniversary-section,.anniversary-card,
+.video-hero,.video-tools,.recommend-section,.channel-section,.daily-pick-section,
+.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{
+  clip-path:none!important;
+}
+.calendar-wrap{overflow:visible!important;padding:0!important}
+.weekdays{border-radius:20px 20px 0 0!important}
+.weekdays span:first-child{border-top-left-radius:20px!important}
+.weekdays span:last-child{border-top-right-radius:20px!important}
+.day:nth-last-child(7){border-bottom-left-radius:20px!important}
+.day:last-child{border-bottom-right-radius:20px!important}
