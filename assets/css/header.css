@@ -174,5 +174,5 @@ html body header.top .oshi-select-wrap select{
 
 /* Project-wide Apple-style continuous squircle corners. */
 @supports (corner-shape: squircle){
-  *,*::before,*::after{corner-shape:squircle}
+  *,*::before,*::after{corner-shape:superellipse(1.765)}
 }
