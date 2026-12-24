@@ -516,9 +516,9 @@ if(oshiThemeEnabled&&birthdayThemeEnabled)birthdayThemeEnabled=false;
 const escapeThemeText=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function applySharedTheme(){
  const now=new Date();
- const todays=anniversaryData.filter(a=>a.type==="birthday"&&a.month===now.getMonth()+1&&a.day===now.getDate());
+ const todays=OSHI_MEMBERS.filter(a=>a.month===now.getMonth()+1&&a.day===now.getDate());
  const birthdayActive=birthdayThemeEnabled&&todays.length>0;
- const oshi=anniversaryData.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
+ const oshi=OSHI_MEMBERS.find(a=>a.group+"|"+a.name===oshiMember);
  const birthdayMember=birthdayActive?([...todays].sort((x,y)=>GROUPS.indexOf(x.group)-GROUPS.indexOf(y.group))[0]):null;
  const active=birthdayMember||(!birthdayActive&&oshiThemeEnabled?oshi:null);
  const valid=c=>/^#[0-9a-f]{6}$/i.test(c||"");
@@ -539,29 +539,41 @@ function applySharedTheme(){
  if(bb){bb.setAttribute("aria-pressed",String(birthdayThemeEnabled));bb.classList.toggle("active",birthdayActive);bb.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";bb.title=todays.length?"오늘 생일: "+todays.map(x=>x.name).join(", "):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";}
  if(sel&&sel.value!==oshiMember)sel.value=oshiMember;
 }
-async function initSharedTheme(){
+const OSHI_MEMBERS=[{"group":"FRUITS ZIPPER","name":"月足天音","color":"#E94B5A"},{"group":"FRUITS ZIPPER","name":"鎮西寿々歌","color":"#F39A38"},{"group":"FRUITS ZIPPER","name":"櫻井優衣","color":"#70C9A5"},{"group":"FRUITS ZIPPER","name":"仲川瑠夏","color":"#9A78C8"},{"group":"FRUITS ZIPPER","name":"真中まな","color":"#75C7E8"},{"group":"FRUITS ZIPPER","name":"松本かれん","color":"#F3AFCB"},{"group":"FRUITS ZIPPER","name":"早瀬ノエル","color":"#F2D34F"},{"group":"CANDY TUNE","name":"桐原美月","color":"#4386D8"},{"group":"CANDY TUNE","name":"福山梨乃","color":"#80D7E8"},{"group":"CANDY TUNE","name":"小川奈々子","color":"#80CDAA"},{"group":"CANDY TUNE","name":"南なつ","color":"#F39A48"},{"group":"CANDY TUNE","name":"立花琴未","color":"#E95D68"},{"group":"CANDY TUNE","name":"宮野静","color":"#A58ACB"},{"group":"CANDY TUNE","name":"村川緋杏","color":"#E99BC2"},{"group":"SWEET STEADY","name":"奥田彩友","color":"#3979C9"},{"group":"SWEET STEADY","name":"音井結衣","color":"#83D5E8"},{"group":"SWEET STEADY","name":"栗田なつか","color":"#EFA4C8"},{"group":"SWEET STEADY","name":"塩川莉世","color":"#9670C4"},{"group":"SWEET STEADY","name":"白石まゆみ","color":"#E75A62"},{"group":"SWEET STEADY","name":"庄司なぎさ","color":"#F1A04B"},{"group":"SWEET STEADY","name":"山内咲奈","color":"#EACB58"},{"group":"CUTIE STREET","name":"古澤里紗","color":"#E9CF45"},{"group":"CUTIE STREET","name":"佐野愛花","color":"#E75A62"},{"group":"CUTIE STREET","name":"板倉可奈","color":"#83CFA8"},{"group":"CUTIE STREET","name":"増田彩乃","color":"#477FC8"},{"group":"CUTIE STREET","name":"川本笑瑠","color":"#F29A4A"},{"group":"CUTIE STREET","name":"梅田みゆ","color":"#80CFE6"},{"group":"CUTIE STREET","name":"真鍋凪咲","color":"#9875C8"},{"group":"CUTIE STREET","name":"桜庭遥花","color":"#EFA6C7"},{"group":"MORE STAR","name":"新井心菜","color":"#F39A48"},{"group":"MORE STAR","name":"遠藤まりん","color":"#4B83D0"},{"group":"MORE STAR","name":"笹原なな花","color":"#E9CF45"},{"group":"MORE STAR","name":"高梨ゆな","color":"#86D4E5"},{"group":"MORE STAR","name":"中山こはく","color":"#AEB4BD"},{"group":"MORE STAR","name":"萩田そら","color":"#9673C8"},{"group":"MORE STAR","name":"森田あみ","color":"#EFA6C7"}];
+function initSharedTheme(){
  const sel=$("oshi-member-select"),ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle");
  if(!sel||!ob||!bb)return;
- sel.innerHTML='<option value="">멤버 목록 불러오는 중...</option>';
- try{
-  const response=await fetch("data/anniversaries.json",{cache:"no-store"});
-  if(!response.ok)throw new Error("member list HTTP "+response.status);
-  const payload=await response.json();anniversaryData=Array.isArray(payload)?payload:[];
- }catch(error){
-  console.error("KAWAII DAYS member list could not load:",error);
-  sel.innerHTML='<option value="">멤버 목록 오류 · 새로고침</option>';return;
- }
- const members=anniversaryData.filter(x=>x.type==="birthday"&&x.group&&x.name);
- sel.innerHTML='<option value="">멤버 선택</option>'+GROUPS.map(group=>{
-  const options=members.filter(x=>x.group===group).map(x=>'<option value="'+escapeThemeText(x.group+"|"+x.name)+'">'+escapeThemeText(x.name)+'</option>').join("");
-  return options?'<optgroup label="'+escapeThemeText(group)+'">'+options+'</optgroup>':"";
- }).join("");
- if(!members.some(x=>x.group+"|"+x.name===oshiMember)){oshiMember="";try{localStorage.removeItem(OSHI_MEMBER_KEY);}catch(error){}}
+ // Build the picker from the same member records used by the calendar, bundled locally.
+ // This avoids a failed/stale JSON request leaving the native select empty.
+ const validMembers=OSHI_MEMBERS.filter(x=>GROUPS.some(g=>g.name===x.group));
+ sel.replaceChildren(new Option("멤버 선택",""));
+ GROUPS.forEach(group=>{
+  const entries=validMembers.filter(x=>x.group===group.name);
+  if(!entries.length)return;
+  const optgroup=document.createElement("optgroup");optgroup.label=group.name;
+  entries.forEach(member=>optgroup.appendChild(new Option(member.name,member.group+"|"+member.name)));
+  sel.appendChild(optgroup);
+ });
+ if(!validMembers.some(x=>x.group+"|"+x.name===oshiMember)){oshiMember="";try{localStorage.removeItem(OSHI_MEMBER_KEY);}catch(error){}}
  sel.value=oshiMember;
- // Assign the handler directly so a stale/duplicate listener cannot block the picker.
- sel.onchange=()=>{oshiMember=sel.value;try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(error){}applySharedTheme();};
- ob.onclick=()=>{if(!oshiMember)return;oshiThemeEnabled=!oshiThemeEnabled;if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(error){}}try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(error){}applySharedTheme();};
- bb.onclick=()=>{birthdayThemeEnabled=!birthdayThemeEnabled;if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(error){}}try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(error){}applySharedTheme();};
+ sel.addEventListener("change",()=>{
+  oshiMember=sel.value;
+  try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(error){}
+  applySharedTheme();
+ });
+ ob.addEventListener("click",()=>{
+  if(!oshiMember)return;
+  oshiThemeEnabled=!oshiThemeEnabled;
+  if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(error){}}
+  try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(error){}
+  applySharedTheme();
+ });
+ bb.addEventListener("click",()=>{
+  birthdayThemeEnabled=!birthdayThemeEnabled;
+  if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(error){}}
+  try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(error){}
+  applySharedTheme();
+ });
  applySharedTheme();
 }
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -592,4 +604,4 @@ $("daily-pick").addEventListener("click",e=>{const b=e.target.closest("[data-dai
 $("video-list").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const id=b.dataset.play;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";frame.title="Official music video";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;b.replaceWith(frame);});
 $("refresh-videos").addEventListener("click",renderVideos);
 $("random-video").addEventListener("click",()=>{const list=VIDEOS.filter(v=>selected.has(v.group));if(!list.length){alert("그룹을 하나 이상 선택해 주세요.");return;}const v=list[Math.floor(Math.random()*list.length)];window.open(v.link,"_blank","noopener");});
-renderGroups();renderChannels();renderVideos();renderDailyPick();initSharedTheme();
+anniversaryData=OSHI_MEMBERS;renderGroups();renderChannels();renderVideos();renderDailyPick();initSharedTheme();
