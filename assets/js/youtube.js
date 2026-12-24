@@ -519,41 +519,79 @@ function applySharedTheme(){
  const todays=anniversaryData.filter(a=>a.type==="birthday"&&a.month===now.getMonth()+1&&a.day===now.getDate());
  const birthdayActive=birthdayThemeEnabled&&todays.length>0;
  const oshi=anniversaryData.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
- const birthdayMember=birthdayActive?([...todays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group))[0]):null;
- const active=birthdayMember||(oshiThemeEnabled?oshi:null);
- const tintMember=active||oshi||todays[0]||null;
+ const birthdayMember=birthdayActive?([...todays].sort((x,y)=>GROUPS.indexOf(x.group)-GROUPS.indexOf(y.group))[0]):null;
+ const active=birthdayMember||(!birthdayActive&&oshiThemeEnabled?oshi:null);
  const root=document.documentElement;
- if(tintMember&&/^#[0-9a-f]{6}$/i.test(tintMember.color||"")){
-  root.style.setProperty("--birthday-theme-color",tintMember.color);
-  root.style.setProperty("--birthday-theme-tint",tintMember.color+"20");
-  root.style.setProperty("--theme-strong",tintMember.color);
-  root.style.setProperty("--theme-tint",tintMember.color+"24");
-  root.style.setProperty("--theme-border",tintMember.color+"80");
+ // Active theme variables are only present while a theme is actually ON.
+ if(active&&/^#[0-9a-f]{6}$/i.test(active.color||"")){
+  root.style.setProperty("--birthday-theme-color",active.color);
+  root.style.setProperty("--birthday-theme-tint",active.color+"20");
+  root.style.setProperty("--theme-strong",active.color);
+  root.style.setProperty("--theme-tint",active.color+"24");
+  root.style.setProperty("--theme-border",active.color+"80");
  }else{
   ["--birthday-theme-color","--birthday-theme-tint","--theme-strong","--theme-tint","--theme-border"].forEach(k=>root.style.removeProperty(k));
+ }
+ // Keep the selected member's pale tint scoped to the selector and OFF controls only.
+ const selectedColor=oshi&&oshi.color&&/^#[0-9a-f]{6}$/i.test(oshi.color)?oshi.color:"";
+ if(selectedColor){
+  root.style.setProperty("--selected-member-color",selectedColor);
+  root.style.setProperty("--selected-member-tint",selectedColor+"20");
+  root.style.setProperty("--selected-member-border",selectedColor+"80");
+ }else{
+  ["--selected-member-color","--selected-member-tint","--selected-member-border"].forEach(k=>root.style.removeProperty(k));
  }
  document.body.classList.toggle("birthday-theme",birthdayActive);
  document.body.classList.toggle("oshi-theme",!birthdayActive&&oshiThemeEnabled&&!!oshi);
  document.body.classList.toggle("member-theme-muted",!birthdayActive&&!oshiThemeEnabled&&!!oshi);
  const ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle"),sel=$("oshi-member-select");
  if(ob){ob.disabled=!oshi;ob.setAttribute("aria-pressed",String(oshiThemeEnabled));ob.classList.toggle("active",oshiThemeEnabled);ob.textContent=oshiThemeEnabled?"💗 오시 테마 ON":"💗 오시 테마 OFF";ob.title=oshi?oshi.group+" · "+oshi.name+" 테마":"먼저 대표 오시를 선택해 주세요";}
- if(bb){bb.setAttribute("aria-pressed",String(birthdayThemeEnabled));bb.classList.toggle("active",birthdayActive);bb.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";bb.title=todays.length?"오늘 생일: "+todays.map(a=>a.name).join(", "):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";}
+ if(bb){bb.setAttribute("aria-pressed",String(birthdayThemeEnabled));bb.classList.toggle("active",birthdayActive);bb.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";bb.title=todays.length?"오늘 생일: "+todays.map(x=>x.name).join(", "):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";}
  if(sel&&sel.value!==oshiMember)sel.value=oshiMember;
 }
 async function initSharedTheme(){
  const sel=$("oshi-member-select"),ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle");
  if(!sel||!ob||!bb)return;
- try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaryData=await r.json();}catch(e){anniversaryData=[];}
- const members=anniversaryData.filter(a=>a.type==="birthday");
+ sel.innerHTML='<option value="">불러오는 중...</option>';
+ try{
+  const response=await fetch(new URL("data/anniversaries.json",document.baseURI).href,{cache:"no-store"});
+  if(!response.ok)throw new Error("member data HTTP "+response.status);
+  const payload=await response.json();
+  anniversaryData=Array.isArray(payload)?payload:[];
+ }catch(error){
+  console.error("KAWAII DAYS member list could not load:",error);
+  sel.innerHTML='<option value="">멤버 목록을 불러오지 못했어요</option>';
+  applySharedTheme();
+  return;
+ }
+ const members=anniversaryData.filter(x=>x.type==="birthday"&&x.group&&x.name);
  sel.innerHTML='<option value="">멤버 선택</option>'+GROUPS.map(group=>{
-  const opts=members.filter(a=>a.group===group).map(a=>'<option value="'+escapeThemeText(a.group+"|"+a.name)+'">'+escapeThemeText(a.name)+'</option>').join("");
-  return opts?'<optgroup label="'+escapeThemeText(group)+'">'+opts+'</optgroup>':"";
+  const options=members.filter(x=>x.group===group).map(x=>'<option value="'+escapeThemeText(x.group+"|"+x.name)+'">'+escapeThemeText(x.name)+'</option>').join("");
+  return options?'<optgroup label="'+escapeThemeText(group)+'">'+options+'</optgroup>':"";
  }).join("");
- if(!members.some(a=>a.group+"|"+a.name===oshiMember))oshiMember="";
+ if(!members.some(x=>x.group+"|"+x.name===oshiMember)){
+  oshiMember="";
+  try{localStorage.removeItem(OSHI_MEMBER_KEY);}catch(error){}
+ }
  sel.value=oshiMember;
- sel.addEventListener("change",()=>{oshiMember=sel.value;try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(e){}applySharedTheme();});
- ob.addEventListener("click",()=>{if(!oshiMember)return;oshiThemeEnabled=!oshiThemeEnabled;if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(e){}}try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(e){}applySharedTheme();});
- bb.addEventListener("click",()=>{birthdayThemeEnabled=!birthdayThemeEnabled;if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(e){}}try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(e){}applySharedTheme();});
+ sel.addEventListener("change",()=>{
+  oshiMember=sel.value;
+  try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(error){}
+  applySharedTheme();
+ });
+ ob.addEventListener("click",()=>{
+  if(!oshiMember)return;
+  oshiThemeEnabled=!oshiThemeEnabled;
+  if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(error){}}
+  try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(error){}
+  applySharedTheme();
+ });
+ bb.addEventListener("click",()=>{
+  birthdayThemeEnabled=!birthdayThemeEnabled;
+  if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(error){}}
+  try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(error){}
+  applySharedTheme();
+ });
  applySharedTheme();
 }
 
