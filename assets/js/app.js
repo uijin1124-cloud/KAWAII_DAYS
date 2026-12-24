@@ -11,7 +11,33 @@ let selected=new Set(GROUPS);let cursor=new Date();cursor.setDate(1);let chosen=
 const $=id=>document.getElementById(id);const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
 function saveNote(){const key=iso(chosen),value=$("day-note").value;if(value.trim())notes[key]=value;else delete notes[key];try{localStorage.setItem(NOTE_KEY,JSON.stringify(notes));$("note-status").textContent="저장됨 · 이 기기에 보관돼요.";}catch(e){$("note-status").textContent="저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.";}}
 function renderNote(){$("day-note").value=notes[iso(chosen)]||"";$("note-status").textContent="이 기기에 자동 저장돼요.";}
-function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">♡ 오시만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");$("groups").addEventListener("click",e=>{if(e.target.closest("#favorites-toggle")){favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"♥ 오시만 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;}const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);b.classList.toggle("active",selected.has(g));renderCalendar();renderEvents();});}
+
+const ANNIVERSARY_GROUPS=GROUPS;
+let anniversaries=[];
+function nextAnniversary(item,now=new Date()){
+ const baseYear=now.getFullYear();
+ for(let y=baseYear;y<=baseYear+8;y++){
+  const d=new Date(y,item.month-1,item.day,0,0,0,0);
+  if(d.getMonth()!==item.month-1||d.getDate()!==item.day)continue;
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const diff=Math.round((d-today)/86400000);
+  if(diff>=0)return {date:d,diff};
+ }
+ return null;
+}
+function renderAnniversaries(){
+ const host=$("anniversaries");if(!host)return;
+ const now=new Date();
+ const items=anniversaries.filter(x=>selected.has(x.group)).map(x=>({...x,next:nextAnniversary(x,now)})).filter(x=>x.next).sort((a,b)=>a.next.diff-b.next.diff||a.group.localeCompare(b.group)||a.name.localeCompare(b.name)).slice(0,5);
+ host.innerHTML=items.length?items.map(x=>{
+  const date=(x.next.date.getMonth()+1)+"."+String(x.next.date.getDate()).padStart(2,"0");
+  const dday=x.next.diff===0?"TODAY!":"D-"+x.next.diff;
+  const kind=x.type==="birthday"?"BIRTHDAY":"DEBUT";
+  return '<a class="anniversary-card '+(x.type==="debut"?"debut-card":"")+'" href="'+escapeHtml(x.source)+'" target="_blank" rel="noopener"><span class="anniversary-kind">'+kind+'</span><strong>'+escapeHtml(x.name)+'</strong><span class="anniversary-meta">'+escapeHtml(x.group)+' · '+date+'</span><span class="anniversary-dday">'+dday+'</span></a>';
+ }).join(""):'<p class="anniversary-empty">선택한 그룹의 예정된 기념일이 없어요.</p>';
+}
+
+function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">♡ 오시만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");$("groups").addEventListener("click",e=>{if(e.target.closest("#favorites-toggle")){favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"♥ 오시만 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;}const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);b.classList.toggle("active",selected.has(g));renderCalendar();renderEvents();renderAnniversaries();});}
 function visible(){return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>selected.has(s.group))})).filter(e=>e.groups.length&&(!favoritesOnly||favorites.has(eventKey(e))));}
 function renderCalendar(){
  const y=cursor.getFullYear(),m=cursor.getMonth(),todayKey=iso(new Date());
@@ -45,4 +71,4 @@ $("clear-note").addEventListener("click",()=>{$("day-note").value="";saveNote();
 $("prev").onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCalendar();};$("next").onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCalendar();};
 $("today").onclick=()=>{chosen=new Date();cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();$("date-jump").value=iso(chosen);};
 $("date-jump").addEventListener("change",e=>{if(!e.target.value)return;chosen=new Date(e.target.value+"T12:00:00");cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();});
-async function init(){renderGroups();try{const r=await fetch("data/events.json",{cache:"no-store"});all=await r.json();}catch(e){all=[];}renderCalendar();renderEvents();$("date-jump").value=iso(chosen);}init();
+async function init(){renderGroups();try{const r=await fetch("data/events.json",{cache:"no-store"});all=await r.json();}catch(e){all=[];}try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaries=await r.json();}catch(e){anniversaries=[];}renderCalendar();renderEvents();renderAnniversaries();$("date-jump").value=iso(chosen);}init();
