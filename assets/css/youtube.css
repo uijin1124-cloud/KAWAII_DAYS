@@ -179,3 +179,40 @@ body.birthday-theme .official-video-info a,body.oshi-theme .official-video-info 
 body.birthday-theme .daily-pick-section,body.oshi-theme .daily-pick-section{border-color:color-mix(in srgb,var(--theme-strong) 30%,#fff)}
 body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-border)}
 @media(max-width:600px){.daily-pick-section{padding:13px}.daily-pick-feature{grid-template-columns:1fr}.daily-pick-thumb{aspect-ratio:16/9}.daily-pick-info{padding:14px}.daily-pick-info h3{font-size:17px}.daily-pick-feature iframe{min-height:190px}}
+
+/* Daily Pick inherits the exact same active theme as the calendar. */
+.youtube-page.birthday-theme .daily-pick-section,
+.youtube-page.oshi-theme .daily-pick-section{
+ border-color:color-mix(in srgb,var(--theme-strong) 38%,#fff)!important;
+ background:linear-gradient(115deg,color-mix(in srgb,var(--theme-strong) 9%,#fff),#fff 72%)!important;
+ box-shadow:0 6px 22px color-mix(in srgb,var(--theme-strong) 12%,transparent)!important;
+}
+.youtube-page.birthday-theme .daily-pick-label,
+.youtube-page.oshi-theme .daily-pick-label,
+.youtube-page.birthday-theme .daily-pick-info a,
+.youtube-page.oshi-theme .daily-pick-info a,
+.youtube-page.birthday-theme .daily-pick-group,
+.youtube-page.oshi-theme .daily-pick-group{color:var(--theme-strong)!important}
+.youtube-page.birthday-theme .daily-pick-feature,
+.youtube-page.oshi-theme .daily-pick-feature{
+ border-color:color-mix(in srgb,var(--theme-strong) 40%,#fff)!important;
+ background:linear-gradient(110deg,color-mix(in srgb,var(--theme-strong) 14%,#fff),#fff 75%)!important;
+}
+.youtube-page.birthday-theme .daily-pick-heading h2,
+.youtube-page.oshi-theme .daily-pick-heading h2{color:color-mix(in srgb,var(--theme-strong) 82%,#51434a)!important}
+.youtube-page.member-theme-muted .daily-pick-section{
+ border-color:var(--selected-member-border)!important;
+ background:linear-gradient(115deg,var(--selected-member-tint),#fff 72%)!important;
+}
+.youtube-page.member-theme-muted .daily-pick-feature{
+ border-color:var(--selected-member-border)!important;
+ background:linear-gradient(110deg,var(--selected-member-tint),#fff 75%)!important;
+}
+.youtube-page.member-theme-muted .daily-pick-label,
+.youtube-page.member-theme-muted .daily-pick-group,
+.youtube-page.member-theme-muted .daily-pick-info a{color:var(--selected-member-color)!important}
+.youtube-page.member-theme-muted .daily-pick-heading h2{color:color-mix(in srgb,var(--selected-member-color) 82%,#51434a)!important}
+/* Make the native picker wide enough to show names, without overlapping adjacent controls. */
+.youtube-page .oshi-select-wrap{display:flex;align-items:center;gap:6px;min-width:180px;max-width:220px}
+.youtube-page .oshi-select-wrap select{width:132px;min-width:132px;max-width:132px;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.youtube-page .oshi-select-wrap{min-width:0;max-width:none}.youtube-page .oshi-select-wrap select{width:auto;min-width:120px;max-width:170px}}
