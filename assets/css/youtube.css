@@ -289,14 +289,10 @@ body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-b
  .video-toolbar .video-actions button{font-size:8px!important;padding:0 8px!important}
 }
 
-/* Apple-like continuous squircle corners: keeps existing radii as fallback. */
-@supports (corner-shape: superellipse(1.765)){ *,*::before,*::after{corner-shape:superellipse(1.765)} }
-
-/* Softer Apple-like continuous corners for YouTube cards */
+/* Apple-inspired continuous squircle corners; radii scaled by 1.5287. */
 @supports (corner-shape: superellipse(1.765)){
   *,*::before,*::after{corner-shape:superellipse(1.765)}
 }
-.video-hero,.video-tools,.recommend-section,.channel-section,.daily-pick-section,
-.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:25px}
-.video-hero,.daily-pick-section{border-radius:30px}
-.official-video-card{border-radius:22px}
+.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:38px}
+.video-hero,.daily-pick-section{border-radius:46px}
+.official-video-card{border-radius:34px}
