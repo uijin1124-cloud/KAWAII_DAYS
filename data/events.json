@@ -418,6 +418,23 @@
     "venue": ""
   },
   {
+    "date": "2026-12-06",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（板倉・川本）",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100574",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（板倉・川本）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100574",
+    "venue": ""
+  },
+  {
     "date": "2026-12-07",
     "title": "RKKラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
     "category": "RADIO",
@@ -936,6 +953,23 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/96192",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-13",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（板倉・川本）",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100572",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（板倉・川本）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100572",
     "venue": ""
   },
   {
@@ -1461,6 +1495,23 @@
     "venue": ""
   },
   {
+    "date": "2026-12-20",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（真鍋・桜庭）",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100568",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（真鍋・桜庭）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100568",
+    "venue": ""
+  },
+  {
     "date": "2026-12-21",
     "title": "NTV「Oha!4 NEWS LIVE」(小川奈々子・南なつ)",
     "category": "TV",
@@ -1921,6 +1972,23 @@
     "venue": ""
   },
   {
+    "date": "2026-12-27",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（真鍋・桜庭）",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100566",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（真鍋・桜庭）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100566",
+    "venue": ""
+  },
+  {
     "date": "2026-12-28",
     "title": "RKKラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
     "category": "RADIO",
@@ -2094,6 +2162,23 @@
     "venue": ""
   },
   {
+    "date": "2027-01-03",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100570",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100570",
+    "venue": ""
+  },
+  {
     "date": "2027-01-05",
     "title": "NHK『おはよう北海道』",
     "category": "TV",
@@ -2206,6 +2291,23 @@
     "url": "https://candytune.asobisystem.com/live_information/detail/48530",
     "venue": "",
     "ticketLinks": []
+  },
+  {
+    "date": "2027-01-10",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100571",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100571",
+    "venue": ""
   },
   {
     "date": "2027-01-10",
@@ -2399,6 +2501,23 @@
     ]
   },
   {
+    "date": "2027-01-20",
+    "title": "テレビ朝日『くりぃむクイズ ミラクル９』(真中)",
+    "category": "TV",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100550",
+        "title": "テレビ朝日『くりぃむクイズ ミラクル９』(真中)"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100550",
+    "venue": ""
+  },
+  {
     "date": "2027-01-23",
     "title": "『CUTIE STREET Live in Korea 2027 WINTER』@킨텍스 Hall 9A(KINTEX Hall 9A)",
     "category": "LIVE",
@@ -2459,6 +2578,23 @@
     "url": "https://morestar.asobisystem.com/live_information/detail/48630",
     "venue": "",
     "ticketLinks": []
+  },
+  {
+    "date": "2027-01-24",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100575",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100575",
+    "venue": ""
   },
   {
     "date": "2027-01-27",
@@ -2594,5 +2730,22 @@
         "source": "verified-manual"
       }
     ]
+  },
+  {
+    "date": "2027-01-31",
+    "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100576",
+        "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100576",
+    "venue": ""
   }
 ]
