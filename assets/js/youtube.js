@@ -566,6 +566,19 @@ async function initSharedTheme(){
 }
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function getKoreaDateKey(){
+ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+}
+function renderDailyPick(){
+ const dateKey=getKoreaDateKey();
+ // Cycle through the curated official-MV list once per Korean calendar day.
+ const [year,month,day]=dateKey.split("-").map(Number);
+ const dayNumber=Math.floor(Date.UTC(year,month-1,day)/86400000);
+ const video=VIDEOS[((dayNumber%VIDEOS.length)+VIDEOS.length)%VIDEOS.length];
+ const group=GROUPS.find(g=>g.name===video.group);
+ $("daily-pick-date").textContent=dateKey.replaceAll("-",".");
+ $("daily-pick").innerHTML='<article class="daily-pick-feature" style="--daily-color:'+group.color+';--daily-tint:'+group.tint+'"><button class="daily-pick-thumb" data-daily-play="'+video.id+'" aria-label="오늘의 추천 재생: '+esc(video.title)+'"><img src="'+video.thumbnail+'" alt="'+esc(video.title)+' 공식 뮤직비디오 썸네일" loading="eager"><span class="daily-pick-play">▶</span></button><div class="daily-pick-info"><span class="daily-pick-group">'+esc(video.group)+' · OFFICIAL MV</span><h3>'+esc(video.title)+'</h3><p>오늘은 이 뮤직비디오 어떠세요?</p><a href="'+video.link+'" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div></article>';
+}
 function renderGroups(){$("video-groups").innerHTML=GROUPS.map(g=>'<button class="video-group '+(selected.has(g.name)?"active":"")+'" data-group="'+g.name+'" style="--group-color:'+g.color+';--group-tint:'+g.tint+'">'+g.name+'</button>').join("");}
 function renderChannels(){$("channels").innerHTML=GROUPS.map(g=>'<a class="channel-card" href="'+g.url+'" target="_blank" rel="noopener" style="--card-color:'+g.color+';--card-tint:'+g.tint+'"><span><strong>'+g.name+'</strong><br><span>공식 유튜브 채널</span></span><span class="channel-arrow">↗</span></a>').join("");}
 function renderVideos(){
@@ -575,7 +588,8 @@ function renderVideos(){
  $("video-list").innerHTML=displayed.map(v=>{const g=GROUPS.find(x=>x.name===v.group);return '<article class="official-video-card" style="--card-color:'+g.color+';--card-tint:'+g.tint+'"><button class="video-thumb" data-play="'+v.id+'" aria-label="뮤직비디오 재생: '+esc(v.title)+'"><img src="'+v.thumbnail+'" alt="" loading="lazy"><span class="play-mark">▶</span></button><div class="official-video-info"><span class="video-source">'+esc(v.group)+' · OFFICIAL MV</span><strong>'+esc(v.title)+'</strong><a href="'+v.link+'" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div></article>';}).join("");
 }
 $("video-groups").addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(!b)return;const n=b.dataset.group;selected.has(n)?selected.delete(n):selected.add(n);renderGroups();renderVideos();});
+$("daily-pick").addEventListener("click",e=>{const b=e.target.closest("[data-daily-play]");if(!b)return;const id=b.dataset.dailyPlay;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";frame.title="오늘의 추천 공식 뮤직비디오";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;b.replaceWith(frame);});
 $("video-list").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const id=b.dataset.play;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";frame.title="Official music video";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;b.replaceWith(frame);});
 $("refresh-videos").addEventListener("click",renderVideos);
 $("random-video").addEventListener("click",()=>{const list=VIDEOS.filter(v=>selected.has(v.group));if(!list.length){alert("그룹을 하나 이상 선택해 주세요.");return;}const v=list[Math.floor(Math.random()*list.length)];window.open(v.link,"_blank","noopener");});
-renderGroups();renderChannels();renderVideos();initSharedTheme();
+renderGroups();renderChannels();renderVideos();renderDailyPick();initSharedTheme();
