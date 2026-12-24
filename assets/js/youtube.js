@@ -11,7 +11,7 @@ const $=id=>document.getElementById(id);
 function renderGroups(){$("video-groups").innerHTML=GROUPS.map(g=>'<button class="video-group '+(selected.has(g.name)?"active":"")+'" data-group="'+g.name+'" style="--group-color:'+g.color+';--group-tint:'+g.tint+'">'+g.name+'</button>').join("");}
 function renderTypes(){$("video-types").innerHTML=TYPES.map(t=>'<button class="video-type '+(type===t.id?"active":"")+'" data-type="'+t.id+'">'+t.label+'</button>').join("");}
 function searchUrl(group,kind){return "https://www.youtube.com/results?search_query="+encodeURIComponent(group+" "+kind+" official");}
-function openSearch(){const groups=GROUPS.filter(g=>selected.has(g.name));if(!groups.length){alert("그룹을 하나 이상 선택해 주세요.");return;}window.open(searchUrl(groups.map(g=>g.search).join(" "),TYPES.find(t=>t.id===type).query)," _blank","noopener");}
+function openSearch(){const groups=GROUPS.filter(g=>selected.has(g.name));if(!groups.length){alert("그룹을 하나 이상 선택해 주세요.");return;}window.open(searchUrl(groups.map(g=>g.search).join(" "),TYPES.find(t=>t.id===type).query),"_blank","noopener");}
 function renderRecommendations(){
  const picks=[
   {group:"FRUITS ZIPPER",type:"MV PICK",title:"秘密のアティチュード",desc:"FRUITS ZIPPER의 상큼한 뮤직비디오"},
@@ -27,5 +27,5 @@ function renderChannels(){$("channels").innerHTML=GROUPS.map(g=>'<a class="chann
 $("video-groups").addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(!b)return;const n=b.dataset.group;selected.has(n)?selected.delete(n):selected.add(n);renderGroups();renderRecommendations();});
 $("video-types").addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(!b)return;type=b.dataset.type;renderTypes();});
 $("search-videos").addEventListener("click",openSearch);
-$("random-video").addEventListener("click",()=>{const available=GROUPS.filter(g=>selected.has(g.name));if(!available.length){alert("그룹을 하나 이상 선택해 주세요.");return;}const group=available[Math.floor(Math.random()*available.length)];const kind=TYPES[Math.floor(Math.random()*TYPES.length)];window.open(searchUrl(group.search,kind.query)," _blank","noopener");});
+$("random-video").addEventListener("click",()=>{const available=GROUPS.filter(g=>selected.has(g.name));if(!available.length){alert("그룹을 하나 이상 선택해 주세요.");return;}const group=available[Math.floor(Math.random()*available.length)];const kind=TYPES[Math.floor(Math.random()*TYPES.length)];window.open(searchUrl(group.search,kind.query),"_blank","noopener");});
 renderGroups();renderTypes();renderRecommendations();renderChannels();
