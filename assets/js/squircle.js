@@ -15,9 +15,9 @@ function getSquirclePath(width, height, radius, smoothing = 0.6) {
     `L 0,${p} C 0,${p - c} ${p - c},0 ${p},0 Z`;
 }
 
-const SELECTOR = [
-  '.anniversary-section', '.video-hero', '.daily-pick-section'
-].join(',');
+// Use the same simple 20px corner radius as the official YouTube thumbnail cards.
+// Keep this observer inactive: native border-radius avoids clipping inner content.
+const SELECTOR = '.kawaii-squircle-disabled';
 
 const observed = new WeakSet();
 const resizeObserver = new ResizeObserver(entries => {
