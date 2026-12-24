@@ -290,9 +290,9 @@ body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-b
 }
 
 /* Apple-inspired continuous squircle corners; radii scaled by 1.5287. */
-@supports (corner-shape: superellipse(1.765)){
-  *,*::before,*::after{corner-shape:superellipse(1.765)}
+@supports (corner-shape: superellipse(1.5)){
+  *,*::before,*::after{corner-shape:superellipse(1.5)}
 }
-.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:38px}
-.video-hero,.daily-pick-section{border-radius:46px}
-.official-video-card{border-radius:34px}
+.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:46px}
+.video-hero,.daily-pick-section{border-radius:56px}
+.official-video-card{border-radius:40px}
