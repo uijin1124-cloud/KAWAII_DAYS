@@ -197,6 +197,13 @@ const VIDEOS=[
     "link": "https://www.youtube.com/watch?v=X9tqs8oPvYA"
   },
   {
+    "id": "Z4P36up1KBY",
+    "group": "CANDY TUNE",
+    "title": "アイしちゃってます♡",
+    "thumbnail": "https://i.ytimg.com/vi/Z4P36up1KBY/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=Z4P36up1KBY"
+  },
+  {
     "id": "SxElCEDeFvc",
     "group": "CANDY TUNE",
     "title": "レベチかわいい！",
@@ -379,11 +386,11 @@ const VIDEOS=[
     "link": "https://www.youtube.com/watch?v=uBqr5peAiGo"
   },
   {
-    "id": "41Z8NRBW5Ys",
+    "id": "iesfhy2Vdho",
     "group": "MORE STAR",
     "title": "ANKI WITH ME",
-    "thumbnail": "https://i.ytimg.com/vi/41Z8NRBW5Ys/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=41Z8NRBW5Ys"
+    "thumbnail": "https://i.ytimg.com/vi/iesfhy2Vdho/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=iesfhy2Vdho"
   },
   {
     "id": "jZqTz1G8G04",
