@@ -152,3 +152,22 @@ body.oshi-theme .oshi-theme-toggle.active{background:var(--birthday-theme-tint);
  .top-actions{width:100%;justify-content:flex-end;gap:6px}
  .oshi-select-wrap select{max-width:105px}
 }
+
+
+/* Neutral white canvas: member colors are accents, never page backgrounds. */
+:root{background:#fff}
+body,body.birthday-theme,body.oshi-theme{background:#fff!important}
+.top,body.birthday-theme .top,body.oshi-theme .top{background:rgba(255,255,255,.96)!important;border-bottom-color:#eee!important}
+.weekdays,body.birthday-theme .weekdays,body.oshi-theme .weekdays{background:#fff!important;border-bottom-color:#eee!important}
+.weekdays span,body.birthday-theme .weekdays span,body.oshi-theme .weekdays span{color:#95858c!important}
+.anniversary-section,body.birthday-theme .anniversary-section,body.oshi-theme .anniversary-section{background:#fff!important;border-color:#eee!important}
+.notes-panel,body.birthday-theme .notes-panel,body.oshi-theme .notes-panel{background:#fff!important;border-color:#eee!important}
+.day.has-birthday{background:#fff!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--birthday-color) 65%,white)!important}
+.day.has-birthday.selected{background:#fff!important;outline:2px solid var(--birthday-color)!important}
+.day.selected,body.birthday-theme .day.selected,body.oshi-theme .day.selected{background:#fff!important;outline:2px solid var(--birthday-theme-color,#e9a3bd)!important}
+body.birthday-theme .brand,body.birthday-theme .eyebrow,body.oshi-theme .brand,body.oshi-theme .eyebrow{color:var(--birthday-theme-color)!important}
+body.birthday-theme .intro h1:after,body.oshi-theme .intro h1:after{color:var(--birthday-theme-color)!important}
+body.birthday-theme .month button,body.birthday-theme .today-btn,body.birthday-theme .date-jump-wrap,body.oshi-theme .month button,body.oshi-theme .today-btn,body.oshi-theme .date-jump-wrap{background:#fff!important;border-color:var(--birthday-theme-color)!important;color:var(--birthday-theme-color)!important}
+.favorite-filter:disabled{opacity:.4;cursor:not-allowed}
+#oshi-filter-toggle.active{background:#fff!important;border-color:var(--birthday-theme-color,#e9a3bd)!important;color:var(--birthday-theme-color,#bd7896)!important}
+#favorites-toggle.active{background:#fff!important;border-color:#b99aaa!important;color:#8b7180!important}
