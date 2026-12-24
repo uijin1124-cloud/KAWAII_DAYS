@@ -14,6 +14,8 @@ function renderNote(){$("day-note").value=notes[iso(chosen)]||"";$("note-status"
 
 const ANNIVERSARY_GROUPS=GROUPS;
 let anniversaries=[];
+let anniversaryPage=0;
+const ANNIVERSARIES_PER_PAGE=5;
 function nextAnniversary(item,now=new Date()){
  const baseYear=now.getFullYear();
  for(let y=baseYear;y<=baseYear+8;y++){
@@ -28,16 +30,28 @@ function nextAnniversary(item,now=new Date()){
 function renderAnniversaries(){
  const host=$("anniversaries");if(!host)return;
  const now=new Date();
- const items=anniversaries.filter(x=>selected.has(x.group)).map(x=>({...x,next:nextAnniversary(x,now)})).filter(x=>x.next).sort((a,b)=>a.next.diff-b.next.diff||a.group.localeCompare(b.group)||a.name.localeCompare(b.name)).slice(0,5);
- host.innerHTML=items.length?items.map(x=>{
+ const items=anniversaries.filter(x=>selected.has(x.group)).map(x=>({...x,next:nextAnniversary(x,now)})).filter(x=>x.next).sort((a,b)=>a.next.diff-b.next.diff||a.group.localeCompare(b.group)||a.name.localeCompare(b.name));
+ const pages=Math.max(1,Math.ceil(items.length/ANNIVERSARIES_PER_PAGE));
+ anniversaryPage=Math.min(anniversaryPage,pages-1);
+ const visibleItems=items.slice(anniversaryPage*ANNIVERSARIES_PER_PAGE,(anniversaryPage+1)*ANNIVERSARIES_PER_PAGE);
+ host.innerHTML=visibleItems.map(x=>{
   const date=(x.next.date.getMonth()+1)+"."+String(x.next.date.getDate()).padStart(2,"0");
   const dday=x.next.diff===0?"TODAY!":"D-"+x.next.diff;
   const kind=x.type==="birthday"?"BIRTHDAY":"DEBUT";
-  return '<a class="anniversary-card '+(x.type==="debut"?"debut-card":"")+'" href="'+escapeHtml(x.source)+'" target="_blank" rel="noopener"><span class="anniversary-kind">'+kind+'</span><strong>'+escapeHtml(x.name)+'</strong><span class="anniversary-meta">'+escapeHtml(x.group)+' · '+date+'</span><span class="anniversary-dday">'+dday+'</span></a>';
- }).join(""):'<p class="anniversary-empty">선택한 그룹의 예정된 기념일이 없어요.</p>';
+  const color=x.type==="birthday"&&/^#[0-9a-f]{6}$/i.test(x.color||"")?x.color:null;
+  const style=color?' style="--member-color:'+color+';--member-tint:'+color+'22"':"";
+  return '<a class="anniversary-card '+(x.type==="debut"?"debut-card":"")+(color?" birthday-card":"")+'"'+style+' href="'+escapeHtml(x.source)+'" target="_blank" rel="noopener"><span class="anniversary-kind">'+kind+'</span><strong>'+escapeHtml(x.name)+'</strong><span class="anniversary-meta">'+escapeHtml(x.group)+' · '+date+'</span><span class="anniversary-dday">'+dday+'</span></a>';
+ }).join("")||'<p class="anniversary-empty">선택한 그룹의 예정된 기념일이 없어요.</p>';
+ const nav=$("anniversary-nav");
+ if(nav){
+  nav.innerHTML='<button type="button" id="anniversary-prev" '+(anniversaryPage===0?"disabled":"")+' aria-label="이전 기념일">‹</button><span>'+(anniversaryPage+1)+' / '+pages+'</span><button type="button" id="anniversary-next" '+(anniversaryPage>=pages-1?"disabled":"")+' aria-label="다음 기념일">›</button>';
+  const prev=$("anniversary-prev"),next=$("anniversary-next");
+  if(prev)prev.onclick=()=>{if(anniversaryPage>0){anniversaryPage--;renderAnniversaries();}};
+  if(next)next.onclick=()=>{if(anniversaryPage<pages-1){anniversaryPage++;renderAnniversaries();}};
+ }
 }
 
-function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">♡ 오시만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");$("groups").addEventListener("click",e=>{if(e.target.closest("#favorites-toggle")){favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"♥ 오시만 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;}const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);b.classList.toggle("active",selected.has(g));renderCalendar();renderEvents();renderAnniversaries();});}
+function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">♡ 오시만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");$("groups").addEventListener("click",e=>{if(e.target.closest("#favorites-toggle")){favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"♥ 오시만 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;}const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);anniversaryPage=0;b.classList.toggle("active",selected.has(g));renderCalendar();renderEvents();renderAnniversaries();});}
 function visible(){return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>selected.has(s.group))})).filter(e=>e.groups.length&&(!favoritesOnly||favorites.has(eventKey(e))));}
 function renderCalendar(){
  const y=cursor.getFullYear(),m=cursor.getMonth(),todayKey=iso(new Date());
