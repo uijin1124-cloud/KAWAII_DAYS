@@ -439,17 +439,15 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
  .top .birthday-theme-toggle{width:102px!important}
 }
 
-/* Apple-like continuous squircle corners: keeps existing radii as fallback. */
-@supports (corner-shape: superellipse(2.1)){ *,*::before,*::after{corner-shape:superellipse(2.1)} }
-
-/* Softer Apple-like continuous corners for the calendar surface */
-@supports (corner-shape: superellipse(2.1)){
-  *,*::before,*::after{corner-shape:superellipse(2.1)}
+/* Apple-inspired continuous squircle corners.
+   Approximation: preserve the original radius r, then scale to 1.5287r. */
+@supports (corner-shape: superellipse(1.765)){
+  *,*::before,*::after{corner-shape:superellipse(1.765)}
 }
 .calendar-wrap,.details,.anniversary-section,.anniversary-card,.notes-panel,
 .month,.calendar-controls .today-btn,.calendar-controls .date-jump-wrap,
-.event,.favorite-filter,.group,.ticket-status{border-radius:25px}
-.calendar-wrap,.details{border-radius:30px}
-.anniversary-section,.notes-panel{border-radius:22px}
-.anniversary-card,.event{border-radius:20px}
+.event,.favorite-filter,.group,.ticket-status{border-radius:38px}
+.calendar-wrap,.details{border-radius:46px}
+.anniversary-section,.notes-panel{border-radius:34px}
+.anniversary-card,.event{border-radius:31px}
 .month{border-radius:999px}
