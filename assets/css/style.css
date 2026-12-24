@@ -338,3 +338,30 @@ body:not(.birthday-theme):not(.oshi-theme) .top{
 .top-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 @media(max-width:760px){.top{padding:0 12px;gap:6px}.page-nav{margin:0 auto;gap:1px}.page-nav a{font-size:10px;padding:7px 9px}.top-actions{gap:6px}.top-actions>span{display:none}}
 @media(max-width:430px){.brand{font-size:12px}.page-nav a{font-size:9px;padding:6px 7px}}
+
+/* Final shared theme palette: active controls use the member's strong color;
+   OFF state keeps only a subtle selected-member tint. */
+body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current,
+body.birthday-theme .page-nav a:hover,body.oshi-theme .page-nav a:hover{
+ background:var(--birthday-theme-color)!important;color:#fff!important;
+}
+body.birthday-theme .favorite-filter,body.oshi-theme .favorite-filter{
+ background:color-mix(in srgb,var(--birthday-theme-color) 12%,#fff)!important;
+ border-color:color-mix(in srgb,var(--birthday-theme-color) 45%,#fff)!important;
+ color:color-mix(in srgb,var(--birthday-theme-color) 88%,#51434a)!important;
+}
+body.birthday-theme .favorite-filter.active,body.oshi-theme .favorite-filter.active{
+ background:var(--birthday-theme-color)!important;border-color:var(--birthday-theme-color)!important;color:#fff!important;
+}
+body.member-theme-muted .page-nav a.current,body.member-theme-muted .page-nav a:hover{
+ background:var(--selected-member-tint)!important;color:color-mix(in srgb,var(--selected-member-color) 82%,#51434a)!important;
+}
+body.member-theme-muted .favorite-filter{
+ background:var(--selected-member-tint)!important;border-color:var(--selected-member-border)!important;
+ color:color-mix(in srgb,var(--selected-member-color) 78%,#51434a)!important;
+}
+body.member-theme-muted .favorite-filter.active{
+ background:color-mix(in srgb,var(--selected-member-color) 22%,#fff)!important;border-color:var(--selected-member-color)!important;
+ color:color-mix(in srgb,var(--selected-member-color) 88%,#51434a)!important;
+}
+body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-shadow:0 3px 10px color-mix(in srgb,var(--birthday-theme-color) 25%,transparent)}
