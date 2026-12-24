@@ -525,3 +525,40 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
   .events-panel{flex:0 0 auto;min-height:150px;max-height:none;overflow:visible}
   .notes-panel{margin-top:16px}
 }
+
+
+/* Desktop: keep the calendar at its own fixed height; scroll only the event list. */
+@media(min-width:761px){
+  .calendar-layout{
+    align-items:stretch!important;
+    gap:18px!important;
+  }
+  .calendar-wrap{
+    align-self:stretch!important;
+    height:auto!important;
+  }
+  .details{
+    display:flex!important;
+    flex-direction:column!important;
+    align-self:stretch!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:hidden!important;
+    padding:15px 16px!important;
+  }
+  .details-head{flex:0 0 auto!important}
+  .events-panel{
+    flex:1 1 0!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+  }
+  .notes-panel{
+    flex:0 0 auto!important;
+    margin-top:14px!important;
+  }
+  .notes-panel textarea{min-height:90px!important}
+}
