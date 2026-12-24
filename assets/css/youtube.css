@@ -288,3 +288,8 @@ body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-b
  .video-toolbar .video-group{padding:5px 8px!important;font-size:8px!important}
  .video-toolbar .video-actions button{font-size:8px!important;padding:0 8px!important}
 }
+
+/* Apple-like continuous squircle corners: keeps existing radii as fallback. */
+@supports (corner-shape: squircle){
+  *{corner-shape:squircle}
+}
