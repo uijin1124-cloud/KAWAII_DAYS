@@ -156,3 +156,26 @@ body.birthday-theme .official-video-info a,body.oshi-theme .official-video-info 
  .youtube-page .brand{font-size:12px}
  .youtube-page .page-nav a{font-size:9px;padding:6px 7px}
 }
+
+/* One deterministic official MV recommendation per Korea-local calendar day. */
+.daily-pick-section{margin:20px 0;padding:19px;border:1px solid #f0e2e8;border-radius:18px;background:#fff;box-shadow:0 5px 18px #efdce744}
+.daily-pick-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.daily-pick-label{font-size:9px;font-weight:900;letter-spacing:.15em;color:#c58da2}
+.daily-pick-heading h2{margin:5px 0 0;font-size:19px;font-weight:900;color:#705563}
+.daily-pick-date{font-size:10px;color:#b99eaa;font-weight:800}
+.daily-pick-card{min-height:145px}
+.daily-pick-feature{display:grid;grid-template-columns:minmax(230px,38%) 1fr;overflow:hidden;border:1px solid color-mix(in srgb,var(--daily-color) 35%,#fff);border-radius:14px;background:linear-gradient(110deg,var(--daily-tint),#fff 75%)}
+.daily-pick-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#f8f0f4;cursor:pointer}
+.daily-pick-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.daily-pick-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:36px;border-radius:11px;background:#d92e43e8;color:#fff;font-size:17px}
+.daily-pick-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:18px 22px;min-width:0}
+.daily-pick-group{font-size:9px;font-weight:900;letter-spacing:.08em;color:var(--daily-color)}
+.daily-pick-info h3{margin:0;font-size:20px;line-height:1.4;color:#634e58}
+.daily-pick-info p{margin:0;font-size:11px;color:#a58d97}
+.daily-pick-info a{margin-top:3px;font-size:11px;font-weight:900;color:var(--daily-color);text-decoration:none}
+.daily-pick-note{margin:9px 2px 0;font-size:10px;color:#b29ba5}
+.daily-pick-loading{display:block;padding:40px 10px;text-align:center;color:#b29ba5;font-size:12px}
+.daily-pick-feature iframe{display:block;width:100%;height:100%;min-height:160px;aspect-ratio:16/9;border:0}
+body.birthday-theme .daily-pick-section,body.oshi-theme .daily-pick-section{border-color:color-mix(in srgb,var(--theme-strong) 30%,#fff)}
+body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-border)}
+@media(max-width:600px){.daily-pick-section{padding:13px}.daily-pick-feature{grid-template-columns:1fr}.daily-pick-thumb{aspect-ratio:16/9}.daily-pick-info{padding:14px}.daily-pick-info h3{font-size:17px}.daily-pick-feature iframe{min-height:190px}}
