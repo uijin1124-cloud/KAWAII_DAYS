@@ -31,3 +31,57 @@ body.birthday-theme .official-video-card,body.oshi-theme .official-video-card{
  border-color:color-mix(in srgb,var(--birthday-theme-color) 28%,#fff)!important;
 }
 body.birthday-theme .official-video-info a,body.oshi-theme .official-video-info a{color:var(--birthday-theme-color)!important}
+
+
+/* Theme-aware navigation, controls and OFF-state member tint. */
+.youtube-page .page-nav a.current,
+.youtube-page.birthday-theme .page-nav a.current,
+.youtube-page.oshi-theme .page-nav a.current{
+ background:var(--theme-strong,#fff0f6)!important;
+ color:#fff!important;
+ box-shadow:0 3px 10px color-mix(in srgb,var(--theme-strong,#d58aa7) 28%,transparent);
+}
+.youtube-page .oshi-select-wrap{
+ display:flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid var(--theme-border,#d9e0ea);
+ border-radius:20px;background:var(--theme-tint,#f5f8fc);color:#657d9b;font-size:11px;font-weight:900;white-space:nowrap;
+}
+.youtube-page .oshi-select-wrap select{
+ max-width:118px;border:0;outline:0;background:transparent;color:#536c8d;font:800 11px Nunito,'Noto Sans KR',sans-serif;cursor:pointer;
+}
+.youtube-page .oshi-select-wrap select:focus-visible{outline:2px solid var(--theme-strong,#8aa9d2);outline-offset:2px;border-radius:8px}
+.youtube-page .theme-toggle,.youtube-page .birthday-theme-toggle{
+ border:1px solid var(--theme-border,#d9e0ea);background:var(--theme-tint,#f7f9fc);color:#617b99;
+}
+.youtube-page .theme-toggle.active,.youtube-page .birthday-theme-toggle.active{
+ background:var(--theme-strong,#d58aa7)!important;border-color:var(--theme-strong,#d58aa7)!important;color:#fff!important;
+}
+.youtube-page.member-theme-muted .birthday-theme-toggle:not(.active),
+.youtube-page.member-theme-muted .theme-toggle:not(.active){
+ background:var(--theme-tint)!important;border-color:var(--theme-border)!important;color:color-mix(in srgb,var(--theme-strong) 78%,#51434a)!important;
+}
+.youtube-page.birthday-theme .birthday-theme-toggle:not(.active),
+.youtube-page.oshi-theme .theme-toggle:not(.active){
+ background:var(--theme-tint)!important;border-color:var(--theme-border)!important;color:color-mix(in srgb,var(--theme-strong) 78%,#51434a)!important;
+}
+.youtube-page.birthday-theme .primary-video-btn,
+.youtube-page.oshi-theme .primary-video-btn{background:var(--theme-strong)!important;box-shadow:0 3px 10px color-mix(in srgb,var(--theme-strong) 32%,transparent)!important}
+.youtube-page.birthday-theme .secondary-video-btn,
+.youtube-page.oshi-theme .secondary-video-btn{
+ background:var(--theme-tint)!important;border:1px solid var(--theme-border)!important;
+ color:color-mix(in srgb,var(--theme-strong) 82%,#51434a)!important;
+}
+.youtube-page.member-theme-muted .secondary-video-btn{
+ background:var(--theme-tint)!important;border-color:var(--theme-border)!important;
+ color:color-mix(in srgb,var(--theme-strong) 82%,#51434a)!important;
+}
+.youtube-page.birthday-theme .video-group.active,
+.youtube-page.oshi-theme .video-group.active{
+ background:var(--theme-strong)!important;border-color:var(--theme-strong)!important;color:#fff!important;
+}
+.youtube-page.member-theme-muted .video-group.active{
+ background:var(--theme-tint)!important;border-color:var(--theme-border)!important;
+}
+@media(max-width:760px){
+ .youtube-page .oshi-select-wrap{padding:4px 7px;font-size:10px}
+ .youtube-page .oshi-select-wrap select{max-width:92px;font-size:10px}
+}
