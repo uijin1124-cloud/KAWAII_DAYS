@@ -1793,15 +1793,38 @@
   },
   {
     "date": "2026-12-25",
-    "title": "「ミュージックステーション SUPERLIVE 2026」",
+    "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
+    "category": "RADIO",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/96208",
+        "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮）（月足）"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/96208",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-25",
+    "title": "テレビ朝日「ミュージックステーション SUPERLIVE 2026」",
     "category": "TV",
     "groups": [
+      "FRUITS ZIPPER",
       "CANDY TUNE",
       "SWEET STEADY",
       "CUTIE STREET",
       "MORE STAR"
     ],
     "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100664",
+        "title": "テレビ朝日「ミュージックステーション SUPERLIVE 2026」"
+      },
       {
         "group": "CANDY TUNE",
         "url": "https://candytune.asobisystem.com/news/detail/97933",
@@ -1823,24 +1846,7 @@
         "title": "テレビ朝日『ミュージックステーション SUPERLIVE 2026』"
       }
     ],
-    "url": "https://candytune.asobisystem.com/news/detail/97933",
-    "venue": ""
-  },
-  {
-    "date": "2026-12-25",
-    "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
-    "category": "RADIO",
-    "groups": [
-      "FRUITS ZIPPER"
-    ],
-    "sources": [
-      {
-        "group": "FRUITS ZIPPER",
-        "url": "https://fruitszipper.asobisystem.com/news/detail/96208",
-        "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮）（月足）"
-      }
-    ],
-    "url": "https://fruitszipper.asobisystem.com/news/detail/96208",
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100664",
     "venue": ""
   },
   {
@@ -1858,6 +1864,23 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/100311",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-26",
+    "title": "『キラッと！もあすた #16』",
+    "category": "WEB",
+    "groups": [
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/news/detail/100652",
+        "title": "『キラッと！もあすた #16』"
+      }
+    ],
+    "url": "https://morestar.asobisystem.com/news/detail/100652",
     "venue": ""
   },
   {
@@ -2139,7 +2162,8 @@
     "groups": [
       "FRUITS ZIPPER",
       "CANDY TUNE",
-      "CUTIE STREET"
+      "CUTIE STREET",
+      "MORE STAR"
     ],
     "sources": [
       {
@@ -2156,9 +2180,37 @@
         "group": "CUTIE STREET",
         "url": "https://cutiestreet.asobisystem.com/news/detail/100199",
         "title": "TBSテレビ『CDTVライブ！ライブ！年越しカウントダウンFes. 2026→2027』"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/news/detail/100654",
+        "title": "TBS『CDTVライブ！ライブ！年越しカウントダウン Fes.2026→2027』"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/100287",
+    "venue": ""
+  },
+  {
+    "date": "2027-01-01",
+    "title": "フジテレビ『新春！爆笑ヒットパレード2027』 （真中・松本）",
+    "category": "TV",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100634",
+        "title": "フジテレビ『新春！爆笑ヒットパレード2027』 （真中・松本）"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100498",
+        "title": "フジテレビ『爆笑ヒットパレード』（佐野・川本）"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100634",
     "venue": ""
   },
   {
