@@ -1,5 +1,18 @@
-/* Figma-style continuous corners powered by figma-squircle. */
-import { getSvgPath } from 'https://esm.sh/figma-squircle@1.1.0';
+/* Custom Bezier squircle corners for KAWAII DAYS. */
+function getSquirclePath(width, height, radius, smoothing = 0.6) {
+  const maxRadius = Math.min(width, height) / 2;
+  const r = Math.min(radius, maxRadius);
+  const p = Math.min(r * (1 + smoothing), maxRadius);
+  const c = p * 0.44;
+
+  return `M ${p},0 L ${width - p},0 ` +
+    `C ${width - p + c},0 ${width},${p - c} ${width},${p} ` +
+    `L ${width},${height - p} ` +
+    `C ${width},${height - p + c} ${width - p + c},${height} ${width - p},${height} ` +
+    `L ${p},${height} ` +
+    `C ${p - c},${height} 0,${height - p + c} 0,${height - p} ` +
+    `L 0,${p} C 0,${p - c} ${p - c},0 ${p},0 Z`;
+}
 
 const SELECTOR = [
   '.calendar-wrap', '.details', '.anniversary-section', '.notes-panel',
@@ -10,53 +23,49 @@ const SELECTOR = [
 
 const observed = new WeakSet();
 const resizeObserver = new ResizeObserver(entries => {
-  for (const entry of entries) applySquircle(entry.target, entry.contentRect);
+  for (const entry of entries) {
+    const el = entry.target;
+    const rect = el.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    if (!width || !height) continue;
+
+    const fallback = Math.min(56, Math.max(12, Math.min(width, height) * 0.16));
+    const radius = Number.parseFloat(el.dataset.radius) || fallback;
+    const smoothing = Number.parseFloat(el.dataset.smoothing) || 0.6;
+    const path = getSquirclePath(width, height, radius, smoothing);
+
+    el.style.clipPath = `path('${path}')`;
+    el.classList.add('squircle-card');
+  }
 });
 
-function applySquircle(element, rect) {
-  const width = Math.round(rect.width);
-  const height = Math.round(rect.height);
-  if (!width || !height) return;
-
-  // Larger surfaces receive a deeper radius; compact cards scale proportionally.
-  const cornerRadius = Math.max(12, Math.min(56, Math.round(Math.min(width, height) * 0.16)));
-  try {
-    const path = getSvgPath({
-      width,
-      height,
-      cornerRadius,
-      cornerSmoothing: 0.6,
-      preserveSmoothing: true
-    });
-    element.style.clipPath = `path("${path}")`;
-    element.classList.add('figma-squircle');
-    element.dataset.squircleRadius = String(cornerRadius);
-  } catch (error) {
-    // Keep the CSS border-radius fallback if a shape cannot be generated.
-    element.style.clipPath = '';
-    element.classList.remove('figma-squircle');
-    console.warn('KAWAII DAYS: squircle path generation failed.', error);
-  }
-}
-
-function observeElement(element) {
-  if (observed.has(element)) return;
-  observed.add(element);
-  resizeObserver.observe(element);
+function observe(el) {
+  if (observed.has(el)) return;
+  observed.add(el);
+  if (!el.dataset.smoothing) el.dataset.smoothing = '0.6';
+  resizeObserver.observe(el);
 }
 
 function scan(root = document) {
-  if (root instanceof Element && root.matches(SELECTOR)) observeElement(root);
-  root.querySelectorAll?.(SELECTOR).forEach(observeElement);
+  if (root instanceof Element && root.matches(SELECTOR)) observe(root);
+  root.querySelectorAll?.(SELECTOR).forEach(observe);
 }
 
-scan();
-const mutationObserver = new MutationObserver(records => {
-  for (const record of records) {
-    for (const node of record.addedNodes) {
-      if (node instanceof Element) scan(node);
+function initSquircles() {
+  scan();
+  const mutationObserver = new MutationObserver(records => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof Element) scan(node);
+      }
     }
-  }
-});
-mutationObserver.observe(document.documentElement, { childList: true, subtree: true });
-window.addEventListener('resize', () => scan(), { passive: true });
+  });
+  mutationObserver.observe(document.documentElement, { childList: true, subtree: true });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSquircles, { once: true });
+} else {
+  initSquircles();
+}
