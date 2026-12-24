@@ -465,12 +465,17 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 .calendar-wrap.squircle-card{padding:7px;}
 
 
-/* Calendar surfaces keep their full content; round only the outer frame. */
-.calendar-wrap,
-.details,
-.notes-panel{
+/* Keep the calendar's content intact: round only its frame and corner cells. */
+.calendar-wrap{
   clip-path:none!important;
+  overflow:visible!important;
   border-radius:22px!important;
+  padding:0!important;
 }
-.calendar-wrap{padding:0!important;overflow:hidden!important;}
+.weekdays{border-radius:21px 21px 0 0;overflow:visible}
+.weekdays span:first-child{border-top-left-radius:21px}
+.weekdays span:last-child{border-top-right-radius:21px}
+.day:nth-last-child(7){border-bottom-left-radius:21px}
+.day:last-child{border-bottom-right-radius:21px}
+.details,.notes-panel{clip-path:none!important;border-radius:22px!important}
 .details{overflow-y:auto;}
