@@ -83,3 +83,28 @@ html body header.top,html body header.top *{box-sizing:border-box}
 html body header.top>.brand{grid-column:1!important;grid-row:1!important}
 html body header.top>.page-nav{grid-column:2!important;grid-row:1!important}
 html body header.top>.top-actions{grid-column:3!important;grid-row:1!important}
+
+/* Oshi names must remain fully readable: never ellipsize or clip the selected option. */
+html body header.top .oshi-select-wrap{
+ flex:0 0 220px!important;width:220px!important;min-width:220px!important;
+ max-width:none!important;overflow:visible!important;
+}
+html body header.top .oshi-select-wrap select{
+ flex:1 1 auto!important;width:160px!important;min-width:160px!important;
+ max-width:none!important;overflow:visible!important;text-overflow:clip!important;
+ white-space:nowrap!important;padding-right:18px!important;
+}
+html body header.top>.top-actions{flex-wrap:nowrap!important;min-width:0!important}
+@media(max-width:900px){
+ html body header.top .oshi-select-wrap{flex-basis:205px!important;width:205px!important;min-width:205px!important}
+ html body header.top .oshi-select-wrap select{width:145px!important;min-width:145px!important}
+}
+@media(max-width:760px){
+ html body header.top>.top-actions{flex-wrap:wrap!important;row-gap:6px!important}
+ html body header.top .oshi-select-wrap{flex:0 0 220px!important;width:220px!important;min-width:220px!important}
+ html body header.top .oshi-select-wrap select{width:160px!important;min-width:160px!important}
+}
+@media(max-width:420px){
+ html body header.top .oshi-select-wrap{flex-basis:220px!important;width:220px!important;min-width:220px!important}
+ html body header.top .oshi-select-wrap select{width:160px!important;min-width:160px!important}
+}
