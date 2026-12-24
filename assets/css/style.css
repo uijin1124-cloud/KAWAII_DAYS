@@ -580,8 +580,4 @@ body *{
 #calendar-view .month button{
   font-family:'Nunito','Noto Sans KR',sans-serif!important;
 }
-/* Keep official YouTube video titles in their original font. */
-#youtube-view .official-video-info strong,
-#youtube-view .daily-pick-info h3{
-  font-family:'Nunito','Noto Sans KR',sans-serif!important;
-}
+/* YouTube video titles also use the site's selected typography. */
