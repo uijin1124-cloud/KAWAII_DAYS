@@ -297,6 +297,6 @@ body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-b
   *,*::before,*::after{corner-shape:superellipse(2.1)}
 }
 .video-hero,.video-tools,.recommend-section,.channel-section,.daily-pick-section,
-.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:22px}
-.video-hero,.daily-pick-section{border-radius:26px}
-.official-video-card{border-radius:19px}
+.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:25px}
+.video-hero,.daily-pick-section{border-radius:30px}
+.official-video-card{border-radius:22px}
