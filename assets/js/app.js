@@ -8,6 +8,7 @@ const OSHI_MEMBER_KEY="kawaii-days-oshi-member-v1";
 let oshiThemeEnabled=false,oshiMember="";
 try{oshiThemeEnabled=localStorage.getItem(OSHI_THEME_KEY)==="on";oshiMember=localStorage.getItem(OSHI_MEMBER_KEY)||"";}catch(e){}
 let birthdayThemeEnabled=true;try{birthdayThemeEnabled=localStorage.getItem(BIRTHDAY_THEME_KEY)!=="off";}catch(e){}
+if(oshiThemeEnabled&&birthdayThemeEnabled)birthdayThemeEnabled=false;
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(FAVORITE_KEY)||"[]"));}catch(e){favorites=new Set();}
 let favoritesOnly=false,oshiGroupOnly=false;
 const eventKey=e=>String(e.date||"")+"|"+String(e.title||"").normalize("NFKC").replace(/\s+/g," ").trim();
@@ -39,19 +40,20 @@ function applyBirthdayTheme(){
  const birthdayActive=birthdayThemeEnabled&&todaysBirthdays.length>0;
  const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
  const oshiActive=!birthdayActive&&oshiThemeEnabled&&!!oshi;
- const activeItem=birthdayActive?([...todaysBirthdays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0]):(oshiActive?oshi:null);
+ const activeItem=birthdayActive?([...todaysBirthdays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0]):(oshiActive?oshi:(oshi||null));
  const root=document.documentElement;
  const color=activeItem&&/^#[0-9a-f]{6}$/i.test(activeItem.color||"")?activeItem.color:"#ef9fbd";
  if(activeItem){root.style.setProperty("--birthday-theme-color",color);root.style.setProperty("--birthday-theme-tint",color+"20");}
  else{root.style.removeProperty("--birthday-theme-color");root.style.removeProperty("--birthday-theme-tint");}
  document.body.classList.toggle("birthday-theme",birthdayActive);
  document.body.classList.toggle("oshi-theme",oshiActive);
+ document.body.classList.toggle("member-theme-muted",!birthdayActive&&!oshiActive&&!!oshi);
  if(birthdayActive)document.body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");
  else delete document.body.dataset.birthdayNames;
  const birthdayButton=$("birthday-theme-toggle");
  if(birthdayButton){
   birthdayButton.setAttribute("aria-pressed",String(birthdayThemeEnabled));
-  birthdayButton.classList.toggle("active",birthdayThemeEnabled);
+  birthdayButton.classList.toggle("active",birthdayActive);
   birthdayButton.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";
   birthdayButton.title=todaysBirthdays.length?(birthdayThemeEnabled?"오늘 생일: "+todaysBirthdays.map(a=>a.name).join(", "):"오늘 생일 테마가 꺼져 있어요"):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";
  }
@@ -90,6 +92,7 @@ function initOshiTheme(){
  button.addEventListener("click",()=>{
   if(!oshiMember)return;
   oshiThemeEnabled=!oshiThemeEnabled;
+  if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(e){}}
   try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(e){}
   applyBirthdayTheme();
  });
@@ -99,6 +102,7 @@ function initBirthdayThemeToggle(){
  const button=$("birthday-theme-toggle");if(!button)return;
  button.addEventListener("click",()=>{
   birthdayThemeEnabled=!birthdayThemeEnabled;
+  if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(e){}}
   try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(e){}
   applyBirthdayTheme();
  });
