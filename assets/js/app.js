@@ -9,7 +9,7 @@ let oshiThemeEnabled=false,oshiMember="";
 try{oshiThemeEnabled=localStorage.getItem(OSHI_THEME_KEY)==="on";oshiMember=localStorage.getItem(OSHI_MEMBER_KEY)||"";}catch(e){}
 let birthdayThemeEnabled=true;try{birthdayThemeEnabled=localStorage.getItem(BIRTHDAY_THEME_KEY)!=="off";}catch(e){}
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(FAVORITE_KEY)||"[]"));}catch(e){favorites=new Set();}
-let favoritesOnly=false;
+let favoritesOnly=false,oshiGroupOnly=false;
 const eventKey=e=>String(e.date||"")+"|"+String(e.title||"").normalize("NFKC").replace(/\s+/g," ").trim();
 function saveFavorites(){try{localStorage.setItem(FAVORITE_KEY,JSON.stringify([...favorites]));}catch(e){}}
 let notes={};try{notes=JSON.parse(localStorage.getItem(NOTE_KEY)||"{}");if(!notes||typeof notes!=="object"||Array.isArray(notes))notes={};}catch(e){notes={};}
@@ -55,6 +55,14 @@ function applyBirthdayTheme(){
   birthdayButton.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";
   birthdayButton.title=todaysBirthdays.length?(birthdayThemeEnabled?"오늘 생일: "+todaysBirthdays.map(a=>a.name).join(", "):"오늘 생일 테마가 꺼져 있어요"):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";
  }
+ const oshiFilterButton=$("oshi-filter-toggle");
+ if(oshiFilterButton){
+  oshiFilterButton.disabled=!oshi;
+  oshiFilterButton.classList.toggle("active",oshiGroupOnly);
+  oshiFilterButton.setAttribute("aria-pressed",String(oshiGroupOnly));
+  oshiFilterButton.textContent=oshiGroupOnly?"♥ "+oshi.group+" 일정 보는 중":"♡ 오시만 보기";
+  oshiFilterButton.title=oshi?oshi.group+" 일정만 표시":"먼저 대표 오시를 선택해 주세요";
+ }
  const oshiButton=$("oshi-theme-toggle");
  if(oshiButton){
   oshiButton.disabled=!oshi;
@@ -76,6 +84,7 @@ function initOshiTheme(){
  select.addEventListener("change",()=>{
   oshiMember=select.value;oshiThemeEnabled=!!oshiMember&&oshiThemeEnabled;
   try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(e){}
+  if(oshiGroupOnly){renderCalendar();renderEvents();renderAnniversaries();}
   applyBirthdayTheme();
  });
  button.addEventListener("click",()=>{
@@ -118,8 +127,20 @@ function renderAnniversaries(){
  }
 }
 
-function renderGroups(){$("groups").innerHTML='<button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">♡ 오시만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");$("groups").addEventListener("click",e=>{if(e.target.closest("#favorites-toggle")){favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"♥ 오시만 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;}const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);anniversaryPage=0;b.classList.toggle("active",selected.has(g));applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();});}
-function visible(){return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>selected.has(s.group))})).filter(e=>e.groups.length&&(!favoritesOnly||favorites.has(eventKey(e))));}
+function renderGroups(){
+ $("groups").innerHTML='<button class="favorite-filter" id="oshi-filter-toggle" type="button" aria-pressed="false" disabled>♡ 오시만 보기</button><button class="favorite-filter" id="favorites-toggle" type="button" aria-pressed="false">☆ 즐겨찾기만 보기</button>'+GROUPS.map((g,i)=>'<button class="group g'+i+' active" data-group="'+g+'">'+g+'</button>').join("");
+ $("groups").addEventListener("click",e=>{
+  if(e.target.closest("#oshi-filter-toggle")){
+   const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);if(!oshi)return;
+   oshiGroupOnly=!oshiGroupOnly;const b=$("oshi-filter-toggle");b.classList.toggle("active",oshiGroupOnly);b.setAttribute("aria-pressed",String(oshiGroupOnly));b.textContent=oshiGroupOnly?"♥ "+oshi.group+" 일정 보는 중":"♡ 오시만 보기";renderCalendar();renderEvents();return;
+  }
+  if(e.target.closest("#favorites-toggle")){
+   favoritesOnly=!favoritesOnly;const b=$("favorites-toggle");b.classList.toggle("active",favoritesOnly);b.setAttribute("aria-pressed",String(favoritesOnly));b.textContent=favoritesOnly?"★ 즐겨찾기 보는 중":"☆ 즐겨찾기만 보기";renderCalendar();renderEvents();return;
+  }
+  const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);anniversaryPage=0;b.classList.toggle("active",selected.has(g));applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();
+ });
+}
+function visible(){const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>selected.has(s.group))})).filter(e=>e.groups.length&&(!oshiGroupOnly||(oshi&&e.groups.includes(oshi.group)))&&(!favoritesOnly||favorites.has(eventKey(e))));}
 function renderCalendar(){
  const y=cursor.getFullYear(),m=cursor.getMonth(),todayKey=iso(new Date());
  $("month").textContent=y+"년 "+(m+1)+"월";
