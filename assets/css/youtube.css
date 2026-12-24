@@ -262,3 +262,29 @@ body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-b
  .top .theme-toggle{width:94px!important}
  .top .birthday-theme-toggle{width:102px!important}
 }
+
+/* Compact controls live directly under the Official Music Videos heading. */
+.video-tools{display:none!important}
+.recommend-section{margin-top:18px!important}
+.video-toolbar{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin:10px 0 13px;padding:9px 11px;
+ border:1px solid var(--theme-border,#eee5eb);border-radius:13px;
+ background:color-mix(in srgb,var(--theme-tint,#fff) 30%,#fff);
+}
+.video-toolbar-groups{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.toolbar-label{flex:0 0 auto;font-size:10px;font-weight:900;color:#9b8791}
+.video-toolbar .video-groups{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.video-toolbar .video-group{padding:6px 10px!important;font-size:9px!important;line-height:1.2!important;border-radius:999px!important}
+.video-toolbar .video-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto;margin:0!important}
+.video-toolbar .video-actions button{min-height:30px!important;padding:0 9px!important;font-size:9px!important;white-space:nowrap}
+@media(max-width:760px){
+ .video-toolbar{align-items:flex-start;flex-direction:column;gap:8px;padding:9px}
+ .video-toolbar-groups{width:100%;align-items:flex-start}
+ .video-toolbar .video-groups{flex:1 1 auto}
+ .video-toolbar .video-actions{width:100%;justify-content:flex-end}
+}
+@media(max-width:430px){
+ .video-toolbar .video-group{padding:5px 8px!important;font-size:8px!important}
+ .video-toolbar .video-actions button{font-size:8px!important;padding:0 8px!important}
+}
