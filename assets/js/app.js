@@ -41,16 +41,28 @@ function applyBirthdayTheme(){
  const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
  const oshiActive=!birthdayActive&&oshiThemeEnabled&&!!oshi;
  const activeItem=birthdayActive?([...todaysBirthdays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0]):(oshiActive?oshi:null);
- const root=document.documentElement;
- const color=activeItem&&/^#[0-9a-f]{6}$/i.test(activeItem.color||"")?activeItem.color:"#ef9fbd";
- if(activeItem){root.style.setProperty("--birthday-theme-color",color);root.style.setProperty("--birthday-theme-tint",color+"20");}
- else{root.style.removeProperty("--birthday-theme-color");root.style.removeProperty("--birthday-theme-tint");}
- document.body.classList.toggle("birthday-theme",birthdayActive);
- document.body.classList.toggle("oshi-theme",oshiActive);
- document.body.classList.remove("member-theme-muted");
- if(!birthdayActive&&!oshiActive){root.style.removeProperty("--birthday-theme-color");root.style.removeProperty("--birthday-theme-tint");}
- if(birthdayActive)document.body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");
- else delete document.body.dataset.birthdayNames;
+ const root=document.documentElement,body=document.body;
+ const valid=c=>/^#[0-9a-f]{6}$/i.test(c||"");
+ const activeColor=activeItem&&valid(activeItem.color)?activeItem.color:"";
+ const selectedColor=oshi&&valid(oshi.color)?oshi.color:"";
+ // Active palette and selected-member pale identity are deliberately separate.
+ ["--birthday-theme-color","--birthday-theme-tint","--theme-strong","--theme-tint","--theme-border","--selected-member-color","--selected-member-tint","--selected-member-border"].forEach(k=>root.style.removeProperty(k));
+ if(activeColor){
+  root.style.setProperty("--birthday-theme-color",activeColor);
+  root.style.setProperty("--birthday-theme-tint",activeColor+"20");
+  root.style.setProperty("--theme-strong",activeColor);
+  root.style.setProperty("--theme-tint",activeColor+"20");
+  root.style.setProperty("--theme-border",activeColor+"80");
+ }
+ if(selectedColor){
+  root.style.setProperty("--selected-member-color",selectedColor);
+  root.style.setProperty("--selected-member-tint",selectedColor+"20");
+  root.style.setProperty("--selected-member-border",selectedColor+"80");
+ }
+ body.classList.toggle("birthday-theme",birthdayActive);
+ body.classList.toggle("oshi-theme",oshiActive);
+ body.classList.toggle("member-theme-muted",!birthdayActive&&!oshiActive&&!!selectedColor);
+ if(birthdayActive)body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");else delete body.dataset.birthdayNames;
  const birthdayButton=$("birthday-theme-toggle");
  if(birthdayButton){
   birthdayButton.setAttribute("aria-pressed",String(birthdayThemeEnabled));
