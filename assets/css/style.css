@@ -240,3 +240,27 @@ body.birthday-theme .oshi-select-wrap select{color:color-mix(in srgb,var(--birth
 .favorite-button{font-size:0!important}
 .favorite-button:before{content:'☆';font-size:19px;line-height:1}
 .favorite-button.active:before{content:'★';color:#e3a83e}
+
+
+/* Header controls follow the currently active theme color.
+   Birthday theme has priority over Oshi theme, matching applyBirthdayTheme(). */
+body.birthday-theme .oshi-select-wrap,
+body.birthday-theme .oshi-select-wrap select{
+  background:color-mix(in srgb,var(--birthday-theme-color) 10%,#fff)!important;
+  border-color:color-mix(in srgb,var(--birthday-theme-color) 38%,#fff)!important;
+  color:color-mix(in srgb,var(--birthday-theme-color) 82%,#51434a)!important;
+}
+body.birthday-theme .oshi-theme-toggle.active,
+body.birthday-theme .birthday-theme-toggle.active{
+  background:color-mix(in srgb,var(--birthday-theme-color) 15%,#fff)!important;
+  border-color:color-mix(in srgb,var(--birthday-theme-color) 55%,#fff)!important;
+  color:color-mix(in srgb,var(--birthday-theme-color) 86%,#51434a)!important;
+}
+body.oshi-theme .oshi-select-wrap,
+body.oshi-theme .oshi-select-wrap select,
+body.oshi-theme .oshi-theme-toggle.active,
+body.oshi-theme .birthday-theme-toggle.active{
+  background:color-mix(in srgb,var(--birthday-theme-color) 12%,#fff)!important;
+  border-color:color-mix(in srgb,var(--birthday-theme-color) 42%,#fff)!important;
+  color:color-mix(in srgb,var(--birthday-theme-color) 84%,#51434a)!important;
+}
