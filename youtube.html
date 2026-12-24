@@ -8,27 +8,27 @@
 <body class="youtube-page">
 <header class="top"><a class="brand" href="./">KAWAII DAYS</a><nav class="page-nav" aria-label="페이지 이동"><a href="./">일정 캘린더</a><a class="current" href="youtube.html">유튜브 추천</a></nav><div class="top-actions"><span>VIDEO PICK</span></div></header>
 <main>
-<section class="intro"><p class="eyebrow">KAWAII LAB. VIDEO ARCHIVE</p><h1>오늘은 어떤 영상 볼까?</h1><p class="sub">좋아하는 그룹의 MV부터 라이브, 댄스 영상까지 골라봐요 ♡</p></section>
+<section class="intro"><p class="eyebrow">KAWAII LAB. VIDEO ARCHIVE</p><h1>오늘은 어떤 영상 볼까?</h1><p class="sub">공식 유튜브 채널에 올라온 영상만 모아봤어요 ♡</p></section>
 <section class="video-hero">
- <div><span class="hero-label">KAWAII DAYS PICK</span><h2>귀여움 충전할 시간!</h2><p>보고 싶은 그룹과 영상 종류를 선택하면 공식 유튜브 영상으로 연결해 줄게요.</p></div>
+ <div><span class="hero-label">KAWAII DAYS PICK</span><h2>귀여움 충전할 시간!</h2><p>등록된 공식 채널의 최신 업로드를 모아서 보여줄게요.</p></div>
  <div class="hero-decoration" aria-hidden="true">♡</div>
 </section>
 <section class="video-tools">
- <div class="section-heading"><h2>그룹 선택</h2><span>여러 그룹을 골라도 돼요</span></div>
+ <div class="section-heading"><h2>그룹 선택</h2><span>공식 채널 업로드만 표시</span></div>
  <div id="video-groups" class="video-groups"></div>
  <div class="section-heading type-heading"><h2>어떤 영상 볼까?</h2></div>
  <div id="video-types" class="video-types"></div>
- <div class="video-actions"><button id="search-videos" class="primary-video-btn" type="button">선택한 영상 찾아보기 ↗</button><button id="random-video" class="secondary-video-btn" type="button">🎲 랜덤 추천</button></div>
+ <div class="video-actions"><button id="refresh-videos" class="primary-video-btn" type="button">↻ 최신 영상 불러오기</button><button id="random-video" class="secondary-video-btn" type="button">🎲 공식 영상 랜덤 재생</button></div>
 </section>
 <section class="recommend-section">
- <div class="section-heading"><h2>오늘의 추천 검색</h2><span>공식 채널 영상 중심</span></div>
- <div id="recommendations" class="recommend-grid"></div>
+ <div class="section-heading"><h2>공식 채널 최신 영상</h2><span id="feed-status">불러오는 중...</span></div>
+ <div id="video-list" class="official-video-grid" aria-live="polite"></div>
 </section>
 <section class="channel-section">
- <div class="section-heading"><h2>공식 유튜브 채널</h2><span>새 영상은 채널에서 확인해요</span></div>
+ <div class="section-heading"><h2>등록된 공식 유튜브 채널</h2><span>영상 출처는 이 채널들로 제한돼요</span></div>
  <div id="channels" class="channel-grid"></div>
 </section>
-<footer>영상 재생과 검색은 YouTube로 연결돼요. KAWAII DAYS는 팬을 위한 비공식 페이지입니다.</footer>
+<footer>영상은 등록된 공식 채널의 RSS 업로드에서 가져와요. KAWAII DAYS는 팬을 위한 비공식 페이지입니다.</footer>
 </main>
 <script src="assets/js/youtube.js"></script>
 </body></html>
