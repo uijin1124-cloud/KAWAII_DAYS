@@ -123,3 +123,26 @@ body.birthday-theme .notes-panel{border-color:color-mix(in srgb,var(--birthday-t
 body.birthday-theme .notes-head h2:before{color:var(--birthday-theme-color)}
 body.birthday-theme .birthday-theme-toggle.active{background:var(--birthday-theme-tint);border-color:var(--birthday-theme-color);color:color-mix(in srgb,var(--birthday-theme-color) 82%,#634e58)}
 @media(max-width:560px){.top{padding:0 12px}.top-actions{gap:7px}.top-actions>span{display:none}.birthday-theme-toggle{padding:6px 9px;font-size:9px}}
+
+/* Single-member Oshi theme controls */
+.oshi-select-wrap{height:35px;display:inline-flex;align-items:center;gap:6px;border:1px solid #efdce5;border-radius:18px;background:#fff7fa;color:#bd7896;padding:0 9px;font:800 10px Nunito,'Noto Sans KR',sans-serif;white-space:nowrap}
+.oshi-select-wrap select{max-width:130px;border:0;outline:0;background:transparent;color:#8e6478;font:800 10px Nunito,'Noto Sans KR',sans-serif;cursor:pointer}
+.theme-toggle{border:1px solid #efdce5;border-radius:18px;background:#fff7fa;color:#bd7896;padding:7px 10px;font:800 10px Nunito,'Noto Sans KR',sans-serif;white-space:nowrap;cursor:pointer;transition:all .18s}
+.theme-toggle:hover:not(:disabled){transform:translateY(-1px)}
+.theme-toggle.active{background:#fff0f5;border-color:#e9b1c7;color:#bd6e91}
+.theme-toggle:disabled{opacity:.45;cursor:not-allowed}
+body.oshi-theme{background:linear-gradient(180deg,color-mix(in srgb,var(--birthday-theme-color) 13%,white) 0,color-mix(in srgb,var(--birthday-theme-color) 5%,#fffafc) 250px,#fffafc 100%)}
+body.oshi-theme .top{border-bottom-color:color-mix(in srgb,var(--birthday-theme-color) 28%,white);background:color-mix(in srgb,var(--birthday-theme-color) 9%,rgba(255,250,252,.96))}
+body.oshi-theme .brand,body.oshi-theme .eyebrow{color:var(--birthday-theme-color)}
+body.oshi-theme .intro h1:after{color:var(--birthday-theme-color)}
+body.oshi-theme .anniversary-section{border-color:color-mix(in srgb,var(--birthday-theme-color) 32%,white);background:linear-gradient(110deg,var(--birthday-theme-tint),#fffdfd)}
+body.oshi-theme .weekdays{background:color-mix(in srgb,var(--birthday-theme-color) 12%,white);border-bottom-color:color-mix(in srgb,var(--birthday-theme-color) 22%,white)}
+body.oshi-theme .weekdays span{color:color-mix(in srgb,var(--birthday-theme-color) 70%,#9b8290)}
+body.oshi-theme .month button,body.oshi-theme .today-btn,body.oshi-theme .date-jump-wrap{background:color-mix(in srgb,var(--birthday-theme-color) 10%,white);border-color:color-mix(in srgb,var(--birthday-theme-color) 30%,white);color:color-mix(in srgb,var(--birthday-theme-color) 75%,#755665)}
+body.oshi-theme .day.selected{background:var(--birthday-theme-tint);outline-color:var(--birthday-theme-color)}
+body.oshi-theme .day.selected .daynum{color:var(--birthday-theme-color)}
+body.oshi-theme .details-head span{background:var(--birthday-theme-tint);color:color-mix(in srgb,var(--birthday-theme-color) 75%,#806070)}
+body.oshi-theme .notes-panel{border-color:color-mix(in srgb,var(--birthday-theme-color) 28%,white);background:color-mix(in srgb,var(--birthday-theme-color) 5%,white)}
+body.oshi-theme .notes-head h2:before{color:var(--birthday-theme-color)}
+body.oshi-theme .oshi-theme-toggle.active{background:var(--birthday-theme-tint);border-color:var(--birthday-theme-color);color:color-mix(in srgb,var(--birthday-theme-color) 82%,#634e58)}
+@media(max-width:560px){.top-actions{gap:5px}.oshi-select-wrap{padding:0 7px;font-size:9px}.oshi-select-wrap select{max-width:90px;font-size:9px}.theme-toggle,.birthday-theme-toggle{padding:6px 7px;font-size:9px}}
