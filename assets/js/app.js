@@ -61,7 +61,11 @@ function renderCalendar(){
  const events=visible();
  $("calendar").innerHTML=days.map(d=>{
   const key=iso(d),items=events.filter(e=>e.date===key),dayGroups=[...new Set(items.flatMap(e=>e.groups))],hasTicket=items.some(e=>(e.ticketLinks||[]).length>0);
-  return '<button class="day '+(d.getMonth()!==m?'muted ':'')+(key===todayKey?'today ':'')+(key===iso(chosen)?'selected':'')+'" data-date="'+key+'" aria-label="'+key+(items.length?', 일정 '+items.length+'개':'')+(hasTicket?', 티켓 예매 링크 있음':'')+'"><span class="daynum">'+d.getDate()+'</span><span class="dotline">'+dayGroups.slice(0,5).map(g=>{const gi=groupIndex(g);return '<i class="dot '+(gi>=0?'g'+gi:'')+'"></i>';}).join("")+'</span>'+(hasTicket?'<span class="ticket-day-mark">티켓</span>':'')+(items.length?'<span class="more">'+items.length+'개</span>':'')+(notes[key]?' <span class="note-mark" title="메모 있음">✎</span>':'')+'</button>';
+  const birthdayItems=anniversaries.filter(a=>a.type==="birthday"&&a.month===d.getMonth()+1&&a.day===d.getDate()&&selected.has(a.group));
+  const birthdayColors=birthdayItems.map(a=>a.color).filter(c=>/^#[0-9a-f]{6}$/i.test(c||""));
+  const birthdayStyle=birthdayColors.length?' style="--birthday-color:'+birthdayColors[0]+'"':"";
+  const birthdayMarkup=birthdayItems.map(a=>'<span class="birthday-day-mark" style="--member-color:'+(/^#[0-9a-f]{6}$/i.test(a.color||"")?a.color:"#d98bab")+'" title="'+escapeHtml(a.group+" · "+a.name)+'">🎂 '+escapeHtml(a.name)+'</span>').join("");
+  return '<button class="day '+(d.getMonth()!==m?'muted ':'')+(key===todayKey?'today ':'')+(key===iso(chosen)?'selected ':'')+(birthdayItems.length?'has-birthday':'')+'"'+birthdayStyle+' data-date="'+key+'" aria-label="'+key+(items.length?', 일정 '+items.length+'개':'')+(birthdayItems.length?', 생일: '+birthdayItems.map(a=>a.name).join(", "):'')+(hasTicket?', 티켓 예매 링크 있음':'')+'"><span class="daynum">'+d.getDate()+'</span>'+birthdayMarkup+'<span class="dotline">'+dayGroups.slice(0,5).map(g=>{const gi=groupIndex(g);return '<i class="dot '+(gi>=0?'g'+gi:'')+'"></i>';}).join("")+'</span>'+(hasTicket?'<span class="ticket-day-mark">티켓</span>':'')+(items.length?'<span class="more">'+items.length+'개</span>':'')+(notes[key]?' <span class="note-mark" title="메모 있음">✎</span>':'')+'</button>';
  }).join("");
  $("calendar").onclick=e=>{const b=e.target.closest("[data-date]");if(!b)return;chosen=new Date(b.dataset.date+"T12:00:00");cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);$("date-jump").value=iso(chosen);renderCalendar();renderEvents();};
 }
