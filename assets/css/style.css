@@ -101,3 +101,25 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 .day.has-birthday.selected{outline:2px solid var(--birthday-color);outline-offset:-2px;background:color-mix(in srgb,var(--birthday-color) 18%,white)}
 .birthday-day-mark{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;font-size:8px;line-height:1.2;font-weight:900;color:var(--member-color);}
 @media(max-width:420px){.birthday-day-mark{font-size:7px;letter-spacing:-.04em}}
+
+
+/* Automatic birthday-day site theme */
+.top-actions{display:flex;align-items:center;gap:12px}
+.birthday-theme-toggle{border:1px solid #efdce5;border-radius:18px;background:#fff7fa;color:#bd7896;padding:7px 11px;font:800 10px Nunito,'Noto Sans KR',sans-serif;white-space:nowrap;cursor:pointer;transition:all .18s}
+.birthday-theme-toggle:hover{transform:translateY(-1px)}
+.birthday-theme-toggle.active{background:#fff0f5;border-color:#e9b1c7;color:#bd6e91}
+body.birthday-theme{background:linear-gradient(180deg,color-mix(in srgb,var(--birthday-theme-color) 13%,white) 0,color-mix(in srgb,var(--birthday-theme-color) 5%,#fffafc) 250px,#fffafc 100%)}
+body.birthday-theme .top{border-bottom-color:color-mix(in srgb,var(--birthday-theme-color) 28%,white);background:color-mix(in srgb,var(--birthday-theme-color) 9%,rgba(255,250,252,.96))}
+body.birthday-theme .brand,body.birthday-theme .eyebrow{color:var(--birthday-theme-color)}
+body.birthday-theme .intro h1:after{color:var(--birthday-theme-color)}
+body.birthday-theme .anniversary-section{border-color:color-mix(in srgb,var(--birthday-theme-color) 32%,white);background:linear-gradient(110deg,var(--birthday-theme-tint),#fffdfd)}
+body.birthday-theme .weekdays{background:color-mix(in srgb,var(--birthday-theme-color) 12%,white);border-bottom-color:color-mix(in srgb,var(--birthday-theme-color) 22%,white)}
+body.birthday-theme .weekdays span{color:color-mix(in srgb,var(--birthday-theme-color) 70%,#9b8290)}
+body.birthday-theme .month button,body.birthday-theme .today-btn,body.birthday-theme .date-jump-wrap{background:color-mix(in srgb,var(--birthday-theme-color) 10%,white);border-color:color-mix(in srgb,var(--birthday-theme-color) 30%,white);color:color-mix(in srgb,var(--birthday-theme-color) 75%,#755665)}
+body.birthday-theme .day.selected{background:var(--birthday-theme-tint);outline-color:var(--birthday-theme-color)}
+body.birthday-theme .day.selected .daynum{color:var(--birthday-theme-color)}
+body.birthday-theme .details-head span{background:var(--birthday-theme-tint);color:color-mix(in srgb,var(--birthday-theme-color) 75%,#806070)}
+body.birthday-theme .notes-panel{border-color:color-mix(in srgb,var(--birthday-theme-color) 28%,white);background:color-mix(in srgb,var(--birthday-theme-color) 5%,white)}
+body.birthday-theme .notes-head h2:before{color:var(--birthday-theme-color)}
+body.birthday-theme .birthday-theme-toggle.active{background:var(--birthday-theme-tint);border-color:var(--birthday-theme-color);color:color-mix(in srgb,var(--birthday-theme-color) 82%,#634e58)}
+@media(max-width:560px){.top{padding:0 12px}.top-actions{gap:7px}.top-actions>span{display:none}.birthday-theme-toggle{padding:6px 9px;font-size:9px}}
