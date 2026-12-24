@@ -448,7 +448,8 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 }
 .calendar-wrap,.details,.anniversary-section,.anniversary-card,.notes-panel,
 .month,.calendar-controls .today-btn,.calendar-controls .date-jump-wrap,
-.event,.favorite-filter,.group,.ticket-status{border-radius:22px}
-.calendar-wrap,.details{border-radius:26px}
+.event,.favorite-filter,.group,.ticket-status{border-radius:25px}
+.calendar-wrap,.details{border-radius:30px}
+.anniversary-section,.notes-panel{border-radius:22px}
+.anniversary-card,.event{border-radius:20px}
 .month{border-radius:999px}
-.event{border-radius:17px}
