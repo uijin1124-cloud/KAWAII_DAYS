@@ -85,3 +85,29 @@ body.birthday-theme .official-video-info a,body.oshi-theme .official-video-info 
  .youtube-page .oshi-select-wrap{padding:4px 7px;font-size:10px}
  .youtube-page .oshi-select-wrap select{max-width:92px;font-size:10px}
 }
+
+
+/* Fix Oshi picker visibility and fully clear active theme styling when OFF. */
+.youtube-page .oshi-select-wrap{position:relative;z-index:4;cursor:pointer}
+.youtube-page .oshi-select-wrap select{min-width:92px;max-width:145px;min-height:28px;padding:2px 18px 2px 4px;position:relative;z-index:5;pointer-events:auto;appearance:auto;-webkit-appearance:menulist}
+.youtube-page.member-theme-muted .oshi-select-wrap,
+.youtube-page.member-theme-muted .theme-toggle:not(.active),
+.youtube-page.member-theme-muted .birthday-theme-toggle:not(.active){
+ background:var(--selected-member-tint,#f7f9fc)!important;
+ border-color:var(--selected-member-border,#d9e0ea)!important;
+ color:color-mix(in srgb,var(--selected-member-color,#617b99) 78%,#51434a)!important;
+}
+.youtube-page.member-theme-muted .oshi-select-wrap select{color:inherit!important}
+.youtube-page.member-theme-muted .page-nav a.current{background:#fff0f6!important;color:#cf7f9f!important;box-shadow:none!important}
+.youtube-page.member-theme-muted .video-hero{border-color:#f2dce6!important;background:linear-gradient(110deg,#fff0f6,#fff9fc 62%,#f9f5ff)!important;box-shadow:0 6px 22px #efdce744!important}
+.youtube-page.member-theme-muted .hero-label{color:#d58aa7!important}
+.youtube-page.member-theme-muted .hero-decoration{color:#f6d9e5!important}
+.youtube-page.member-theme-muted .video-tools,
+.youtube-page.member-theme-muted .recommend-section,
+.youtube-page.member-theme-muted .channel-section{border-color:#f1e2e9!important;box-shadow:0 5px 18px #efdce744!important}
+.youtube-page.member-theme-muted .section-heading h2{color:#795b69!important}
+.youtube-page.member-theme-muted .primary-video-btn{background:#e99fba!important;box-shadow:0 3px 9px #eacbd866!important}
+.youtube-page.member-theme-muted .secondary-video-btn{background:#fff4f8!important;border-color:#f0dce5!important;color:#bd7896!important}
+.youtube-page.member-theme-muted .video-group.active{background:var(--group-tint)!important;border-color:var(--group-color)!important;color:#6b515d!important}
+.youtube-page.member-theme-muted .official-video-card{border-color:#f0e3e9!important}
+.youtube-page.member-theme-muted .official-video-info a{color:#bd7896!important}
