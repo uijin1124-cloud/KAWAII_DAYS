@@ -438,3 +438,8 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
  .top .theme-toggle{width:94px!important}
  .top .birthday-theme-toggle{width:102px!important}
 }
+
+/* Apple-like continuous squircle corners: keeps existing radii as fallback. */
+@supports (corner-shape: squircle){
+  *{corner-shape:squircle}
+}
