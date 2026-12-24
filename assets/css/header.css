@@ -120,3 +120,54 @@ html body header.top>.top-actions{flex-wrap:nowrap!important;min-width:0!importa
  html body header.top .oshi-select-wrap select{flex:0 0 160px!important;width:160px!important;min-width:160px!important;max-width:160px!important;overflow:visible!important;text-overflow:clip!important}
 }
 @media(max-width:420px){html body header.top>.top-actions{column-gap:6px!important;row-gap:6px!important}}
+
+
+/* Header sizing pass: give both navigation tabs and the Oshi picker real room. */
+html body header.top{
+ grid-template-columns:150px minmax(230px,auto) minmax(0,1fr)!important;
+ column-gap:14px!important;
+}
+html body header.top>.page-nav{gap:8px!important}
+html body header.top>.page-nav a{
+ min-width:112px!important;padding-left:16px!important;padding-right:16px!important;
+}
+html body header.top .oshi-select-wrap{
+ flex:0 0 240px!important;width:240px!important;min-width:240px!important;
+}
+html body header.top .oshi-select-wrap select{
+ flex:0 0 180px!important;width:180px!important;min-width:180px!important;max-width:180px!important;
+}
+/* On narrower screens, move the full action group to its own row instead of squeezing labels. */
+@media(max-width:1100px){
+ html body header.top{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;height:auto!important;min-height:0!important;
+  row-gap:8px!important;padding:9px 14px!important;overflow:visible!important;
+ }
+ html body header.top>.brand{grid-column:1!important;grid-row:1!important}
+ html body header.top>.page-nav{grid-column:2!important;grid-row:1!important}
+ html body header.top>.top-actions{
+  grid-column:1 / -1!important;grid-row:2!important;
+  display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;
+  align-items:center!important;width:100%!important;min-width:0!important;
+  overflow:visible!important;gap:7px!important;
+ }
+ html body header.top .oshi-select-wrap{
+  flex:0 0 240px!important;width:240px!important;min-width:240px!important;max-width:240px!important;
+ }
+ html body header.top .oshi-select-wrap select{
+  flex:0 0 180px!important;width:180px!important;min-width:180px!important;max-width:180px!important;
+ }
+}
+@media(max-width:520px){
+ html body header.top{padding:8px 9px!important;column-gap:4px!important}
+ html body header.top>.brand{font-size:14px!important;width:132px!important;min-width:132px!important;max-width:132px!important}
+ html body header.top>.page-nav{gap:4px!important}
+ html body header.top>.page-nav a{min-width:0!important;padding:0 9px!important;font-size:10px!important}
+ html body header.top .oshi-select-wrap{
+  flex:0 0 230px!important;width:230px!important;min-width:230px!important;max-width:230px!important;
+ }
+ html body header.top .oshi-select-wrap select{
+  flex:0 0 170px!important;width:170px!important;min-width:170px!important;max-width:170px!important;
+ }
+}
