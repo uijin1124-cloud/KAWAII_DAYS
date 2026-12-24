@@ -146,3 +146,9 @@ body.oshi-theme .notes-panel{border-color:color-mix(in srgb,var(--birthday-theme
 body.oshi-theme .notes-head h2:before{color:var(--birthday-theme-color)}
 body.oshi-theme .oshi-theme-toggle.active{background:var(--birthday-theme-tint);border-color:var(--birthday-theme-color);color:color-mix(in srgb,var(--birthday-theme-color) 82%,#634e58)}
 @media(max-width:560px){.top-actions{gap:5px}.oshi-select-wrap{padding:0 7px;font-size:9px}.oshi-select-wrap select{max-width:90px;font-size:9px}.theme-toggle,.birthday-theme-toggle{padding:6px 7px;font-size:9px}}
+
+@media(max-width:560px){
+ .top{height:auto;min-height:58px;flex-wrap:wrap;padding:8px 12px;gap:6px}
+ .top-actions{width:100%;justify-content:flex-end;gap:6px}
+ .oshi-select-wrap select{max-width:105px}
+}
