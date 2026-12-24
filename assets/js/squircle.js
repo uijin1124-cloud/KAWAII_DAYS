@@ -3,8 +3,8 @@ function getSquirclePath(width, height, radius, smoothing = 0.6) {
   const maxRadius = Math.min(width, height) / 2;
   const r = Math.min(radius, maxRadius);
   // A little deeper than the previous pass, while staying short of the first version.
-  const p = Math.min(r * (1 + smoothing * 0.83), maxRadius);
-  const c = p * 0.44;
+  const p = Math.min(r * (1 + smoothing * 0.65), maxRadius);
+  const c = p * 0.50;
 
   return `M ${p},0 L ${width - p},0 ` +
     `C ${width - p + c},0 ${width},${p - c} ${width},${p} ` +
@@ -16,8 +16,7 @@ function getSquirclePath(width, height, radius, smoothing = 0.6) {
 }
 
 const SELECTOR = [
-  '.calendar-wrap', '.details', '.anniversary-section', '.notes-panel',
-  '.video-hero', '.daily-pick-section'
+  '.anniversary-section', '.video-hero', '.daily-pick-section'
 ].join(',');
 
 const observed = new WeakSet();
@@ -29,7 +28,7 @@ const resizeObserver = new ResizeObserver(entries => {
     const height = rect.height;
     if (!width || !height) continue;
 
-    const fallback = Math.min(52, Math.max(14, Math.min(width, height) * 0.15));
+    const fallback = Math.min(28, Math.max(16, Math.min(width, height) * 0.09));
     const radius = Number.parseFloat(el.dataset.radius) || fallback;
     const smoothing = Number.parseFloat(el.dataset.smoothing) || 0.6;
     const path = getSquirclePath(width, height, radius, smoothing);
