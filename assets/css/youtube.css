@@ -126,3 +126,33 @@ body.birthday-theme .official-video-info a,body.oshi-theme .official-video-info 
 .youtube-page.member-theme-muted .section-heading h2{color:color-mix(in srgb,var(--selected-member-color) 78%,#51434a)!important}
 .youtube-page.member-theme-muted .primary-video-btn{background:color-mix(in srgb,var(--selected-member-color) 72%,#fff)!important}
 .youtube-page.member-theme-muted .secondary-video-btn{background:var(--selected-member-tint)!important;border-color:var(--selected-member-border)!important;color:color-mix(in srgb,var(--selected-member-color) 82%,#51434a)!important}
+
+/* Match the calendar page header geometry and responsive wrapping exactly. */
+.youtube-page .top{
+ height:58px;min-height:58px;flex-wrap:nowrap;gap:0;
+ padding:0 max(20px,calc((100% - 1120px)/2));
+ justify-content:space-between;align-items:center;
+}
+.youtube-page .brand{flex:0 0 auto;font-size:15px;letter-spacing:.09em}
+.youtube-page .page-nav{
+ display:flex;align-items:center;gap:7px;margin-left:auto;margin-right:20px;flex:0 0 auto;
+}
+.youtube-page .page-nav a{display:inline-flex;align-items:center;padding:8px 13px;font-size:11px}
+.youtube-page .top-actions{display:flex;align-items:center;gap:10px;width:auto;flex:0 0 auto;justify-content:flex-end}
+.youtube-page .top-actions>span{display:inline;font-size:10px;letter-spacing:.16em}
+@media(max-width:760px){
+ .youtube-page .top{height:auto;min-height:58px;flex-wrap:wrap;padding:8px 12px;gap:6px}
+ .youtube-page .brand{font-size:15px}
+ .youtube-page .page-nav{margin:0 auto;gap:1px}
+ .youtube-page .page-nav a{font-size:10px;padding:7px 9px}
+ .youtube-page .top-actions{width:100%;justify-content:flex-end;gap:6px}
+ .youtube-page .top-actions>span{display:none}
+}
+@media(max-width:560px){
+ .youtube-page .top{height:auto;min-height:58px;flex-wrap:wrap;padding:8px 12px;gap:6px}
+ .youtube-page .top-actions{width:100%;justify-content:flex-end;gap:6px}
+}
+@media(max-width:430px){
+ .youtube-page .brand{font-size:12px}
+ .youtube-page .page-nav a{font-size:9px;padding:6px 7px}
+}
