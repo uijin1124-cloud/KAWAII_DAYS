@@ -519,19 +519,22 @@ function applySharedTheme(){
  const todays=anniversaryData.filter(a=>a.type==="birthday"&&a.month===now.getMonth()+1&&a.day===now.getDate());
  const birthdayActive=birthdayThemeEnabled&&todays.length>0;
  const oshi=anniversaryData.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
- const oshiActive=!birthdayActive&&oshiThemeEnabled&&!!oshi;
- const active=birthdayActive?(todays[0]):(oshiActive?oshi:null);
+ const birthdayMember=birthdayActive?([...todays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group))[0]):null;
+ const active=birthdayMember||(oshiThemeEnabled?oshi:null);
+ const tintMember=active||oshi||todays[0]||null;
  const root=document.documentElement;
- if(active&&/^#[0-9a-f]{6}$/i.test(active.color||"")){
-  root.style.setProperty("--birthday-theme-color",active.color);
-  root.style.setProperty("--birthday-theme-tint",active.color+"20");
+ if(tintMember&&/^#[0-9a-f]{6}$/i.test(tintMember.color||"")){
+  root.style.setProperty("--birthday-theme-color",tintMember.color);
+  root.style.setProperty("--birthday-theme-tint",tintMember.color+"20");
+  root.style.setProperty("--theme-strong",tintMember.color);
+  root.style.setProperty("--theme-tint",tintMember.color+"24");
+  root.style.setProperty("--theme-border",tintMember.color+"80");
  }else{
-  root.style.removeProperty("--birthday-theme-color");
-  root.style.removeProperty("--birthday-theme-tint");
+  ["--birthday-theme-color","--birthday-theme-tint","--theme-strong","--theme-tint","--theme-border"].forEach(k=>root.style.removeProperty(k));
  }
  document.body.classList.toggle("birthday-theme",birthdayActive);
- document.body.classList.toggle("oshi-theme",oshiActive);
- document.body.classList.remove("member-theme-muted");
+ document.body.classList.toggle("oshi-theme",!birthdayActive&&oshiThemeEnabled&&!!oshi);
+ document.body.classList.toggle("member-theme-muted",!birthdayActive&&!oshiThemeEnabled&&!!oshi);
  const ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle"),sel=$("oshi-member-select");
  if(ob){ob.disabled=!oshi;ob.setAttribute("aria-pressed",String(oshiThemeEnabled));ob.classList.toggle("active",oshiThemeEnabled);ob.textContent=oshiThemeEnabled?"💗 오시 테마 ON":"💗 오시 테마 OFF";ob.title=oshi?oshi.group+" · "+oshi.name+" 테마":"먼저 대표 오시를 선택해 주세요";}
  if(bb){bb.setAttribute("aria-pressed",String(birthdayThemeEnabled));bb.classList.toggle("active",birthdayActive);bb.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";bb.title=todays.length?"오늘 생일: "+todays.map(a=>a.name).join(", "):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";}
