@@ -90,7 +90,7 @@ function applyBirthdayTheme(){
 function initOshiTheme(){
  const select=$("oshi-member-select"),button=$("oshi-theme-toggle");
  if(!select||!button)return;
- const members=anniversaries.filter(a=>a.type==="birthday");
+ const members=anniversaries.filter(a=>a.type==="birthday").sort((a,b)=>a.year-b.year||a.month-b.month||a.day-b.day);
  select.innerHTML='<option value="">멤버 선택</option>'+GROUPS.map(group=>{
   const opts=members.filter(a=>a.group===group).map(a=>'<option value="'+escapeHtml(a.group+"|"+a.name)+'">'+escapeHtml(a.name)+'</option>').join("");
   return opts?'<optgroup label="'+escapeHtml(group)+'">'+opts+'</optgroup>':"";
