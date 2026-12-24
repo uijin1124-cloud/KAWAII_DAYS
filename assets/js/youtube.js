@@ -521,25 +521,15 @@ function applySharedTheme(){
  const oshi=anniversaryData.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
  const birthdayMember=birthdayActive?([...todays].sort((x,y)=>GROUPS.indexOf(x.group)-GROUPS.indexOf(y.group))[0]):null;
  const active=birthdayMember||(!birthdayActive&&oshiThemeEnabled?oshi:null);
+ const valid=c=>/^#[0-9a-f]{6}$/i.test(c||"");
  const root=document.documentElement;
- // Active theme variables are only present while a theme is actually ON.
- if(active&&/^#[0-9a-f]{6}$/i.test(active.color||"")){
-  root.style.setProperty("--birthday-theme-color",active.color);
-  root.style.setProperty("--birthday-theme-tint",active.color+"20");
-  root.style.setProperty("--theme-strong",active.color);
-  root.style.setProperty("--theme-tint",active.color+"24");
-  root.style.setProperty("--theme-border",active.color+"80");
- }else{
-  ["--birthday-theme-color","--birthday-theme-tint","--theme-strong","--theme-tint","--theme-border"].forEach(k=>root.style.removeProperty(k));
+ ["--birthday-theme-color","--birthday-theme-tint","--theme-strong","--theme-tint","--theme-border","--selected-member-color","--selected-member-tint","--selected-member-border"].forEach(k=>root.style.removeProperty(k));
+ if(active&&valid(active.color)){
+  root.style.setProperty("--birthday-theme-color",active.color);root.style.setProperty("--birthday-theme-tint",active.color+"20");
+  root.style.setProperty("--theme-strong",active.color);root.style.setProperty("--theme-tint",active.color+"20");root.style.setProperty("--theme-border",active.color+"80");
  }
- // Keep the selected member's pale tint scoped to the selector and OFF controls only.
- const selectedColor=oshi&&oshi.color&&/^#[0-9a-f]{6}$/i.test(oshi.color)?oshi.color:"";
- if(selectedColor){
-  root.style.setProperty("--selected-member-color",selectedColor);
-  root.style.setProperty("--selected-member-tint",selectedColor+"20");
-  root.style.setProperty("--selected-member-border",selectedColor+"80");
- }else{
-  ["--selected-member-color","--selected-member-tint","--selected-member-border"].forEach(k=>root.style.removeProperty(k));
+ if(oshi&&valid(oshi.color)){
+  root.style.setProperty("--selected-member-color",oshi.color);root.style.setProperty("--selected-member-tint",oshi.color+"20");root.style.setProperty("--selected-member-border",oshi.color+"80");
  }
  document.body.classList.toggle("birthday-theme",birthdayActive);
  document.body.classList.toggle("oshi-theme",!birthdayActive&&oshiThemeEnabled&&!!oshi);
@@ -552,49 +542,28 @@ function applySharedTheme(){
 async function initSharedTheme(){
  const sel=$("oshi-member-select"),ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle");
  if(!sel||!ob||!bb)return;
- sel.innerHTML='<option value="">불러오는 중...</option>';
+ sel.innerHTML='<option value="">멤버 목록 불러오는 중...</option>';
  try{
-  const response=await fetch(new URL("data/anniversaries.json",document.baseURI).href,{cache:"no-store"});
-  if(!response.ok)throw new Error("member data HTTP "+response.status);
-  const payload=await response.json();
-  anniversaryData=Array.isArray(payload)?payload:[];
+  const response=await fetch("data/anniversaries.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("member list HTTP "+response.status);
+  const payload=await response.json();anniversaryData=Array.isArray(payload)?payload:[];
  }catch(error){
   console.error("KAWAII DAYS member list could not load:",error);
-  sel.innerHTML='<option value="">멤버 목록을 불러오지 못했어요</option>';
-  applySharedTheme();
-  return;
+  sel.innerHTML='<option value="">멤버 목록 오류 · 새로고침</option>';return;
  }
  const members=anniversaryData.filter(x=>x.type==="birthday"&&x.group&&x.name);
  sel.innerHTML='<option value="">멤버 선택</option>'+GROUPS.map(group=>{
   const options=members.filter(x=>x.group===group).map(x=>'<option value="'+escapeThemeText(x.group+"|"+x.name)+'">'+escapeThemeText(x.name)+'</option>').join("");
   return options?'<optgroup label="'+escapeThemeText(group)+'">'+options+'</optgroup>':"";
  }).join("");
- if(!members.some(x=>x.group+"|"+x.name===oshiMember)){
-  oshiMember="";
-  try{localStorage.removeItem(OSHI_MEMBER_KEY);}catch(error){}
- }
+ if(!members.some(x=>x.group+"|"+x.name===oshiMember)){oshiMember="";try{localStorage.removeItem(OSHI_MEMBER_KEY);}catch(error){}}
  sel.value=oshiMember;
- sel.addEventListener("change",()=>{
-  oshiMember=sel.value;
-  try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(error){}
-  applySharedTheme();
- });
- ob.addEventListener("click",()=>{
-  if(!oshiMember)return;
-  oshiThemeEnabled=!oshiThemeEnabled;
-  if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(error){}}
-  try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(error){}
-  applySharedTheme();
- });
- bb.addEventListener("click",()=>{
-  birthdayThemeEnabled=!birthdayThemeEnabled;
-  if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(error){}}
-  try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(error){}
-  applySharedTheme();
- });
+ // Assign the handler directly so a stale/duplicate listener cannot block the picker.
+ sel.onchange=()=>{oshiMember=sel.value;try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(error){}applySharedTheme();};
+ ob.onclick=()=>{if(!oshiMember)return;oshiThemeEnabled=!oshiThemeEnabled;if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(error){}}try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(error){}applySharedTheme();};
+ bb.onclick=()=>{birthdayThemeEnabled=!birthdayThemeEnabled;if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(error){}}try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(error){}applySharedTheme();};
  applySharedTheme();
 }
-
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function renderGroups(){$("video-groups").innerHTML=GROUPS.map(g=>'<button class="video-group '+(selected.has(g.name)?"active":"")+'" data-group="'+g.name+'" style="--group-color:'+g.color+';--group-tint:'+g.tint+'">'+g.name+'</button>').join("");}
