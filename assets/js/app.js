@@ -140,7 +140,7 @@ function renderGroups(){
   const b=e.target.closest("[data-group]");if(!b)return;const g=b.dataset.group;selected.has(g)?selected.delete(g):selected.add(g);anniversaryPage=0;b.classList.toggle("active",selected.has(g));applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();
  });
 }
-function visible(){const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>selected.has(s.group))})).filter(e=>e.groups.length&&(!oshiGroupOnly||(oshi&&e.groups.includes(oshi.group)))&&(!favoritesOnly||favorites.has(eventKey(e))));}
+function visible(){const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);return all.map(e=>({...e,groups:(e.groups||[]).filter(g=>oshiGroupOnly?(!!oshi&&g===oshi.group):selected.has(g)),sources:(e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}]).filter(s=>oshiGroupOnly?(!!oshi&&s.group===oshi.group):selected.has(s.group))})).filter(e=>e.groups.length&&(!favoritesOnly||favorites.has(eventKey(e))));}
 function renderCalendar(){
  const y=cursor.getFullYear(),m=cursor.getMonth(),todayKey=iso(new Date());
  $("month").textContent=y+"년 "+(m+1)+"월";
