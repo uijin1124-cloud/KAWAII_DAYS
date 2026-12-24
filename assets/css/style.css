@@ -449,3 +449,17 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 .calendar-wrap{border-radius:24px!important;}
 .details{border-radius:26px!important;}
 .anniversary-section,.notes-panel{border-radius:22px!important;}
+
+
+/* Squircle surface and its independent soft shadow. */
+.apple-shadow-wrapper{
+  filter:drop-shadow(0 8px 24px rgba(0,0,0,.08));
+  min-width:0;
+}
+.squircle-card{
+  width:100%;
+  box-sizing:border-box;
+  border-radius:20px;
+  will-change:clip-path;
+}
+.calendar-wrap.squircle-card{padding:7px;}
