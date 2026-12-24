@@ -48,6 +48,7 @@ function applyBirthdayTheme(){
  document.body.classList.toggle("birthday-theme",birthdayActive);
  document.body.classList.toggle("oshi-theme",oshiActive);
  document.body.classList.remove("member-theme-muted");
+ if(!birthdayActive&&!oshiActive){root.style.removeProperty("--birthday-theme-color");root.style.removeProperty("--birthday-theme-tint");}
  if(birthdayActive)document.body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");
  else delete document.body.dataset.birthdayNames;
  const birthdayButton=$("birthday-theme-toggle");
