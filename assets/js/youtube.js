@@ -8,32 +8,32 @@ const GROUPS=[
 let selected=new Set(GROUPS.map(g=>g.name)),videos=[],loading=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function renderGroups(){$("video-groups").innerHTML=GROUPS.map(g=>'<button class="video-group '+(selected.has(g.name)?"active":"")+'" data-group="'+g.name+'" style="--group-color:'+g.color+';--group-tint:'+g.tint+'">'+g.name+'</button>').join("");}
-function videoId(v){const s=String(v.link||v.guid||"");if(s.includes("v="))return s.split("v=")[1].split("&")[0];if(s.includes("youtu.be/"))return s.split("youtu.be/")[1].split(/[?&]/)[0];if(String(v.guid||"").includes("yt:video:"))return String(v.guid).split("yt:video:")[1];return "";}
-function formatDate(s){const d=new Date(s);return Number.isNaN(d.getTime())?"":d.toLocaleDateString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit"});}
-function visibleVideos(){return videos.filter(v=>selected.has(v.group)).sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate));}
+function visibleVideos(){return shuffle(videos.filter(v=>selected.has(v.group)));}
 function renderVideos(){
  const list=visibleVideos();
- $("feed-status").textContent=loading?"최신 영상 확인 중…":list.length+"개 표시 · 공식 채널 업로드";
- if(!list.length){$("video-list").innerHTML='<div class="video-empty">표시할 공식 영상이 없어요.<br><span>그룹을 선택하거나 잠시 후 다시 불러와 주세요.</span></div>';return;}
- $("video-list").innerHTML=list.map(v=>{const id=videoId(v),thumb=v.thumbnail||"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",group=GROUPS.find(g=>g.name===v.group);return '<article class="official-video-card" style="--card-color:'+group.color+';--card-tint:'+group.tint+'"><button class="video-thumb" data-play="'+esc(id)+'" aria-label="영상 재생: '+esc(v.title)+'"><img src="'+esc(thumb)+'" alt="" loading="lazy"><span class="play-mark">▶</span></button><div class="official-video-info"><span class="video-source">'+esc(v.group)+' · 공식</span><strong>'+esc(v.title)+'</strong><span class="video-date">'+formatDate(v.pubDate)+'</span><a href="'+esc(v.link)+'" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div></article>';}).join("");
+ $("feed-status").textContent=loading?"공식 영상 목록 불러오는 중…":list.length+"개 표시 · 과거 영상 포함 · 랜덤 정렬";
+ if(!list.length){$("video-list").innerHTML='<div class="video-empty">표시할 공식 영상이 없어요.<br><span>영상 보관함이 준비되면 여기에 표시돼요.</span></div>';return;}
+ $("video-list").innerHTML=list.map(v=>{const group=GROUPS.find(g=>g.name===v.group);return '<article class="official-video-card" style="--card-color:'+group.color+';--card-tint:'+group.tint+'"><button class="video-thumb" data-play="'+esc(v.id)+'" aria-label="영상 재생: '+esc(v.title)+'"><img src="'+esc(v.thumbnail||"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg")+'" alt="" loading="lazy"><span class="play-mark">▶</span></button><div class="official-video-info"><span class="video-source">'+esc(v.group)+' · 공식</span><strong>'+esc(v.title)+'</strong><span class="video-date">'+(v.pubDate?new Date(v.pubDate).toLocaleDateString("ko-KR"):"")+'</span><a href="'+esc(v.link)+'" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div></article>';}).join("");
 }
 async function loadVideos(){
- if(loading)return;loading=true;$("feed-status").textContent="공식 채널에서 영상 불러오는 중…";
- const results=await Promise.all(GROUPS.map(async g=>{
-  const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+g.id;
-  const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
-  try{const res=await fetch(endpoint,{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);const data=await res.json();if(data.status!=="ok")throw new Error(data.message||"RSS error");return (data.items||[]).map(v=>({...v,group:g.name}));}
-  catch(e){return {group:g.name,error:String(e)};}
- }));
- videos=results.flatMap(x=>Array.isArray(x)?x:[]);
- const failed=results.filter(x=>!Array.isArray(x));
- loading=false;renderVideos();
- if(failed.length){$("feed-status").textContent=videos.length+"개 표시 · 일부 공식 채널 불러오기 실패";console.warn("Official feed errors",failed);}
+ if(loading)return;loading=true;$("feed-status").textContent="저장된 공식 영상 보관함 불러오는 중…";
+ try{
+  const response=await fetch("data/youtube-videos.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("archive not found");
+  const data=await response.json();videos=Array.isArray(data.videos)?data.videos:[];
+  loading=false;renderVideos();
+  if(data.updatedAt)$("feed-status").textContent=videos.length+"개 영상 · 보관함 갱신 "+new Date(data.updatedAt).toLocaleDateString("ko-KR")+" · 랜덤 표시";
+ }catch(error){
+  loading=false;videos=[];renderVideos();
+  $("feed-status").textContent="영상 보관함 준비 중 · GitHub Actions 설정 필요";
+  console.warn("Could not load official archive",error);
+ }
 }
 function renderChannels(){$("channels").innerHTML=GROUPS.map(g=>'<a class="channel-card" href="'+g.url+'" target="_blank" rel="noopener" style="--card-color:'+g.color+';--card-tint:'+g.tint+'"><span><strong>'+g.name+'</strong><br><span>공식 유튜브 채널</span></span><span class="channel-arrow">↗</span></a>').join("");}
 $("video-groups").addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(!b)return;const n=b.dataset.group;selected.has(n)?selected.delete(n):selected.add(n);renderGroups();renderVideos();});
 $("video-list").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const id=b.dataset.play;if(!id)return;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1";frame.title="YouTube video player";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;b.replaceWith(frame);});
-$("refresh-videos").addEventListener("click",loadVideos);
-$("random-video").addEventListener("click",()=>{const list=visibleVideos();if(!list.length){alert("먼저 공식 영상을 불러와 주세요.");return;}const v=list[Math.floor(Math.random()*list.length)],id=videoId(v);if(id)window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener");});
+$("refresh-videos").addEventListener("click",renderVideos);
+$("random-video").addEventListener("click",()=>{const list=videos.filter(v=>selected.has(v.group));if(!list.length){alert("공식 영상 보관함이 아직 준비되지 않았어요.");return;}const v=list[Math.floor(Math.random()*list.length)];window.open(v.link,"_blank","noopener");});
 renderGroups();renderChannels();loadVideos();
