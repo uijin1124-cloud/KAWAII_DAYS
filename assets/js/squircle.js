@@ -1,9 +1,9 @@
-/* Custom Bezier squircle corners for spacious hero panels only. */
+/* Responsive Bezier squircles with a separate shadow wrapper. */
 function getSquirclePath(width, height, radius, smoothing = 0.6) {
   const maxRadius = Math.min(width, height) / 2;
   const r = Math.min(radius, maxRadius);
-  // Midpoint between the original deeper curve and the softened adjustment.
-  const p = Math.min(r * (1 + smoothing * 0.675), maxRadius);
+  // A little deeper than the previous pass, while staying short of the first version.
+  const p = Math.min(r * (1 + smoothing * 0.83), maxRadius);
   const c = p * 0.44;
 
   return `M ${p},0 L ${width - p},0 ` +
@@ -16,6 +16,7 @@ function getSquirclePath(width, height, radius, smoothing = 0.6) {
 }
 
 const SELECTOR = [
+  '.calendar-wrap', '.details', '.anniversary-section', '.notes-panel',
   '.video-hero', '.daily-pick-section'
 ].join(',');
 
@@ -28,11 +29,10 @@ const resizeObserver = new ResizeObserver(entries => {
     const height = rect.height;
     if (!width || !height) continue;
 
-    const fallback = Math.min(45, Math.max(12, Math.min(width, height) * 0.13));
+    const fallback = Math.min(52, Math.max(14, Math.min(width, height) * 0.15));
     const radius = Number.parseFloat(el.dataset.radius) || fallback;
     const smoothing = Number.parseFloat(el.dataset.smoothing) || 0.6;
     const path = getSquirclePath(width, height, radius, smoothing);
-
     el.style.clipPath = `path('${path}')`;
     el.classList.add('squircle-card');
   }
@@ -41,6 +41,16 @@ const resizeObserver = new ResizeObserver(entries => {
 function observe(el) {
   if (observed.has(el)) return;
   observed.add(el);
+
+  // Keep the shadow outside the clipped shape so the silhouette stays soft.
+  if (!el.parentElement?.classList.contains('apple-shadow-wrapper')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'apple-shadow-wrapper';
+    wrapper.style.cssText = 'display:block;width:100%;min-width:0;min-height:0;';
+    el.parentNode.insertBefore(wrapper, el);
+    wrapper.appendChild(el);
+  }
+
   if (!el.dataset.smoothing) el.dataset.smoothing = '0.6';
   resizeObserver.observe(el);
 }
