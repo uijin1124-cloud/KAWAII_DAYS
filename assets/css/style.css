@@ -84,3 +84,12 @@ main{max-width:1120px;margin:auto;padding:24px 20px 28px}.intro{margin-bottom:18
 .debut-card .anniversary-dday{color:#9286c2}
 .anniversary-empty{font-size:10px;color:#bda9b1;margin:6px 0}
 @media(max-width:760px){.anniversary-list{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;padding-bottom:3px}.anniversary-section{padding:10px}.anniversary-card{padding:8px}}
+
+/* Member-color birthdays and paging controls */
+.anniversary-card.birthday-card{border-color:var(--member-color);background:linear-gradient(135deg,var(--member-tint),#fff 72%);border-left:4px solid var(--member-color)}
+.anniversary-card.birthday-card .anniversary-kind,.anniversary-card.birthday-card .anniversary-dday{color:var(--member-color)}
+.anniversary-nav{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:8px;min-height:25px}
+.anniversary-nav span{font-size:9px;color:#b99eaa;font-weight:800;min-width:28px;text-align:center}
+.anniversary-nav button{width:25px;height:25px;border:1px solid #efdde5;border-radius:50%;background:#fff;color:#bd7896;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.anniversary-nav button:hover:not(:disabled){background:#fff0f6;border-color:#eab4c9}
+.anniversary-nav button:disabled{opacity:.3;cursor:default}
