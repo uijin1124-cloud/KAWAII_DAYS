@@ -3,8 +3,8 @@ function getSquirclePath(width, height, radius, smoothing = 0.6) {
   const maxRadius = Math.min(width, height) / 2;
   const r = Math.min(radius, maxRadius);
   // A little deeper than the previous pass, while staying short of the first version.
-  const p = Math.min(r * (1 + smoothing * 0.65), maxRadius);
-  const c = p * 0.50;
+  const p = Math.min(r * (1 + smoothing * 0.74), maxRadius);
+  const c = p * 0.47;
 
   return `M ${p},0 L ${width - p},0 ` +
     `C ${width - p + c},0 ${width},${p - c} ${width},${p} ` +
