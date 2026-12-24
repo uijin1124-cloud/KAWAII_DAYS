@@ -289,14 +289,6 @@ body.member-theme-muted .daily-pick-section{border-color:var(--selected-member-b
  .video-toolbar .video-actions button{font-size:8px!important;padding:0 8px!important}
 }
 
-/* Apple-inspired continuous squircle corners; radii scaled by 1.5287. */
-@supports (corner-shape: superellipse(1.5)){
-  *,*::before,*::after{corner-shape:superellipse(1.5)}
-}
-.daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:46px}
-.video-hero,.daily-pick-section{border-radius:56px}
-.official-video-card{border-radius:40px}
-
 /* Figma Squircle path is applied by assets/js/squircle.js; these remain graceful fallbacks. */
 .video-hero,.daily-pick-section,.video-tools,.recommend-section,.channel-section{border-radius:30px!important;filter:drop-shadow(0 5px 11px #efdce744)}
 .daily-pick-feature,.official-video-card,.recommend-card,.channel-card{border-radius:20px!important}
