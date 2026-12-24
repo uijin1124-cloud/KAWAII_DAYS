@@ -441,13 +441,13 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
 
 /* Apple-inspired continuous squircle corners.
    Approximation: preserve the original radius r, then scale to 1.5287r. */
-@supports (corner-shape: superellipse(1.765)){
-  *,*::before,*::after{corner-shape:superellipse(1.765)}
+@supports (corner-shape: superellipse(1.5)){
+  *,*::before,*::after{corner-shape:superellipse(1.5)}
 }
 .calendar-wrap,.details,.anniversary-section,.anniversary-card,.notes-panel,
 .month,.calendar-controls .today-btn,.calendar-controls .date-jump-wrap,
-.event,.favorite-filter,.group,.ticket-status{border-radius:38px}
-.calendar-wrap,.details{border-radius:46px}
-.anniversary-section,.notes-panel{border-radius:34px}
-.anniversary-card,.event{border-radius:31px}
+.event,.favorite-filter,.group,.ticket-status{border-radius:46px}
+.calendar-wrap,.details{border-radius:56px}
+.anniversary-section,.notes-panel{border-radius:42px}
+.anniversary-card,.event{border-radius:38px}
 .month{border-radius:999px}
