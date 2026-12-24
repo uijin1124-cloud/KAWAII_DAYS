@@ -3,6 +3,10 @@ const groupIndex=g=>GROUPS.indexOf(g);
 const NOTE_KEY="kawaii-days-notes-v1";
 const FAVORITE_KEY="kawaii-days-favorites-v1";
 const BIRTHDAY_THEME_KEY="kawaii-days-birthday-theme-v1";
+const OSHI_THEME_KEY="kawaii-days-oshi-theme-v1";
+const OSHI_MEMBER_KEY="kawaii-days-oshi-member-v1";
+let oshiThemeEnabled=false,oshiMember="";
+try{oshiThemeEnabled=localStorage.getItem(OSHI_THEME_KEY)==="on";oshiMember=localStorage.getItem(OSHI_MEMBER_KEY)||"";}catch(e){}
 let birthdayThemeEnabled=true;try{birthdayThemeEnabled=localStorage.getItem(BIRTHDAY_THEME_KEY)!=="off";}catch(e){}
 let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(FAVORITE_KEY)||"[]"));}catch(e){favorites=new Set();}
 let favoritesOnly=false;
@@ -32,30 +36,56 @@ function nextAnniversary(item,now=new Date()){
 function applyBirthdayTheme(){
  const today=new Date();
  const todaysBirthdays=anniversaries.filter(a=>a.type==="birthday"&&a.month===today.getMonth()+1&&a.day===today.getDate()&&selected.has(a.group));
- const active= birthdayThemeEnabled && todaysBirthdays.length>0;
+ const birthdayActive=birthdayThemeEnabled&&todaysBirthdays.length>0;
+ const oshi=anniversaries.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
+ const oshiActive=!birthdayActive&&oshiThemeEnabled&&!!oshi;
+ const activeItem=birthdayActive?([...todaysBirthdays].sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0]):(oshiActive?oshi:null);
  const root=document.documentElement;
- const button=$("birthday-theme-toggle");
- if(active){
-  const chosenBirthday=todaysBirthdays.sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group)||a.name.localeCompare(b.name))[0];
-  const color=/^#[0-9a-f]{6}$/i.test(chosenBirthday.color||"")?chosenBirthday.color:"#ef9fbd";
-  root.style.setProperty("--birthday-theme-color",color);
-  root.style.setProperty("--birthday-theme-tint",color+"20");
-  document.body.classList.add("birthday-theme");
-  document.body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");
-  if(button)button.title="오늘 생일: "+todaysBirthdays.map(a=>a.name).join(", ");
- }else{
-  document.body.classList.remove("birthday-theme");
-  delete document.body.dataset.birthdayNames;
-  root.style.removeProperty("--birthday-theme-color");
-  root.style.removeProperty("--birthday-theme-tint");
-  if(button)button.title=todaysBirthdays.length?"오늘 생일 테마가 꺼져 있어요":"오늘은 선택한 그룹의 생일이 없어요";
+ const color=activeItem&&/^#[0-9a-f]{6}$/i.test(activeItem.color||"")?activeItem.color:"#ef9fbd";
+ if(activeItem){root.style.setProperty("--birthday-theme-color",color);root.style.setProperty("--birthday-theme-tint",color+"20");}
+ else{root.style.removeProperty("--birthday-theme-color");root.style.removeProperty("--birthday-theme-tint");}
+ document.body.classList.toggle("birthday-theme",birthdayActive);
+ document.body.classList.toggle("oshi-theme",oshiActive);
+ if(birthdayActive)document.body.dataset.birthdayNames=todaysBirthdays.map(a=>a.name).join(", ");
+ else delete document.body.dataset.birthdayNames;
+ const birthdayButton=$("birthday-theme-toggle");
+ if(birthdayButton){
+  birthdayButton.setAttribute("aria-pressed",String(birthdayThemeEnabled));
+  birthdayButton.classList.toggle("active",birthdayThemeEnabled);
+  birthdayButton.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";
+  birthdayButton.title=todaysBirthdays.length?(birthdayThemeEnabled?"오늘 생일: "+todaysBirthdays.map(a=>a.name).join(", "):"오늘 생일 테마가 꺼져 있어요"):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";
  }
- if(button){
-  button.setAttribute("aria-pressed",String(birthdayThemeEnabled));
-  button.classList.toggle("active",birthdayThemeEnabled);
-  button.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";
+ const oshiButton=$("oshi-theme-toggle");
+ if(oshiButton){
+  oshiButton.disabled=!oshi;
+  oshiButton.setAttribute("aria-pressed",String(oshiThemeEnabled));
+  oshiButton.classList.toggle("active",oshiThemeEnabled);
+  oshiButton.textContent=oshiThemeEnabled?"💗 오시 테마 ON":"💗 오시 테마 OFF";
+  oshiButton.title=oshi?oshi.group+" · "+oshi.name+" 테마":"먼저 대표 오시를 선택해 주세요";
  }
 }
+function initOshiTheme(){
+ const select=$("oshi-member-select"),button=$("oshi-theme-toggle");
+ if(!select||!button)return;
+ const members=anniversaries.filter(a=>a.type==="birthday");
+ select.innerHTML='<option value="">멤버 선택</option>'+GROUPS.map(group=>{
+  const opts=members.filter(a=>a.group===group).map(a=>'<option value="'+escapeHtml(a.group+"|"+a.name)+'">'+escapeHtml(a.name)+'</option>').join("");
+  return opts?'<optgroup label="'+escapeHtml(group)+'">'+opts+'</optgroup>':"";
+ }).join("");
+ if(members.some(a=>a.group+"|"+a.name===oshiMember))select.value=oshiMember;else oshiMember="";
+ select.addEventListener("change",()=>{
+  oshiMember=select.value;oshiThemeEnabled=!!oshiMember&&oshiThemeEnabled;
+  try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(e){}
+  applyBirthdayTheme();
+ });
+ button.addEventListener("click",()=>{
+  if(!oshiMember)return;
+  oshiThemeEnabled=!oshiThemeEnabled;
+  try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(e){}
+  applyBirthdayTheme();
+ });
+}
+
 function initBirthdayThemeToggle(){
  const button=$("birthday-theme-toggle");if(!button)return;
  button.addEventListener("click",()=>{
@@ -126,4 +156,4 @@ $("clear-note").addEventListener("click",()=>{$("day-note").value="";saveNote();
 $("prev").onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCalendar();};$("next").onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCalendar();};
 $("today").onclick=()=>{chosen=new Date();cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();$("date-jump").value=iso(chosen);};
 $("date-jump").addEventListener("change",e=>{if(!e.target.value)return;chosen=new Date(e.target.value+"T12:00:00");cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();});
-async function init(){renderGroups();initBirthdayThemeToggle();try{const r=await fetch("data/events.json",{cache:"no-store"});all=await r.json();}catch(e){all=[];}try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaries=await r.json();}catch(e){anniversaries=[];}applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();$("date-jump").value=iso(chosen);}init();
+async function init(){renderGroups();initBirthdayThemeToggle();try{const r=await fetch("data/events.json",{cache:"no-store"});all=await r.json();}catch(e){all=[];}try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaries=await r.json();}catch(e){anniversaries=[];}initOshiTheme();applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();$("date-jump").value=iso(chosen);}init();
