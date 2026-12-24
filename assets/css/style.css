@@ -212,3 +212,31 @@ body.birthday-theme .notes-panel,body.oshi-theme .notes-panel{
   background:color-mix(in srgb,var(--birthday-theme-color) 5%,#fff)!important;
   border-color:color-mix(in srgb,var(--birthday-theme-color) 22%,#fff)!important;
 }
+
+
+/* Final Oshi-theme polish */
+body.oshi-theme .weekdays span,
+body.birthday-theme .weekdays span{border-right:1px solid color-mix(in srgb,var(--birthday-theme-color) 32%,#c9c9c9)!important}
+body.oshi-theme .weekdays span+span,
+body.birthday-theme .weekdays span+span{border-left:0!important}
+body.oshi-theme .weekdays span:last-child,
+body.birthday-theme .weekdays span:last-child{border-right:0!important}
+body.oshi-theme .day,
+body.birthday-theme .day{border-right:1px solid color-mix(in srgb,var(--birthday-theme-color) 22%,#c8c8c8)!important;border-bottom:1px solid color-mix(in srgb,var(--birthday-theme-color) 22%,#c8c8c8)!important}
+body.oshi-theme .details,
+body.birthday-theme .details{border:1px solid color-mix(in srgb,var(--birthday-theme-color) 42%,#fff)!important;box-shadow:0 6px 22px color-mix(in srgb,var(--birthday-theme-color) 14%,transparent)!important}
+body.oshi-theme .details-head,
+body.birthday-theme .details-head{border-bottom:1px dashed color-mix(in srgb,var(--birthday-theme-color) 38%,#fff)!important}
+body.oshi-theme .events .event,
+body.birthday-theme .events .event{border-color:color-mix(in srgb,var(--birthday-theme-color) 24%,#eee)!important;border-left:3px solid var(--birthday-theme-color)!important}
+body.oshi-theme .notes-panel,
+body.birthday-theme .notes-panel{background:color-mix(in srgb,var(--birthday-theme-color) 9%,#fff)!important;border-color:color-mix(in srgb,var(--birthday-theme-color) 36%,#fff)!important}
+body.oshi-theme .notes-panel textarea,
+body.birthday-theme .notes-panel textarea{background:color-mix(in srgb,var(--birthday-theme-color) 4%,#fff)!important;border-color:color-mix(in srgb,var(--birthday-theme-color) 24%,#fff)!important}
+body.oshi-theme .oshi-select-wrap,
+body.birthday-theme .oshi-select-wrap{background:color-mix(in srgb,var(--birthday-theme-color) 15%,#fff)!important;border-color:color-mix(in srgb,var(--birthday-theme-color) 55%,#fff)!important;color:color-mix(in srgb,var(--birthday-theme-color) 82%,#51434a)!important}
+body.oshi-theme .oshi-select-wrap select,
+body.birthday-theme .oshi-select-wrap select{color:color-mix(in srgb,var(--birthday-theme-color) 85%,#51434a)!important}
+.favorite-button{font-size:0!important}
+.favorite-button:before{content:'☆';font-size:19px;line-height:1}
+.favorite-button.active:before{content:'★';color:#e3a83e}
