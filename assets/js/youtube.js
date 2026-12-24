@@ -506,6 +506,54 @@ const VIDEOS=[
 ];
 let selected=new Set(GROUPS.map(g=>g.name)),displayed=[];
 const $=id=>document.getElementById(id);
+/* Share calendar Oshi / birthday theme preferences through the same localStorage keys. */
+const BIRTHDAY_THEME_KEY="kawaii-days-birthday-theme-v1";
+const OSHI_THEME_KEY="kawaii-days-oshi-theme-v1";
+const OSHI_MEMBER_KEY="kawaii-days-oshi-member-v1";
+let birthdayThemeEnabled=true,oshiThemeEnabled=false,oshiMember="",anniversaryData=[];
+try{birthdayThemeEnabled=localStorage.getItem(BIRTHDAY_THEME_KEY)!=="off";oshiThemeEnabled=localStorage.getItem(OSHI_THEME_KEY)==="on";oshiMember=localStorage.getItem(OSHI_MEMBER_KEY)||"";}catch(e){}
+if(oshiThemeEnabled&&birthdayThemeEnabled)birthdayThemeEnabled=false;
+const escapeThemeText=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function applySharedTheme(){
+ const now=new Date();
+ const todays=anniversaryData.filter(a=>a.type==="birthday"&&a.month===now.getMonth()+1&&a.day===now.getDate());
+ const birthdayActive=birthdayThemeEnabled&&todays.length>0;
+ const oshi=anniversaryData.find(a=>a.type==="birthday"&&a.group+"|"+a.name===oshiMember);
+ const oshiActive=!birthdayActive&&oshiThemeEnabled&&!!oshi;
+ const active=birthdayActive?(todays[0]):(oshiActive?oshi:null);
+ const root=document.documentElement;
+ if(active&&/^#[0-9a-f]{6}$/i.test(active.color||"")){
+  root.style.setProperty("--birthday-theme-color",active.color);
+  root.style.setProperty("--birthday-theme-tint",active.color+"20");
+ }else{
+  root.style.removeProperty("--birthday-theme-color");
+  root.style.removeProperty("--birthday-theme-tint");
+ }
+ document.body.classList.toggle("birthday-theme",birthdayActive);
+ document.body.classList.toggle("oshi-theme",oshiActive);
+ document.body.classList.remove("member-theme-muted");
+ const ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle"),sel=$("oshi-member-select");
+ if(ob){ob.disabled=!oshi;ob.setAttribute("aria-pressed",String(oshiThemeEnabled));ob.classList.toggle("active",oshiThemeEnabled);ob.textContent=oshiThemeEnabled?"💗 오시 테마 ON":"💗 오시 테마 OFF";ob.title=oshi?oshi.group+" · "+oshi.name+" 테마":"먼저 대표 오시를 선택해 주세요";}
+ if(bb){bb.setAttribute("aria-pressed",String(birthdayThemeEnabled));bb.classList.toggle("active",birthdayActive);bb.textContent=birthdayThemeEnabled?"🎂 생일 테마 ON":"🎂 생일 테마 OFF";bb.title=todays.length?"오늘 생일: "+todays.map(a=>a.name).join(", "):"생일 당일 멤버 상징색으로 사이트 테마를 바꿔요";}
+ if(sel&&sel.value!==oshiMember)sel.value=oshiMember;
+}
+async function initSharedTheme(){
+ const sel=$("oshi-member-select"),ob=$("oshi-theme-toggle"),bb=$("birthday-theme-toggle");
+ if(!sel||!ob||!bb)return;
+ try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaryData=await r.json();}catch(e){anniversaryData=[];}
+ const members=anniversaryData.filter(a=>a.type==="birthday");
+ sel.innerHTML='<option value="">멤버 선택</option>'+GROUPS.map(group=>{
+  const opts=members.filter(a=>a.group===group).map(a=>'<option value="'+escapeThemeText(a.group+"|"+a.name)+'">'+escapeThemeText(a.name)+'</option>').join("");
+  return opts?'<optgroup label="'+escapeThemeText(group)+'">'+opts+'</optgroup>':"";
+ }).join("");
+ if(!members.some(a=>a.group+"|"+a.name===oshiMember))oshiMember="";
+ sel.value=oshiMember;
+ sel.addEventListener("change",()=>{oshiMember=sel.value;try{localStorage.setItem(OSHI_MEMBER_KEY,oshiMember);}catch(e){}applySharedTheme();});
+ ob.addEventListener("click",()=>{if(!oshiMember)return;oshiThemeEnabled=!oshiThemeEnabled;if(oshiThemeEnabled){birthdayThemeEnabled=false;try{localStorage.setItem(BIRTHDAY_THEME_KEY,"off");}catch(e){}}try{localStorage.setItem(OSHI_THEME_KEY,oshiThemeEnabled?"on":"off");}catch(e){}applySharedTheme();});
+ bb.addEventListener("click",()=>{birthdayThemeEnabled=!birthdayThemeEnabled;if(birthdayThemeEnabled){oshiThemeEnabled=false;try{localStorage.setItem(OSHI_THEME_KEY,"off");}catch(e){}}try{localStorage.setItem(BIRTHDAY_THEME_KEY,birthdayThemeEnabled?"on":"off");}catch(e){}applySharedTheme();});
+ applySharedTheme();
+}
+
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function renderGroups(){$("video-groups").innerHTML=GROUPS.map(g=>'<button class="video-group '+(selected.has(g.name)?"active":"")+'" data-group="'+g.name+'" style="--group-color:'+g.color+';--group-tint:'+g.tint+'">'+g.name+'</button>').join("");}
@@ -520,4 +568,4 @@ $("video-groups").addEventListener("click",e=>{const b=e.target.closest("[data-g
 $("video-list").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const id=b.dataset.play;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";frame.title="Official music video";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;b.replaceWith(frame);});
 $("refresh-videos").addEventListener("click",renderVideos);
 $("random-video").addEventListener("click",()=>{const list=VIDEOS.filter(v=>selected.has(v.group));if(!list.length){alert("그룹을 하나 이상 선택해 주세요.");return;}const v=list[Math.floor(Math.random()*list.length)];window.open(v.link,"_blank","noopener");});
-renderGroups();renderChannels();renderVideos();
+renderGroups();renderChannels();renderVideos();initSharedTheme();
