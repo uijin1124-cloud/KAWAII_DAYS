@@ -1,3 +1,4 @@
+(()=>{
 const GROUPS=[
  {name:"FRUITS ZIPPER",url:"https://www.youtube.com/@fruitszipper3040",color:"#f5afc8",tint:"#fce8f0"},
  {name:"CANDY TUNE",url:"https://www.youtube.com/@candy_tune",color:"#f5c56b",tint:"#fff4d9"},
@@ -606,3 +607,5 @@ $("video-list").addEventListener("click",e=>{const b=e.target.closest("[data-pla
 $("refresh-videos").addEventListener("click",renderVideos);
 $("random-video").addEventListener("click",()=>{const list=VIDEOS.filter(v=>selected.has(v.group));if(!list.length){alert("그룹을 하나 이상 선택해 주세요.");return;}const v=list[Math.floor(Math.random()*list.length)];window.open(v.link,"_blank","noopener");});
 anniversaryData=OSHI_MEMBERS;renderGroups();renderChannels();renderVideos();renderDailyPick();initSharedTheme();
+
+})();
