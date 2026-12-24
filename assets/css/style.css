@@ -581,3 +581,39 @@ body *{
   font-family:'Nunito','Noto Sans KR',sans-serif!important;
 }
 /* YouTube video titles also use the site's selected typography. */
+
+
+/* Mobile layout: let the schedule and memo panels fit their content naturally. */
+@media(max-width:760px){
+  #calendar-view .calendar-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:14px!important;
+  }
+  #calendar-view .details{
+    display:block!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    padding:12px!important;
+  }
+  #calendar-view .events-panel{
+    display:block!important;
+    flex:none!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #calendar-view .events{padding-top:10px}
+  #calendar-view .notes-panel{
+    display:block!important;
+    flex:none!important;
+    height:auto!important;
+    min-height:0!important;
+    margin-top:12px!important;
+  }
+  #calendar-view .notes-panel textarea{min-height:90px!important}
+}
