@@ -166,8 +166,8 @@ function renderEvents(){
   const sources=e.sources||[{group:(e.groups||[])[0],url:e.url,title:e.title}],fav=favorites.has(eventKey(e));
   const official=sources.map(s=>'<a class="event-group-link official-link" href="'+escapeHtml(s.url||e.url||"#")+'" target="_blank" rel="noopener">'+escapeHtml(s.group||"공식")+' 공식 사이트 ↗</a>').join("");
   const tickets=(e.ticketLinks||[]).map(t=>'<span class="ticket-entry">'+(t.status?'<span class="ticket-status '+(t.status==="예매 가능"?"available":t.status==="매진"?"soldout":t.status==="예매 예정"?"upcoming":"unknown")+'">'+escapeHtml(t.status)+'</span>':'')+'<a class="event-group-link ticket-link" href="'+escapeHtml(t.url)+'" target="_blank" rel="noopener">티켓 예매 · '+escapeHtml(t.label||"바로가기")+' ↗</a></span>').join("");
-  return '<article class="event"><button class="favorite-button'+(fav?' active':'')+'" data-favorite="'+escapeHtml(eventKey(e))+'" type="button" aria-label="'+(fav?'즐겨찾기 해제':'오시 일정으로 등록')+'">'+(fav?'♥':'♡')+'</button><div class="event-main"><div class="event-title">'+escapeHtml(e.title)+'</div><div class="event-meta">'+escapeHtml(e.category)+'</div><div class="event-links">'+official+tickets+'</div></div></article>';
- }).join(""):'<p class="empty">'+(favoritesOnly?'오시로 등록한 일정이 없어요. 일정 옆 ♡를 눌러 등록해 보세요.':'등록된 일정이 없어요.')+'</p>';
+  return '<article class="event"><button class="favorite-button'+(fav?' active':'')+'" data-favorite="'+escapeHtml(eventKey(e))+'" type="button" aria-label="'+(fav?'즐겨찾기 해제':'즐겨찾기 등록')+'">'+(fav?'★':'☆')+'</button><div class="event-main"><div class="event-title">'+escapeHtml(e.title)+'</div><div class="event-meta">'+escapeHtml(e.category)+'</div><div class="event-links">'+official+tickets+'</div></div></article>';
+ }).join(""):'<p class="empty">'+(favoritesOnly?'즐겨찾기한 일정이 없어요. 일정 옆 ☆를 눌러 등록해 보세요.':'등록된 일정이 없어요.')+'</p>';
  renderNote();
 }
 $("events").addEventListener("click",e=>{const b=e.target.closest("[data-favorite]");if(!b)return;const key=b.dataset.favorite;favorites.has(key)?favorites.delete(key):favorites.add(key);saveFavorites();renderCalendar();renderEvents();});
