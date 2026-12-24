@@ -515,3 +515,13 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
   .notes-panel{flex:0 0 auto;margin-top:16px;padding:14px}
   .notes-panel textarea{min-height:108px}
 }
+
+
+/* Keep the calendar at its natural six-week height when the event list grows. */
+@media(min-width:761px){
+  .calendar-layout{align-items:start!important}
+  .calendar-wrap{align-self:start!important;height:max-content!important}
+  .details{align-self:stretch;min-height:0!important;height:auto}
+  .events-panel{flex:0 0 auto;min-height:150px;max-height:none;overflow:visible}
+  .notes-panel{margin-top:16px}
+}
