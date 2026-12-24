@@ -1,31 +1,43 @@
 const GROUPS=[
- {name:"FRUITS ZIPPER",url:"https://www.youtube.com/@fruitszipper3040",color:"#f5afc8",tint:"#fce8f0",search:"FRUITS ZIPPER"},
- {name:"CANDY TUNE",url:"https://www.youtube.com/@candy_tune",color:"#f5c56b",tint:"#fff4d9",search:"CANDY TUNE"},
- {name:"SWEET STEADY",url:"https://www.youtube.com/@sweet_steady",color:"#a9dccb",tint:"#e5f5ef",search:"SWEET STEADY"},
- {name:"CUTIE STREET",url:"https://www.youtube.com/@cutie_street",color:"#b8c7f2",tint:"#e9edfc",search:"CUTIE STREET"},
- {name:"MORE STAR",url:"https://www.youtube.com/@more_star1212",color:"#d6b8ea",tint:"#f2e8f8",search:"MORE STAR"}
+ {name:"FRUITS ZIPPER",url:"https://www.youtube.com/@fruitszipper3040",id:"UCQG8tNnV4hKetLhMb4MopHQ",color:"#f5afc8",tint:"#fce8f0"},
+ {name:"CANDY TUNE",url:"https://www.youtube.com/@candy_tune",id:"UCU0PgOXf0lxzVxN2TLzMJkw",color:"#f5c56b",tint:"#fff4d9"},
+ {name:"SWEET STEADY",url:"https://www.youtube.com/@SWEET_STEADY",id:"UC5s_kUbxX3P1q6lmDgygD-w",color:"#a9dccb",tint:"#e5f5ef"},
+ {name:"CUTIE STREET",url:"https://www.youtube.com/@cutie_street",id:"UCEz-AFAg3EUKsxraad1puQA",color:"#b8c7f2",tint:"#e9edfc"},
+ {name:"MORE STAR",url:"https://www.youtube.com/@MORE_STAR1212",id:"UCBkLxz038AbxBA8CMw6o9oA",color:"#d6b8ea",tint:"#f2e8f8"}
 ];
-const TYPES=[{id:"mv",label:"뮤직비디오",query:"MV"},{id:"live",label:"라이브",query:"LIVE"},{id:"dance",label:"댄스 영상",query:"Choreography"},{id:"shorts",label:"쇼츠",query:"Shorts"},{id:"variety",label:"비하인드·예능",query:"Behind the scenes"}];
-let selected=new Set(GROUPS.map(g=>g.name)),type="mv";
+const TYPES=[{id:"all",label:"전체"},{id:"mv",label:"뮤직비디오"},{id:"live",label:"라이브"},{id:"dance",label:"댄스"},{id:"shorts",label:"쇼츠"},{id:"behind",label:"비하인드"}];
+let selected=new Set(GROUPS.map(g=>g.name)),type="all",videos=[],loading=false;
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderGroups(){$("video-groups").innerHTML=GROUPS.map(g=>'<button class="video-group '+(selected.has(g.name)?"active":"")+'" data-group="'+g.name+'" style="--group-color:'+g.color+';--group-tint:'+g.tint+'">'+g.name+'</button>').join("");}
 function renderTypes(){$("video-types").innerHTML=TYPES.map(t=>'<button class="video-type '+(type===t.id?"active":"")+'" data-type="'+t.id+'">'+t.label+'</button>').join("");}
-function searchUrl(group,kind){return "https://www.youtube.com/results?search_query="+encodeURIComponent(group+" "+kind+" official");}
-function openSearch(){const groups=GROUPS.filter(g=>selected.has(g.name));if(!groups.length){alert("그룹을 하나 이상 선택해 주세요.");return;}window.open(searchUrl(groups.map(g=>g.search).join(" "),TYPES.find(t=>t.id===type).query),"_blank","noopener");}
-function renderRecommendations(){
- const picks=[
-  {group:"FRUITS ZIPPER",type:"MV PICK",title:"秘密のアティチュード",desc:"FRUITS ZIPPER의 상큼한 뮤직비디오"},
-  {group:"CANDY TUNE",type:"MV PICK",title:"総意♡So Free",desc:"CANDY TUNE 공식 뮤직비디오"},
-  {group:"SWEET STEADY",type:"LIVE & MV",title:"ちょーだいHAPPY！",desc:"노래와 퍼포먼스를 함께 즐겨봐요"},
-  {group:"CUTIE STREET",type:"MV PICK",title:"PARTY TIME",desc:"CUTIE STREET의 에너지 넘치는 무대"},
-  {group:"MORE STAR",type:"NEW MUSIC",title:"ひゃくまんぱーせんと！",desc:"MORE STAR의 최신 뮤직비디오"},
-  {group:"KAWAII LAB.",type:"SPECIAL",title:"KAWAII LAB. SESSION",desc:"그룹을 넘나드는 합동 무대"}
- ];
- $("recommendations").innerHTML=picks.filter(p=>p.group==="KAWAII LAB."||selected.has(p.group)).map(p=>{const group=GROUPS.find(g=>g.name===p.group);const color=group?group.color:"#d6b8ea";const tint=group?group.tint:"#f5effb";return '<a class="recommend-card" href="'+searchUrl(p.group==="KAWAII LAB."?"KAWAII LAB.":p.group,p.title)+'" target="_blank" rel="noopener" style="--card-color:'+color+';--card-tint:'+tint+'"><span class="recommend-tag">'+p.type+'</span><strong>'+p.title+'</strong><span>'+p.group+' · '+p.desc+'</span></a>';}).join("");
+function videoId(v){const s=String(v.link||v.guid||"");return s.match(/[?&]v=([^&]+)/)?.[1]||s.match(/youtu\.be\/([^?&]+)/)?.[1]||String(v.guid||"").match(/yt:video:([^\s]+)/)?.[1]||"";}
+function classify(v){const s=(v.title+" "+v.description).toLowerCase();if(/shorts|ショート|#shorts/.test(s))return"shorts";if(/dance practice|dance video|choreography|ダンスプラクティス|ダンス動画/.test(s))return"dance";if(/live|ライブ|live映像|初披露/.test(s))return"live";if(/behind|making|メイキング|裏側|密着|ビハインド/.test(s))return"behind";if(/\bmv\b|music video|ミュージックビデオ|〖mv〗|【mv】/.test(s))return"mv";return"other";}
+function formatDate(s){const d=new Date(s);return Number.isNaN(d.getTime())?"":d.toLocaleDateString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit"});}
+function visibleVideos(){return videos.filter(v=>selected.has(v.group)&&(type==="all"||classify(v)===type));}
+function renderVideos(){
+ const list=visibleVideos().sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate));
+ $("feed-status").textContent=loading?"최신 영상 확인 중…":list.length+"개 표시 · 공식 채널 출처";
+ if(!list.length){$("video-list").innerHTML='<div class="video-empty">표시할 공식 영상이 없어요.<br><span>다른 그룹이나 영상 종류를 선택해 보세요.</span></div>';return;}
+ $("video-list").innerHTML=list.map(v=>{const id=videoId(v);const thumb=v.thumbnail||"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";const group=GROUPS.find(g=>g.name===v.group);return '<article class="official-video-card" style="--card-color:'+group.color+';--card-tint:'+group.tint+'"><button class="video-thumb" data-play="'+esc(id)+'" aria-label="영상 재생: '+esc(v.title)+'"><img src="'+esc(thumb)+'" alt="" loading="lazy"><span class="play-mark">▶</span></button><div class="official-video-info"><span class="video-source">'+esc(v.group)+' · 공식</span><strong>'+esc(v.title)+'</strong><span class="video-date">'+formatDate(v.pubDate)+'</span><a href="'+esc(v.link)+'" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></div></article>';}).join("");
+}
+async function loadVideos(){
+ if(loading)return;loading=true;$("feed-status").textContent="공식 채널에서 영상 불러오는 중…";
+ const results=await Promise.all(GROUPS.map(async g=>{
+  const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+g.id;
+  const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
+  try{const res=await fetch(endpoint,{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);const data=await res.json();if(data.status!=="ok")throw new Error(data.message||"RSS error");return (data.items||[]).map(v=>({...v,group:g.name}));}
+  catch(e){return {group:g.name,error:String(e)};}
+ }));
+ videos=results.flatMap(x=>Array.isArray(x)?x:[]);
+ const failed=results.filter(x=>!Array.isArray(x));
+ loading=false;renderVideos();
+ if(failed.length){$("feed-status").textContent=videos.length+"개 표시 · 일부 채널 불러오기 실패";console.warn("Official feed errors",failed);}
 }
 function renderChannels(){$("channels").innerHTML=GROUPS.map(g=>'<a class="channel-card" href="'+g.url+'" target="_blank" rel="noopener" style="--card-color:'+g.color+';--card-tint:'+g.tint+'"><span><strong>'+g.name+'</strong><br><span>공식 유튜브 채널</span></span><span class="channel-arrow">↗</span></a>').join("");}
-$("video-groups").addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(!b)return;const n=b.dataset.group;selected.has(n)?selected.delete(n):selected.add(n);renderGroups();renderRecommendations();});
-$("video-types").addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(!b)return;type=b.dataset.type;renderTypes();});
-$("search-videos").addEventListener("click",openSearch);
-$("random-video").addEventListener("click",()=>{const available=GROUPS.filter(g=>selected.has(g.name));if(!available.length){alert("그룹을 하나 이상 선택해 주세요.");return;}const group=available[Math.floor(Math.random()*available.length)];const kind=TYPES[Math.floor(Math.random()*TYPES.length)];window.open(searchUrl(group.search,kind.query),"_blank","noopener");});
-renderGroups();renderTypes();renderRecommendations();renderChannels();
+$("video-groups").addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(!b)return;const n=b.dataset.group;selected.has(n)?selected.delete(n):selected.add(n);renderGroups();renderVideos();});
+$("video-types").addEventListener("click",e=>{const b=e.target.closest("[data-type]");if(!b)return;type=b.dataset.type;renderTypes();renderVideos();});
+$("video-list").addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const id=b.dataset.play;if(!id)return;const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1";frame.title="YouTube video player";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;b.replaceWith(frame);});
+$("refresh-videos").addEventListener("click",loadVideos);
+$("random-video").addEventListener("click",()=>{const list=visibleVideos();if(!list.length){alert("먼저 공식 영상을 불러오거나 다른 필터를 선택해 주세요.");return;}const v=list[Math.floor(Math.random()*list.length)];const id=videoId(v);if(id)window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener");});
+renderGroups();renderTypes();renderChannels();loadVideos();
