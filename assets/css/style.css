@@ -463,3 +463,14 @@ body.birthday-theme .page-nav a.current,body.oshi-theme .page-nav a.current{box-
   will-change:clip-path;
 }
 .calendar-wrap.squircle-card{padding:7px;}
+
+
+/* Calendar surfaces keep their full content; round only the outer frame. */
+.calendar-wrap,
+.details,
+.notes-panel{
+  clip-path:none!important;
+  border-radius:22px!important;
+}
+.calendar-wrap{padding:0!important;overflow:hidden!important;}
+.details{overflow-y:auto;}
