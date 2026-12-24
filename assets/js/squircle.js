@@ -2,7 +2,8 @@
 function getSquirclePath(width, height, radius, smoothing = 0.6) {
   const maxRadius = Math.min(width, height) / 2;
   const r = Math.min(radius, maxRadius);
-  const p = Math.min(r * (1 + smoothing * 0.35), maxRadius);
+  // Midpoint between the original deeper curve and the softened adjustment.
+  const p = Math.min(r * (1 + smoothing * 0.675), maxRadius);
   const c = p * 0.44;
 
   return `M ${p},0 L ${width - p},0 ` +
@@ -27,7 +28,7 @@ const resizeObserver = new ResizeObserver(entries => {
     const height = rect.height;
     if (!width || !height) continue;
 
-    const fallback = Math.min(34, Math.max(12, Math.min(width, height) * 0.10));
+    const fallback = Math.min(45, Math.max(12, Math.min(width, height) * 0.13));
     const radius = Number.parseFloat(el.dataset.radius) || fallback;
     const smoothing = Number.parseFloat(el.dataset.smoothing) || 0.6;
     const path = getSquirclePath(width, height, radius, smoothing);
