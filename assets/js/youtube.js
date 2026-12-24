@@ -351,125 +351,6 @@ const VIDEOS=[
     "link": "https://www.youtube.com/watch?v=fWsREw1tgg0"
   },
   {
-    "id": "eAFzQwArpFM",
-    "group": "CUTIE STREET",
-    "title": "ご褒美しよっ！",
-    "thumbnail": "https://i.ytimg.com/vi/eAFzQwArpFM/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=eAFzQwArpFM"
-  },
-  {
-    "id": "xF8hmrm6DaA",
-    "group": "CUTIE STREET",
-    "title": "Error404♡",
-    "thumbnail": "https://i.ytimg.com/vi/xF8hmrm6DaA/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=xF8hmrm6DaA"
-  },
-  {
-    "id": "VQmdUnlNnds",
-    "group": "CUTIE STREET",
-    "title": "ぷりきゅきゅ（한국어 Ver.）",
-    "thumbnail": "https://i.ytimg.com/vi/VQmdUnlNnds/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=VQmdUnlNnds"
-  },
-  {
-    "id": "sB1Mr-eXR3c",
-    "group": "CUTIE STREET",
-    "title": "キュートなキューたい",
-    "thumbnail": "https://i.ytimg.com/vi/sB1Mr-eXR3c/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=sB1Mr-eXR3c"
-  },
-  {
-    "id": "_LbnAnoHOFQ",
-    "group": "CUTIE STREET",
-    "title": "かわいいだけじゃだめですか？（한국어 Ver.）",
-    "thumbnail": "https://i.ytimg.com/vi/_LbnAnoHOFQ/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=_LbnAnoHOFQ"
-  },
-  {
-    "id": "6PdFLmbZAjs",
-    "group": "CUTIE STREET",
-    "title": "Crush on you",
-    "thumbnail": "https://i.ytimg.com/vi/6PdFLmbZAjs/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=6PdFLmbZAjs"
-  },
-  {
-    "id": "gf6ycMwbBSs",
-    "group": "CUTIE STREET",
-    "title": "I Amai Me Mind",
-    "thumbnail": "https://i.ytimg.com/vi/gf6ycMwbBSs/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=gf6ycMwbBSs"
-  },
-  {
-    "id": "a-F6kP71dk0",
-    "group": "CUTIE STREET",
-    "title": "ナイスだね",
-    "thumbnail": "https://i.ytimg.com/vi/a-F6kP71dk0/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=a-F6kP71dk0"
-  },
-  {
-    "id": "xwAQL_BSfxo",
-    "group": "CUTIE STREET",
-    "title": "でぃすこみゅーたんと！",
-    "thumbnail": "https://i.ytimg.com/vi/xwAQL_BSfxo/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=xwAQL_BSfxo"
-  },
-  {
-    "id": "65u0ucGOkiI",
-    "group": "CUTIE STREET",
-    "title": "ゆめみるプリマドンナ",
-    "thumbnail": "https://i.ytimg.com/vi/65u0ucGOkiI/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=65u0ucGOkiI"
-  },
-  {
-    "id": "4mPtFbzszCk",
-    "group": "CUTIE STREET",
-    "title": "ぷりきゅきゅ",
-    "thumbnail": "https://i.ytimg.com/vi/4mPtFbzszCk/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=4mPtFbzszCk"
-  },
-  {
-    "id": "nB2qTzs2HTk",
-    "group": "CUTIE STREET",
-    "title": "かわいいさがしてくれますか？",
-    "thumbnail": "https://i.ytimg.com/vi/nB2qTzs2HTk/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=nB2qTzs2HTk"
-  },
-  {
-    "id": "_gfwU-heIkA",
-    "group": "CUTIE STREET",
-    "title": "ちきゅーめいくあっぷ計画",
-    "thumbnail": "https://i.ytimg.com/vi/_gfwU-heIkA/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=_gfwU-heIkA"
-  },
-  {
-    "id": "0DkagMiDNf0",
-    "group": "CUTIE STREET",
-    "title": "キューにストップできません！",
-    "thumbnail": "https://i.ytimg.com/vi/0DkagMiDNf0/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=0DkagMiDNf0"
-  },
-  {
-    "id": "AtDErGSpfYQ",
-    "group": "CUTIE STREET",
-    "title": "ラブトレ",
-    "thumbnail": "https://i.ytimg.com/vi/AtDErGSpfYQ/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=AtDErGSpfYQ"
-  },
-  {
-    "id": "jZqTz1G8G04",
-    "group": "CUTIE STREET",
-    "title": "かわいいだけじゃだめですか？",
-    "thumbnail": "https://i.ytimg.com/vi/jZqTz1G8G04/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=jZqTz1G8G04"
-  },
-  {
-    "id": "4P1atWgZfAg",
-    "group": "CUTIE STREET",
-    "title": "ひたむきシンデレラ！",
-    "thumbnail": "https://i.ytimg.com/vi/4P1atWgZfAg/hqdefault.jpg",
-    "link": "https://www.youtube.com/watch?v=4P1atWgZfAg"
-  },
-  {
     "id": "XwVtZ4xywkc",
     "group": "MORE STAR",
     "title": "もっと、キラッと",
@@ -503,6 +384,132 @@ const VIDEOS=[
     "title": "ANKI WITH ME",
     "thumbnail": "https://i.ytimg.com/vi/41Z8NRBW5Ys/hqdefault.jpg",
     "link": "https://www.youtube.com/watch?v=41Z8NRBW5Ys"
+  },
+  {
+    "id": "jZqTz1G8G04",
+    "group": "CUTIE STREET",
+    "title": "かわいいだけじゃだめですか？",
+    "thumbnail": "https://i.ytimg.com/vi/jZqTz1G8G04/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=jZqTz1G8G04"
+  },
+  {
+    "id": "AtDErGSpfYQ",
+    "group": "CUTIE STREET",
+    "title": "ひたむきシンデレラ！",
+    "thumbnail": "https://i.ytimg.com/vi/AtDErGSpfYQ/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=AtDErGSpfYQ"
+  },
+  {
+    "id": "0DkagMiDNf0",
+    "group": "CUTIE STREET",
+    "title": "ラブトレ",
+    "thumbnail": "https://i.ytimg.com/vi/0DkagMiDNf0/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=0DkagMiDNf0"
+  },
+  {
+    "id": "nB2qTzs2HTk",
+    "group": "CUTIE STREET",
+    "title": "ちきゅーめいくあっぷ計画",
+    "thumbnail": "https://i.ytimg.com/vi/nB2qTzs2HTk/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=nB2qTzs2HTk"
+  },
+  {
+    "id": "_gfwU-heIkA",
+    "group": "CUTIE STREET",
+    "title": "キューにストップできません！",
+    "thumbnail": "https://i.ytimg.com/vi/_gfwU-heIkA/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=_gfwU-heIkA"
+  },
+  {
+    "id": "4mPtFbzszCk",
+    "group": "CUTIE STREET",
+    "title": "かわいいさがしてくれますか？",
+    "thumbnail": "https://i.ytimg.com/vi/4mPtFbzszCk/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=4mPtFbzszCk"
+  },
+  {
+    "id": "65u0ucGOkiI",
+    "group": "CUTIE STREET",
+    "title": "ぷりきゅきゅ",
+    "thumbnail": "https://i.ytimg.com/vi/65u0ucGOkiI/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=65u0ucGOkiI"
+  },
+  {
+    "id": "xwAQL_BSfxo",
+    "group": "CUTIE STREET",
+    "title": "ゆめみるプリマドンナ",
+    "thumbnail": "https://i.ytimg.com/vi/xwAQL_BSfxo/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=xwAQL_BSfxo"
+  },
+  {
+    "id": "gf6ycMwbBSs",
+    "group": "CUTIE STREET",
+    "title": "ナイスだね",
+    "thumbnail": "https://i.ytimg.com/vi/gf6ycMwbBSs/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=gf6ycMwbBSs"
+  },
+  {
+    "id": "6PdFLmbZAjs",
+    "group": "CUTIE STREET",
+    "title": "I Amai Me Mind",
+    "thumbnail": "https://i.ytimg.com/vi/6PdFLmbZAjs/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=6PdFLmbZAjs"
+  },
+  {
+    "id": "_LbnAnoHOFQ",
+    "group": "CUTIE STREET",
+    "title": "Crush on you",
+    "thumbnail": "https://i.ytimg.com/vi/_LbnAnoHOFQ/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=_LbnAnoHOFQ"
+  },
+  {
+    "id": "sB1Mr-eXR3c",
+    "group": "CUTIE STREET",
+    "title": "かわいいだけじゃだめですか？ Korean ver.",
+    "thumbnail": "https://i.ytimg.com/vi/sB1Mr-eXR3c/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=sB1Mr-eXR3c"
+  },
+  {
+    "id": "xF8hmrm6DaA",
+    "group": "CUTIE STREET",
+    "title": "ぷりきゅきゅ Korean ver.",
+    "thumbnail": "https://i.ytimg.com/vi/xF8hmrm6DaA/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=xF8hmrm6DaA"
+  },
+  {
+    "id": "VQmdUnlNnds",
+    "group": "CUTIE STREET",
+    "title": "キュートなキューたい",
+    "thumbnail": "https://i.ytimg.com/vi/VQmdUnlNnds/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=VQmdUnlNnds"
+  },
+  {
+    "id": "eAFzQwArpFM",
+    "group": "CUTIE STREET",
+    "title": "Error404♡",
+    "thumbnail": "https://i.ytimg.com/vi/eAFzQwArpFM/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=eAFzQwArpFM"
+  },
+  {
+    "id": "z2oi4uftfLA",
+    "group": "CUTIE STREET",
+    "title": "モアベリサマー",
+    "thumbnail": "https://i.ytimg.com/vi/z2oi4uftfLA/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=z2oi4uftfLA"
+  },
+  {
+    "id": "4P1atWgZfAg",
+    "group": "CUTIE STREET",
+    "title": "ご褒美しよっ！",
+    "thumbnail": "https://i.ytimg.com/vi/4P1atWgZfAg/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=4P1atWgZfAg"
+  },
+  {
+    "id": "cehi0vYK9hQ",
+    "group": "CUTIE STREET",
+    "title": "PARTY TIME",
+    "thumbnail": "https://i.ytimg.com/vi/cehi0vYK9hQ/hqdefault.jpg",
+    "link": "https://www.youtube.com/watch?v=cehi0vYK9hQ"
   }
 ];
 let selected=new Set(GROUPS.map(g=>g.name)),displayed=[];
