@@ -37,6 +37,67 @@ for(const group of groups){for(const month of months){
   });
  }catch(error){console.error(group.name,year,m+1,error.message);}
 }}
+
+// Also scan official NEWS listings. Some birthday lives and additional shows are
+// announced in NEWS before (or instead of) being added to the monthly schedule.
+const newsSources=[
+ ...groups.map(g=>({group:g.name,url:g.base.replace("/live_information/schedule/list/","/news/list/")})),
+ {group:"KAWAII LAB.",url:"https://kawaiilab.asobisystem.com/news/list/"}
+];
+const detailSeen=new Set();
+const toISO=(y,m,d)=>{
+ const dt=new Date(Number(y),Number(m)-1,Number(d));
+ if(dt.getFullYear()!==Number(y)||dt.getMonth()!==Number(m)-1||dt.getDate()!==Number(d))return null;
+ return [y,String(Number(m)).padStart(2,"0"),String(Number(d)).padStart(2,"0")].join("-");
+};
+function extractEventDate(text,title){
+ const patterns=[
+  /(?:日程|開催日|公演日|開催日時|公演日時|日時)\s*[:：]?\s*(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/,
+  /(?:日程|開催日|公演日|開催日時|公演日時|日時)[^\n]{0,30}?(20\d{2})[年./-]\s*(\d{1,2})[月./-]\s*(\d{1,2})日?/,
+  /\b(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/
+ ];
+ for(const re of patterns){const m=text.match(re);if(m){const iso=toISO(m[1],m[2],m[3]);if(iso)return iso;}}
+ const m=title.match(/(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/);
+ return m?toISO(m[1],m[2],m[3]):null;
+}
+function guessGroups(text,sourceGroup){
+ if(sourceGroup!=="KAWAII LAB.")return [sourceGroup];
+ return groups.map(g=>g.name).filter(name=>text.includes(name));
+}
+for(const source of newsSources){
+ for(let page=1;page<=3;page++){
+  const listUrl=source.url+(page===1?"":"?page="+page);
+  try{
+   const response=await fetch(listUrl,{headers:{"user-agent":"KAWAII-DAYS official news collector/2.0"},signal:AbortSignal.timeout(15000)});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const html=await response.text(),$=cheerio.load(html);
+   const urls=new Set();
+   $("a[href]").each((_,a)=>{
+    try{const u=new URL($(a).attr("href"),listUrl);if(u.pathname.includes("/news/detail/"))urls.add(u.href.split("?")[0]);}catch{}
+   });
+   if(!urls.size&&page>1)break;
+   for(const detailUrl of urls){
+    if(detailSeen.has(detailUrl))continue;detailSeen.add(detailUrl);
+    try{
+     const detailResponse=await fetch(detailUrl,{headers:{"user-agent":"KAWAII-DAYS official news collector/2.0"},signal:AbortSignal.timeout(15000)});
+     if(!detailResponse.ok)continue;
+     const detailHtml=await detailResponse.text(),d$=cheerio.load(detailHtml);
+     const title=(d$("h1").first().text()||d$("meta[property='og:title']").attr("content")||d$("title").text()).replace(/\s+/g," ").trim();
+     const body=d$("body").text().replace(/\s+/g," ").trim();
+     if(!/(生誕祭|BIRTHDAY\s*(LIVE|EVENT)|バースデーライブ|単独ライブ|\bLIVE\b|ライブ|ツアー|TOUR|公演)/i.test(title))continue;
+     const date=extractEventDate(body,title);if(!date)continue;
+     const text=title+" "+body,matchedGroups=guessGroups(text,source.group);
+     if(!matchedGroups.length)continue;
+     const eventUrl=detailUrl;
+     for(const group of matchedGroups){
+      found.push({date,title,category:"LIVE",group,url:eventUrl,venue:""});
+     }
+    }catch(error){console.log("Official NEWS detail failed:",detailUrl,error.message);}
+   }
+  }catch(error){console.log("Official NEWS list failed:",source.group,listUrl,error.message);}
+ }
+}
+
 const merged=[];
 for(const item of found){
  const existing=merged.find(event=>sameEvent(event,item));
@@ -118,7 +179,7 @@ async function searchTicketLinks(event){
   return results.slice(0,3);
  }catch(error){console.log("Ticket web search failed:",event.date,event.title,error.message);return [];}
 }
-const knownTicketLinks=[
+const knownTicketLinks=[\n {date:"2027-02-28",title:"山内咲奈 BIRTHDAY LIVE 2027",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2690200"},
  {date:"2027-01-07",title:"奥田彩友 BIRTHDAY",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2643526"},
  {date:"2027-01-19",title:"災害支援基金コンサート",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"},
  {date:"2027-01-23",title:"CUTIE STREET Live in Korea",label:"Melon Ticket Global",url:"https://tkglobal.melon.com/"},
@@ -145,5 +206,5 @@ const events=merged.sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeComp
 if(!events.length)throw new Error("No schedule events collected; keeping previous data.");
 await fs.mkdir("data",{recursive:true});
 await fs.writeFile("data/events.json",JSON.stringify(events,null,2)+"\n");
-console.log("Collected",found.length,"source entries into",events.length,"calendar events.");
+console.log("Collected",found.length,"schedule + official NEWS source entries into",events.length,"calendar events.");
 console.log("Ticket web search:",searchedEventCount,"events checked;",matchedTicketCount,"matching links found.");
