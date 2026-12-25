@@ -1,4 +1,5 @@
 name: Update KAWAII DAYS schedules
+
 on:
   push:
     branches: [main]
@@ -6,29 +7,38 @@ on:
       - 'scripts/collect_schedule.mjs'
       - '.github/workflows/update-schedule.yml'
   schedule:
+    # 두 시간마다 공식 사이트를 다시 확인해서 일정과 예매 링크를 갱신
     - cron: "13 */2 * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 concurrency:
   group: kawaii-days-schedule-collector
   cancel-in-progress: true
+
 jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - run: npm install cheerio
+
       - run: node --check scripts/collect_schedule.mjs
+
       - run: node scripts/collect_schedule.mjs
+
       - name: Commit updated schedules
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/events.json
+          git add data/events.json data/collect-status.json
           git diff --cached --quiet || git commit -m "Update official schedules"
           git push
