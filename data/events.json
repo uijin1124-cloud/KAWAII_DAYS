@@ -1867,6 +1867,23 @@
     "venue": ""
   },
   {
+    "date": "2026-12-25",
+    "title": "雑誌『NYLON JAPAN 2027年2月号』（佐野・増田）",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100669",
+        "title": "雑誌『NYLON JAPAN 2027年2月号』（佐野・増田）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100669",
+    "venue": ""
+  },
+  {
     "date": "2026-12-26",
     "title": "『キラッと！もあすた #16』",
     "category": "WEB",
@@ -1906,6 +1923,23 @@
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/46325",
     "venue": "",
     "ticketLinks": []
+  },
+  {
+    "date": "2026-12-26",
+    "title": "テレビ朝日『とっておきのクリスマスプレゼント！GIFT〜Girls Idol Festival Tokyo〜』",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100670",
+        "title": "テレビ朝日『とっておきのクリスマスプレゼント！GIFT〜Girls Idol Festival Tokyo〜』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100670",
+    "venue": ""
   },
   {
     "date": "2026-12-26",
@@ -2386,6 +2420,24 @@
     "ticketLinks": []
   },
   {
+    "date": "2027-01-11",
+    "title": "『大特典会 in 東京』@東京都 某所",
+    "category": "EVENT",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/49102",
+        "title": "『大特典会 in 東京』@東京都 某所"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/49102",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
     "date": "2027-01-12",
     "title": "MBS『ライバルたちがめっちゃ褒めてくる！～アイドル同士の本音レビューSP～』",
     "category": "TV",
@@ -2470,6 +2522,24 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-01-17",
+    "title": "『MEET & GREET in Korea』",
+    "category": "EVENT",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/49103",
+        "title": "『MEET & GREET in Korea』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/49103",
     "venue": "",
     "ticketLinks": []
   },
