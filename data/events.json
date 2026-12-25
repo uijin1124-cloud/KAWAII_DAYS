@@ -15,7 +15,13 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/40741",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/candytune-autumn2026/",
+        "group": "CANDY TUNE"
+      }
+    ]
   },
   {
     "date": "2026-12-01",
@@ -224,7 +230,18 @@
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/47519",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://quick.pia.jp/fctokyo_en/?top=date",
+        "group": "MORE STAR"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://quick.pia.jp/fctokyo_en/",
+        "group": "MORE STAR"
+      }
+    ]
   },
   {
     "date": "2026-12-04",
@@ -419,6 +436,23 @@
   },
   {
     "date": "2026-12-06",
+    "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」",
+    "category": "RADIO",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/99735",
+        "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/99735",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-06",
     "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（板倉・川本）",
     "category": "RADIO",
     "groups": [
@@ -501,7 +535,13 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/40742",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/candytune-autumn2026/",
+        "group": "CANDY TUNE"
+      }
+    ]
   },
   {
     "date": "2026-12-08",
@@ -605,7 +645,13 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/40743",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/candytune-autumn2026/",
+        "group": "CANDY TUNE"
+      }
+    ]
   },
   {
     "date": "2026-12-09",
@@ -691,7 +737,18 @@
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/48349",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "TIGET",
+        "url": "https://tiget.net/events/537826",
+        "group": "MORE STAR"
+      },
+      {
+        "label": "TIGET",
+        "url": "https://tiget.net/events/527390",
+        "group": "MORE STAR"
+      }
+    ]
   },
   {
     "date": "2026-12-10",
@@ -825,6 +882,11 @@
         "label": "https://t.pia.jp/pia/event/event.do?eventCd=2631397",
         "url": "https://t.pia.jp/pia/event/event.do?eventCd=2631397",
         "group": "MORE STAR"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do",
+        "group": "MORE STAR"
       }
     ]
   },
@@ -936,7 +998,13 @@
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/42962",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do",
+        "group": "MORE STAR"
+      }
+    ]
   },
   {
     "date": "2026-12-13",
@@ -953,6 +1021,23 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/96192",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-13",
+    "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」",
+    "category": "RADIO",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/99733",
+        "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/99733",
     "venue": ""
   },
   {
@@ -992,6 +1077,11 @@
       {
         "label": "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
         "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643345",
+        "group": "MORE STAR"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do",
         "group": "MORE STAR"
       }
     ]
@@ -1492,6 +1582,23 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/96193",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-20",
+    "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」",
+    "category": "RADIO",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/99736",
+        "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/99736",
     "venue": ""
   },
   {
@@ -2042,6 +2149,23 @@
   },
   {
     "date": "2026-12-27",
+    "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」",
+    "category": "RADIO",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/99738",
+        "title": "TOKYO FM 「CANDY TUNE TOKYO CANDY NIGHT」"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/99738",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-27",
     "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』（真鍋・桜庭）",
     "category": "RADIO",
     "groups": [
@@ -2258,22 +2382,33 @@
     "title": "フジテレビ『新春！爆笑ヒットパレード2027』 （真中・松本）",
     "category": "TV",
     "groups": [
-      "FRUITS ZIPPER",
-      "CUTIE STREET"
+      "FRUITS ZIPPER"
     ],
     "sources": [
       {
         "group": "FRUITS ZIPPER",
         "url": "https://fruitszipper.asobisystem.com/news/detail/100634",
         "title": "フジテレビ『新春！爆笑ヒットパレード2027』 （真中・松本）"
-      },
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100634",
+    "venue": ""
+  },
+  {
+    "date": "2027-01-01",
+    "title": "フジテレビ『爆笑ヒットパレード』（佐野・川本）",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
       {
         "group": "CUTIE STREET",
         "url": "https://cutiestreet.asobisystem.com/news/detail/100498",
         "title": "フジテレビ『爆笑ヒットパレード』（佐野・川本）"
       }
     ],
-    "url": "https://fruitszipper.asobisystem.com/news/detail/100634",
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100498",
     "venue": ""
   },
   {
@@ -2372,12 +2507,50 @@
   },
   {
     "date": "2027-01-09",
+    "title": "SDGs推進 TGC しずおか 2027 @ ツインメッセ静岡 北館大展示会",
+    "category": "EVENT",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/47476",
+        "title": "SDGs推進 TGC しずおか 2027 @ ツインメッセ静岡 北館大展示会"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/47476",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/",
+        "group": "CUTIE STREET"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_ip",
+        "group": "CUTIE STREET"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_upg",
+        "group": "CUTIE STREET"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_upg2",
+        "group": "CUTIE STREET"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-09",
     "title": "SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION（鎮西・櫻井）",
     "category": "EVENT",
     "groups": [
       "FRUITS ZIPPER",
-      "CANDY TUNE",
-      "CUTIE STREET"
+      "CANDY TUNE"
     ],
     "sources": [
       {
@@ -2389,16 +2562,32 @@
         "group": "CANDY TUNE",
         "url": "https://candytune.asobisystem.com/live_information/detail/47452",
         "title": "「SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION」"
-      },
-      {
-        "group": "CUTIE STREET",
-        "url": "https://cutiestreet.asobisystem.com/live_information/detail/47476",
-        "title": "SDGs推進 TGC しずおか 2027 @ ツインメッセ静岡 北館大展示会"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/47463",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_ip",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_upg",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_upg2",
+        "group": "FRUITS ZIPPER"
+      }
+    ]
   },
   {
     "date": "2027-01-10",
@@ -2422,7 +2611,18 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/48530",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip",
+        "group": "CANDY TUNE"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/",
+        "group": "CANDY TUNE"
+      }
+    ]
   },
   {
     "date": "2027-01-10",
@@ -2463,7 +2663,18 @@
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/47619",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/kawacolle-shizuoka2027_ip",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/",
+        "group": "FRUITS ZIPPER"
+      }
+    ]
   },
   {
     "date": "2027-01-11",
@@ -2727,7 +2938,13 @@
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/44470",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/fruitszipper-annx/",
+        "group": "FRUITS ZIPPER"
+      }
+    ]
   },
   {
     "date": "2027-01-24",
@@ -2846,6 +3063,11 @@
         "label": "チケットぴあ",
         "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
         "source": "verified-manual"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
       }
     ]
   },
@@ -2896,6 +3118,11 @@
         "label": "チケットぴあ",
         "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672028",
         "source": "verified-manual"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
       }
     ]
   },
@@ -2917,8 +3144,360 @@
     "venue": ""
   },
   {
+    "date": "2027-02-04",
+    "title": "櫻井優衣 2nd ソロコンサート",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48487",
+        "title": "櫻井優衣 2nd ソロコンサート"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/48487",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-02-06",
+    "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念リリースイベント @【東京都】都内某所",
+    "category": "LIVE",
+    "groups": [
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/48638",
+        "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念リリースイベント @【東京都】都内某所"
+      }
+    ],
+    "url": "https://morestar.asobisystem.com/live_information/detail/48638",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-02-10",
+    "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念リリースイベント @【北海道】サッポロファクトリー アトリウム",
+    "category": "LIVE",
+    "groups": [
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/48639",
+        "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念リリースイベント @【北海道】サッポロファクトリー アトリウム"
+      }
+    ],
+    "url": "https://morestar.asobisystem.com/live_information/detail/48639",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-02-11",
+    "title": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter！",
+    "category": "LIVE",
+    "groups": [
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/47090",
+        "title": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter！"
+      }
+    ],
+    "url": "https://morestar.asobisystem.com/live_information/detail/47090",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-02-13",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@Kアリーナ横浜",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46297",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@Kアリーナ横浜"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48737",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (神奈川公演 Day1)"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47121",
+        "title": "『KAWAII LAB. 5th ANNIVERSARY TOUR』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46316",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @Kアリーナ横浜"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46450",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 神奈川公演 DAY１"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46297",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-02-14",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@Kアリーナ横浜",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46298",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@Kアリーナ横浜"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48738",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (神奈川公演 Day2)"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47122",
+        "title": "『KAWAII LAB. 5th ANNIVERSARY TOUR』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46317",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @Kアリーナ横浜"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46459",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 神奈川公演 DAY２"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46298",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-02-20",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@IGアリーナ",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46299",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@IGアリーナ"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48739",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (愛知公演 Day1)"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47123",
+        "title": "『KAWAII LAB. 5th ANNIVERSARY TOUR』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46318",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @IGアリーナ"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46452",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 愛知公演 DAY１"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46299",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-02-21",
+    "title": "💙桐原美月 BIRTHDAY💙",
+    "category": "OTHER",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/91612",
+        "title": "💙桐原美月 BIRTHDAY💙"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/91612",
+    "venue": ""
+  },
+  {
+    "date": "2027-02-21",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@IGアリーナ",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46300",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@IGアリーナ"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48740",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (愛知公演 Day2)"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47124",
+        "title": "『KAWAII LAB. 5th ANNIVERSARY TOUR』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46319",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @IGアリーナ"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46454",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 愛知公演 DAY２"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46300",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-02-27",
+    "title": "『ユニ春！ライブ 2027』@ユニバーサル・スタジオ・ジャパン",
+    "category": "EVENT",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48193",
+        "title": "『ユニ春！ライブ 2027』@ユニバーサル・スタジオ・ジャパン"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/48193",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
     "date": "2027-02-28",
-    "title": "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027",
+    "title": "「ユニ春！ライブ 2027」",
+    "category": "LIVE",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48224",
+        "title": "「ユニ春！ライブ 2027」"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/live_information/detail/48224",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-02-28",
+    "title": "NHK 総合「NHKのど自慢」",
+    "category": "TV",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/93836",
+        "title": "NHK 総合「NHKのど自慢」"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/93836",
+    "venue": ""
+  },
+  {
+    "date": "2027-03-03",
+    "title": "FRUITS ZIPPER 櫻井優衣 生誕祭 2027@ SGCホール有明",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/49087",
+        "title": "FRUITS ZIPPER 櫻井優衣 生誕祭 2027@ SGCホール有明"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/49087",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-03-04",
+    "title": "『SWEET STEADY 3rd ANNIVERSARY LIVE』",
     "category": "LIVE",
     "groups": [
       "SWEET STEADY"
@@ -2926,26 +3505,690 @@
     "sources": [
       {
         "group": "SWEET STEADY",
-        "url": "https://kawaiilab.asobisystem.com/news/detail/98311",
-        "title": "SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027"
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47184",
+        "title": "『SWEET STEADY 3rd ANNIVERSARY LIVE』"
       }
     ],
-    "url": "https://kawaiilab.asobisystem.com/news/detail/98311",
-    "venue": "SGCホール有明",
+    "url": "https://sweetsteady.asobisystem.com/live_information/detail/47184",
+    "venue": "",
     "ticketLinks": [
       {
-        "label": "https://t.pia.jp/help/",
-        "url": "https://t.pia.jp/help/",
-        "group": "SWEET STEADY"
-      },
-      {
-        "date": "2027-02-28",
-        "title": "山内咲奈 BIRTHDAY LIVE 2027",
         "label": "チケットぴあ",
-        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2690200",
-        "status": "예매 가능",
-        "source": "verified-manual"
+        "url": "https://w.pia.jp/t/sweetsteady-3rdanniversary/",
+        "group": "SWEET STEADY"
       }
     ]
+  },
+  {
+    "date": "2027-03-06",
+    "title": "『第44回 マイナビ 東京ガールズコレクション 2027 SPRING/SUMMER』",
+    "category": "EVENT",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48783",
+        "title": "『第44回 マイナビ 東京ガールズコレクション 2027 SPRING/SUMMER』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/48783",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/",
+        "group": "CUTIE STREET"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/tgc27ss-ip",
+        "group": "CUTIE STREET"
+      }
+    ]
+  },
+  {
+    "date": "2027-03-06",
+    "title": "マイナビ TGC 2027 S/S 📍国立代々木競技場 第一体育館",
+    "category": "LIVE",
+    "groups": [
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/48836",
+        "title": "マイナビ TGC 2027 S/S 📍国立代々木競技場 第一体育館"
+      }
+    ],
+    "url": "https://morestar.asobisystem.com/live_information/detail/48836",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/",
+        "group": "MORE STAR"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/tgc27ss-ip",
+        "group": "MORE STAR"
+      }
+    ]
+  },
+  {
+    "date": "2027-03-06",
+    "title": "マイナビ TGC 2027 S/S＠国立代々木競技場 第一体育館",
+    "category": "EVENT",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48875",
+        "title": "マイナビ TGC 2027 S/S＠国立代々木競技場 第一体育館"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/47659",
+        "title": "「マイナビ TGC 2027 S/S」"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/48875",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケプラ",
+        "url": "https://ticket.tickebo.jp/sn/tgc27ss-ip",
+        "group": "FRUITS ZIPPER"
+      }
+    ]
+  },
+  {
+    "date": "2027-03-07",
+    "title": "「AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS」",
+    "category": "LIVE",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48449",
+        "title": "「AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS」"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/live_information/detail/48449",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-03-07",
+    "title": "第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC",
+    "category": "EVENT",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48876",
+        "title": "第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48719",
+        "title": "『第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC』"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/48876",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-03-08",
+    "title": "ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience＠トム・モファット・ワイキキ・シェル",
+    "category": "EVENT",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/44008",
+        "title": "ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience＠トム・モファット・ワイキキ・シェル"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/43881",
+        "title": "『ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience』 @TOM MOFFATT WAIKIKI SHELL"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/44008",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-03-17",
+    "title": "🧡🎂🧡南なつ 生誕祭2027🧡🎂🧡",
+    "category": "LIVE",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/49088",
+        "title": "🧡🎂🧡南なつ 生誕祭2027🧡🎂🧡"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/live_information/detail/49088",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-03-17",
+    "title": "🧡南なつ BIRTHDAY🧡",
+    "category": "OTHER",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/91609",
+        "title": "🧡南なつ BIRTHDAY🧡"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/91609",
+    "venue": ""
+  },
+  {
+    "date": "2027-03-17",
+    "title": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda",
+    "category": "LIVE",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/47809",
+        "title": "GENERATIONS TWO MAN LIVE 2027 “OFF WE GO!!” @ Zepp Haneda"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/47809",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-03-20",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@GLION ARENA KOBE",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46301",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@GLION ARENA KOBE"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48741",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (兵庫公演 Day1)"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47125",
+        "title": "『KAWAII LAB. 5th ANNIVERSARY TOUR』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46320",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @GLION ARENA KOBE"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46455",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 兵庫公演 DAY１"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46301",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-03-21",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@GLION ARENA KOBE",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46302",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@GLION ARENA KOBE"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48742",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (兵庫公演 Day2)"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47126",
+        "title": "『KAWAII LAB. 5th ANNIVERSARY TOUR』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46321",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @GLION ARENE KOBE"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46456",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 兵庫公演 DAY２"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46302",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-03-24",
+    "title": "💙🎂💙 桐原美月 生誕祭2027 💙🎂💙",
+    "category": "LIVE",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/49089",
+        "title": "💙🎂💙 桐原美月 生誕祭2027 💙🎂💙"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/live_information/detail/49089",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-03-24",
+    "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）",
+    "category": "OTHER",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100380",
+        "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100380",
+    "venue": ""
+  },
+  {
+    "date": "2027-03-25",
+    "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）",
+    "category": "OTHER",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100516",
+        "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100516",
+    "venue": ""
+  },
+  {
+    "date": "2027-03-26",
+    "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）",
+    "category": "OTHER",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100517",
+        "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100517",
+    "venue": ""
+  },
+  {
+    "date": "2027-03-27",
+    "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）",
+    "category": "OTHER",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100518",
+        "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100518",
+    "venue": ""
+  },
+  {
+    "date": "2027-03-28",
+    "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）",
+    "category": "OTHER",
+    "groups": [
+      "FRUITS ZIPPER"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/news/detail/100519",
+        "title": "山田ジャパン 2027年3月公演『さいなんでいる』（真中）"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/news/detail/100519",
+    "venue": ""
+  },
+  {
+    "date": "2027-04-03",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@マリンメッセ福岡A館",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46304",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@マリンメッセ福岡A館"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48743",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (福岡公演 Day1)"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46322",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @マリンメッセ福岡A館"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46457",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 福岡公演 DAY１"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46304",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-04-04",
+    "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@マリンメッセ福岡A館",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET",
+      "MORE STAR"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/46303",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR@マリンメッセ福岡A館"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/live_information/detail/48744",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR (福岡公演 Day2)"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://sweetsteady.asobisystem.com/live_information/detail/47128",
+        "title": "『KAWAII LAB. 5th ANNIVERSARY TOUR』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/46323",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR @マリンメッセ福岡A館"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/46458",
+        "title": "KAWAII LAB. 5th ANNIVERSARY TOUR 福岡公演 DAY２"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/46303",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/kawaiilab-5th-tour/",
+        "group": "CANDY TUNE"
+      }
+    ]
+  },
+  {
+    "date": "2027-04-17",
+    "title": "ぴあふぇす in OKINAWA 2027～琉球海遊祭～",
+    "category": "EVENT",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+        "title": "ぴあふぇす in OKINAWA 2027～琉球海遊祭～"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48559",
+        "title": "『ぴあふぇす in OKINAWA 2027〜琉球海遊祭〜』@AECオープンエアーシアターぎのわん"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/48551",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/piafes/",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/v/piafes27en2/",
+        "group": "FRUITS ZIPPER"
+      }
+    ]
+  },
+  {
+    "date": "2027-04-24",
+    "title": "CUTIE STREET 1st ASIA TOUR 2027",
+    "category": "LIVE",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48079",
+        "title": "CUTIE STREET 1st ASIA TOUR 2027"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/48079",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-04-27",
+    "title": "ASOBIEXPO OSAKA 2027＠ 大阪城ホール",
+    "category": "LIVE",
+    "groups": [
+      "FRUITS ZIPPER",
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://fruitszipper.asobisystem.com/live_information/detail/48995",
+        "title": "ASOBIEXPO OSAKA 2027＠ 大阪城ホール"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48969",
+        "title": "『ASOBIEXPO OSAKA 2027』@大阪城ホール"
+      }
+    ],
+    "url": "https://fruitszipper.asobisystem.com/live_information/detail/48995",
+    "venue": "",
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/asobiexpo-osaka2027/",
+        "group": "FRUITS ZIPPER"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-01",
+    "title": "『JAPAN JAM 2027』",
+    "category": "EVENT",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48842",
+        "title": "『JAPAN JAM 2027』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/48842",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-05-09",
+    "title": "CUTIE STREET 1st ASIA TOUR 2027",
+    "category": "LIVE",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
+        "title": "CUTIE STREET 1st ASIA TOUR 2027"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-05-22",
+    "title": "CUTIE STREET 1st ASIA TOUR 2027",
+    "category": "LIVE",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
+        "title": "CUTIE STREET 1st ASIA TOUR 2027"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
+    "venue": "",
+    "ticketLinks": []
+  },
+  {
+    "date": "2027-05-25",
+    "title": "♥️立花琴未 BIRTHDAY♥️",
+    "category": "OTHER",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/91610",
+        "title": "♥️立花琴未 BIRTHDAY♥️"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/91610",
+    "venue": ""
+  },
+  {
+    "date": "2027-05-30",
+    "title": "💜宮野静 BIRTHDAY💜",
+    "category": "OTHER",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/91611",
+        "title": "💜宮野静 BIRTHDAY💜"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/91611",
+    "venue": ""
   }
 ]
