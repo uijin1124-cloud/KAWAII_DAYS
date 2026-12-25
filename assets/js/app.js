@@ -195,3 +195,14 @@ $("prev").onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCalendar();};$
 $("today").onclick=()=>{chosen=new Date();cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();$("date-jump").value=iso(chosen);};
 $("date-jump").addEventListener("change",e=>{if(!e.target.value)return;chosen=new Date(e.target.value+"T12:00:00");cursor=new Date(chosen.getFullYear(),chosen.getMonth(),1);renderCalendar();renderEvents();});
 async function init(){renderGroups();initBirthdayThemeToggle();try{const r=await fetch("data/events.json",{cache:"no-store"});all=await r.json();}catch(e){all=[];}try{const r=await fetch("data/anniversaries.json",{cache:"no-store"});anniversaries=await r.json();}catch(e){anniversaries=[];}initOshiTheme();applyBirthdayTheme();renderCalendar();renderEvents();renderAnniversaries();$("date-jump").value=iso(chosen);}init();
+
+
+// Measure the actual wrapped header height so fixed page views never overlap it.
+(()=>{
+ const header=document.querySelector('body.integrated-page>header.top');
+ if(!header)return;
+ const sync=()=>{const height=Math.ceil(header.getBoundingClientRect().height);if(height>0)document.documentElement.style.setProperty('--header-h',height+'px');};
+ sync();
+ if('ResizeObserver' in window){const observer=new ResizeObserver(sync);observer.observe(header);}
+ window.addEventListener('resize',sync,{passive:true});
+})();
