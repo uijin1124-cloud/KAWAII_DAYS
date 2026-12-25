@@ -188,7 +188,8 @@ async function searchTicketLinks(event){
   return results.slice(0,3);
  }catch(error){console.log("Ticket web search failed:",event.date,event.title,error.message);return [];}
 }
-const knownTicketLinks=[\n {date:"2027-02-28",title:"山内咲奈 BIRTHDAY LIVE 2027",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2690200",status:"예매 가능"},
+const knownTicketLinks=[
+ {date:"2027-02-28",title:"山内咲奈 BIRTHDAY LIVE 2027",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2690200",status:"예매 가능"},
  {date:"2027-01-07",title:"奥田彩友 BIRTHDAY",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2643526"},
  {date:"2027-01-19",title:"災害支援基金コンサート",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"},
  {date:"2027-01-23",title:"CUTIE STREET Live in Korea",label:"Melon Ticket Global",url:"https://tkglobal.melon.com/"},
