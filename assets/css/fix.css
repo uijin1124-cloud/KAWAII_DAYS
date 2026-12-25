@@ -1,0 +1,82 @@
+/* KAWAII DAYS 표시 문제 수정용 덮어쓰기 스타일 v2
+   cache version: 20261226fix2 */
+
+/* 1. 헤더가 내용만큼 늘어나게 하고, 본문 시작 위치를 같은 변수로 통일 */
+:root{--header-h:58px}
+@media(max-width:1100px){:root{--header-h:108px}}
+@media(max-width:560px){:root{--header-h:160px}}
+.app-view{top:var(--header-h)!important}
+
+/* 헤더 상자 높이가 내용보다 작아 버튼이 상자 밖으로 넘치는 문제 방지 */
+body.integrated-page>header.top{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  backdrop-filter:none!important;
+}
+body:not(.birthday-theme):not(.oshi-theme).integrated-page>header.top{background:#fff!important}
+body.birthday-theme.integrated-page>header.top,
+body.oshi-theme.integrated-page>header.top{
+  background:color-mix(in srgb,var(--birthday-theme-color,#f7c8da) 10%,#fff)!important;
+}
+
+/* 좁은 화면에서 오시 선택과 테마 버튼 폭 조정 */
+@media(max-width:560px){
+  html body header.top .oshi-select-wrap{
+    flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:none!important;
+  }
+  html body header.top .oshi-select-wrap select{
+    flex:1 1 auto!important;width:auto!important;min-width:0!important;max-width:none!important;
+  }
+  html body header.top .theme-toggle,
+  html body header.top .birthday-theme-toggle{
+    flex:1 1 0!important;width:auto!important;min-width:0!important;
+  }
+}
+
+/* 2. 생일 카드: 그룹명과 날짜가 잘리지 않게 두 줄 허용 */
+.anniversary-meta{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  line-height:1.5!important;
+  min-height:2.6em;
+}
+.anniversary-card strong{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  line-height:1.35!important;
+}
+@media(max-width:760px){
+  .anniversary-list{
+    grid-template-columns:repeat(5,calc((100vw - 72px)*0.44))!important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding-right:12px;
+  }
+  .anniversary-card{scroll-snap-align:start}
+}
+
+/* 3. 기념일 이전·다음 화살표 기호 표시 */
+.anniversary-nav button{
+  width:36px!important;
+  height:36px!important;
+  border:1px solid #e5c3d2!important;
+  background:#fff!important;
+  color:#a84e74!important;
+  font-size:0!important;
+  line-height:1!important;
+  position:relative;
+}
+.anniversary-nav button::before{
+  font-size:22px;
+  font-weight:900;
+  color:#a84e74;
+  line-height:1;
+}
+.anniversary-nav button:first-child::before{content:'‹'}
+.anniversary-nav button:last-child::before{content:'›'}
+.anniversary-nav button:disabled{opacity:.5!important}
+.anniversary-nav span{font-size:11px!important}
