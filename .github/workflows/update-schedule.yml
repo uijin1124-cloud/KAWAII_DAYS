@@ -6,7 +6,7 @@ on:
       - 'scripts/collect_schedule.mjs'
       - '.github/workflows/update-schedule.yml'
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "13 */2 * * *"
   workflow_dispatch:
 permissions:
   contents: write
