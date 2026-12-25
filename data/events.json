@@ -1796,13 +1796,19 @@
     "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
     "category": "RADIO",
     "groups": [
-      "FRUITS ZIPPER"
+      "FRUITS ZIPPER",
+      "CANDY TUNE"
     ],
     "sources": [
       {
         "group": "FRUITS ZIPPER",
         "url": "https://fruitszipper.asobisystem.com/news/detail/96208",
         "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮）（月足）"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/100694",
+        "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮) (立花琴未)"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/96208",
@@ -1854,13 +1860,19 @@
     "title": "テレビ朝日『とっておきのクリスマスプレゼント！ GIFT 〜 Girls Idol Festival Tokyo 〜』",
     "category": "TV",
     "groups": [
-      "FRUITS ZIPPER"
+      "FRUITS ZIPPER",
+      "CANDY TUNE"
     ],
     "sources": [
       {
         "group": "FRUITS ZIPPER",
         "url": "https://fruitszipper.asobisystem.com/news/detail/100311",
         "title": "テレビ朝日『とっておきのクリスマスプレゼント！ GIFT 〜 Girls Idol Festival Tokyo 〜』"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/100711",
+        "title": "テレビ朝日「とっておきのクリスマスプレゼント！GIFT〜Girls Idol Festival Tokyo〜」"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/100311",
@@ -2226,6 +2238,23 @@
   },
   {
     "date": "2027-01-01",
+    "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮) (立花琴未)",
+    "category": "RADIO",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/100695",
+        "title": "RKBラジオ「あまねきのねえ、聞いて？」（仮) (立花琴未)"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/100695",
+    "venue": ""
+  },
+  {
+    "date": "2027-01-01",
     "title": "フジテレビ『新春！爆笑ヒットパレード2027』 （真中・松本）",
     "category": "TV",
     "groups": [
@@ -2279,6 +2308,23 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/news/detail/100499",
+    "venue": ""
+  },
+  {
+    "date": "2027-01-05",
+    "title": "TBSテレビ『ラヴィット！』（増田）",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100678",
+        "title": "TBSテレビ『ラヴィット！』（増田）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100678",
     "venue": ""
   },
   {
