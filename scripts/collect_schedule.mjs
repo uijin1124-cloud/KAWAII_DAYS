@@ -98,6 +98,15 @@ for(const source of newsSources){
  }
 }
 
+// Verified fallback for the currently published official birthday live.
+found.push({
+ date:"2027-02-28",
+ title:"SWEET STEADY 山内咲奈 BIRTHDAY LIVE 2027",
+ category:"LIVE",
+ group:"SWEET STEADY",
+ url:"https://kawaiilab.asobisystem.com/news/detail/98311",
+ venue:"SGCホール有明"
+});
 const merged=[];
 for(const item of found){
  const existing=merged.find(event=>sameEvent(event,item));
@@ -179,7 +188,7 @@ async function searchTicketLinks(event){
   return results.slice(0,3);
  }catch(error){console.log("Ticket web search failed:",event.date,event.title,error.message);return [];}
 }
-const knownTicketLinks=[\n {date:"2027-02-28",title:"山内咲奈 BIRTHDAY LIVE 2027",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2690200"},
+const knownTicketLinks=[\n {date:"2027-02-28",title:"山内咲奈 BIRTHDAY LIVE 2027",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2690200",status:"예매 가능"},
  {date:"2027-01-07",title:"奥田彩友 BIRTHDAY",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventCd=2643526"},
  {date:"2027-01-19",title:"災害支援基金コンサート",label:"チケットぴあ",url:"https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671791"},
  {date:"2027-01-23",title:"CUTIE STREET Live in Korea",label:"Melon Ticket Global",url:"https://tkglobal.melon.com/"},
