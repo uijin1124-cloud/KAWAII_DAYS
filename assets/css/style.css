@@ -652,3 +652,15 @@ body *{
     padding-bottom:0!important;
   }
 }
+
+
+/* Birthday cards: never truncate the group or date; make horizontal paging obvious. */
+.anniversary-meta{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.5!important;min-height:2.6em}
+.anniversary-nav{gap:10px!important;min-height:38px!important}
+.anniversary-nav button{width:34px!important;height:34px!important;border:1px solid #e5c3d2!important;color:#a84e74!important;font-size:20px!important;font-weight:900!important;line-height:1!important}
+.anniversary-nav button:disabled{opacity:.45!important}
+.anniversary-nav span{font-size:11px!important;min-width:32px!important}
+@media(max-width:760px){
+ .anniversary-list{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:42vw!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory!important;scrollbar-width:thin;padding-bottom:6px!important}
+ .anniversary-card{scroll-snap-align:start!important;min-width:0!important}
+}
