@@ -2412,6 +2412,23 @@
     "venue": ""
   },
   {
+    "date": "2027-01-02",
+    "title": "フジテレビ『爆笑レッドカーペット2027新春SP』",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100789",
+        "title": "フジテレビ『爆笑レッドカーペット2027新春SP』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100789",
+    "venue": ""
+  },
+  {
     "date": "2027-01-03",
     "title": "TOKYO FM『CUTIE STREET♡ KAWAII MAKERラジオ』",
     "category": "RADIO",

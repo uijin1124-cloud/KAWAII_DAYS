@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-25T20:41:47.451Z",
+  "updatedAt": "2026-12-25T22:41:55.061Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 65,
     "SWEET STEADY": 31,
-    "CUTIE STREET": 72,
+    "CUTIE STREET": 73,
     "MORE STAR": 29
   },
   "news": {
@@ -16,7 +16,7 @@
     "KAWAII LAB.": 0
   },
   "failures": [],
-  "totalEvents": 196,
+  "totalEvents": 197,
   "ticketSearch": {
     "searched": 30,
     "matched": 0
