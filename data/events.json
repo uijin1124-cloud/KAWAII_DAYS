@@ -2294,6 +2294,23 @@
     "venue": ""
   },
   {
+    "date": "2027-01-04",
+    "title": "TBSテレビ『ラヴィット！』（増田）",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100678",
+        "title": "TBSテレビ『ラヴィット！』（増田）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100678",
+    "venue": ""
+  },
+  {
     "date": "2027-01-05",
     "title": "NHK『おはよう北海道』",
     "category": "TV",
@@ -2308,23 +2325,6 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/news/detail/100499",
-    "venue": ""
-  },
-  {
-    "date": "2027-01-05",
-    "title": "TBSテレビ『ラヴィット！』（増田）",
-    "category": "TV",
-    "groups": [
-      "CUTIE STREET"
-    ],
-    "sources": [
-      {
-        "group": "CUTIE STREET",
-        "url": "https://cutiestreet.asobisystem.com/news/detail/100678",
-        "title": "TBSテレビ『ラヴィット！』（増田）"
-      }
-    ],
-    "url": "https://cutiestreet.asobisystem.com/news/detail/100678",
     "venue": ""
   },
   {
