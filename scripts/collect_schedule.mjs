@@ -1,4 +1,5 @@
-// KAWAII DAYS 일정 수집기 v2
+// KAWAII DAYS 일정 수집기 v3
+// Yahoo! JAPAN 단독 검색, 예매 페이지 검증, 미연결 사유 기록.
 // 6개월 일정 수집, 실패 범위의 기존 일정 보존, 뉴스 일정 및 예매 링크 승계.
 
 import fs from "node:fs/promises";
@@ -26,7 +27,7 @@ function toISO(y, m, d) {
   if (dt.getFullYear() !== Number(y) || dt.getMonth() !== Number(m) - 1 || dt.getDate() !== Number(d)) return null;
   return [y, String(Number(m)).padStart(2, "0"), String(Number(d)).padStart(2, "0")].join("-");
 }
-const normalize = (s) => String(s || "").toLocaleLowerCase().replace(/[\s・･.,，。:：;；!！?？「」『』［］()（）\-_〜～☆★♡♥]/g, "");
+const normalize = (s) => String(s || "").normalize("NFKC").toLocaleLowerCase().replace(/[\s・･.,，。:：;；!！?？「」『』［］()（）\-_〜～☆★♡♥]/g, "");
 function commonRun(a, b) {
   const prev = new Array(b.length + 1).fill(0);
   let best = 0;
@@ -389,20 +390,24 @@ async function searchTicketLinks(event) {
   const queries = [
     '"' + coreTitle + '" ' + date + ' チケット',
     '"' + groupText + '" "' + coreTitle + '" チケット 先行',
+    groupText.split(" ").slice(0, 2).join(" ") + ' ' + coreTitle + ' チケット',
   ];
   const candidates = new Map();
   const addCandidate = (url, title, description, engine) => {
     let parsed;
     try { parsed = new URL(unwrapSearchUrl(url) || url); } catch { return; }
     if (!/^https?:$/.test(parsed.protocol) || !TICKET_HOSTS.test(parsed.hostname)) return;
-    if (/\/(info|help|support|faq|guide|login|forgot|mypage|register|entry)(\/|_|\.|$)/i.test(parsed.pathname)) return;
+    if (/^(support|faq|help|lp)\./i.test(parsed.hostname)) return;
+    if (parsed.pathname === "/" || parsed.pathname === "") return;
+    if (/\/(artist|artists|sf\/word|word|search|info|help|support|faq|guide|login|forgot|mypage|register|entry)(\/|_|\.|$)/i.test(parsed.pathname)) return;
+    if (/artists\.do/i.test(parsed.pathname)) return;
     const key = parsed.origin + parsed.pathname.replace(/\/$/, "");
     const previous = candidates.get(key);
     const item = { url: parsed.href, title: title || "", description: description || "", engine };
     if (!previous || (item.title + item.description).length > (previous.title + previous.description).length) candidates.set(key, item);
   };
 
-  // Yahoo! JAPAN을 1순위로 검색: 일본어 공연·예매 검색 결과를 먼저 수집
+  // Yahoo! JAPANのみ検索: 他エンジンは実測で有効な結果が得られなかったため使用しない
   for (const query of queries) {
     try {
       const endpoint = "https://search.yahoo.co.jp/search?p=" + encodeURIComponent(query);
@@ -418,37 +423,6 @@ async function searchTicketLinks(event) {
     } catch (error) {
       console.log("[ticket] Yahoo! JAPAN検索失敗:", event.date, error.message);
     }
-  }
-
-  // Bing RSS
-  try {
-    const endpoint = "https://www.bing.com/search?format=rss&q=" + encodeURIComponent(queries[0]);
-    const xml = await fetchText(endpoint, 2);
-    const $ = cheerio.load(xml, { xmlMode: true });
-    $("item").each((_, item) => {
-      addCandidate(
-        $(item).find("link").first().text().trim(),
-        $(item).find("title").first().text().trim(),
-        $(item).find("description").first().text().replace(/<[^>]*>/g, " ").trim(),
-        "bing"
-      );
-    });
-  } catch (error) {
-    console.log("[ticket] Bing検索失敗:", event.date, error.message);
-  }
-
-  // DuckDuckGo HTML
-  try {
-    const endpoint = "https://html.duckduckgo.com/html/?q=" + encodeURIComponent(queries[1]);
-    const html = await fetchText(endpoint, 2);
-    const $ = cheerio.load(html);
-    $(".result").each((_, result) => {
-      const anchor = $(result).find(".result__a").first();
-      const snippet = $(result).find(".result__snippet").first().text().trim();
-      addCandidate(anchor.attr("href"), anchor.text().trim(), snippet, "duckduckgo");
-    });
-  } catch (error) {
-    console.log("[ticket] DuckDuckGo検索失敗:", event.date, error.message);
   }
 
   const ranked = [...candidates.values()].map((candidate) => ({
@@ -469,9 +443,11 @@ async function searchTicketLinks(event) {
     const pageEvidence = ticketSearchScore(event, { title: pageText, description: "" });
     const combinedScore = Math.max(candidate.score, pageEvidence.score);
     const hasStrongTitle = Math.max(candidate.run, pageEvidence.run) >= 8;
-    const hasDateOrVenue = candidate.dateHit || candidate.venueHit || pageEvidence.dateHit || pageEvidence.venueHit;
+    const hasDate = candidate.dateHit || pageEvidence.dateHit;
     const hasGroup = candidate.groupHit || pageEvidence.groupHit;
-    if (combinedScore < 6 || !hasStrongTitle || (!hasDateOrVenue && !hasGroup)) continue;
+    // 日付が一致しない場合、前年の同公演ページの可能性があるため採用しない
+    if (combinedScore < 8 || !hasStrongTitle || !hasDate || !hasGroup) continue;
+    console.log("[ticket] 검색 채택: " + event.date + " " + event.title + " -> " + candidate.url + " (" + combinedScore.toFixed(1) + "점)");
     accepted.push({
       label: ticketPlatformLabel(new URL(candidate.url).hostname),
       url: candidate.url,
@@ -482,9 +458,30 @@ async function searchTicketLinks(event) {
   }
   return accepted;
 }
+// 링크가 없는 미래 공연의 이유를 공식 상세 본문 근거로 분류함.
+async function classifyUnlinked(event) {
+  if (/(リリースイベント|特典会|MEET\s*&\s*GREET|公開収録)/i.test(event.title)) {
+    return "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)";
+  }
+  let detailText = "";
+  for (const source of event.sources.slice(0, 2)) {
+    const page = await fetchPageText(source.url);
+    if (page) detailText += " " + page.text;
+  }
+  if (/(チケット[^。]{0,30}後日|詳細は後日|後日お知らせ|発売予定|受付予定|近日)/.test(detailText)) {
+    return "판매 전 추정 (공식 상세에 후일 안내 표기)";
+  }
+  if (/(ファンクラブ会員|FC会員|会員先行|ファンクラブ先行)/.test(detailText) && !/(一般発売|一般販売|プレリザーブ)/.test(detailText)) {
+    return "팬클럽 로그인 뒤 추정 (공식 상세에 회원 선행만 표기)";
+  }
+  const daysUntil = Math.round((new Date(event.date) - new Date(todayISO)) / 86400000);
+  if (daysUntil > 90) return "판매 전 추정 (공연까지 90일 이상 남음)";
+  return "미확인";
+}
+
 let searchedCount = 0, matchedCount = 0;
-for (const event of merged) {
-  if (!["LIVE", "EVENT"].includes(event.category)) continue;
+const unlinkedTicketEvents = [];
+async function processTicketEvent(event) {
   const foundLinks = [];
   const add = (link) => { if (link?.url && !foundLinks.some((x) => x.url === link.url)) foundLinks.push(link); };
   for (const override of ticketOverrides) {
@@ -497,10 +494,19 @@ for (const event of merged) {
     searchedCount++;
     matchedCount += searched.length;
     for (const link of searched) add(link);
-    await sleep(700);
+    await sleep(300);
   }
   event.ticketLinks = foundLinks;
+  if (!foundLinks.length && event.date >= todayISO) {
+    unlinkedTicketEvents.push({ date: event.date, title: event.title, groups: event.groups, reason: await classifyUnlinked(event) });
+  }
 }
+// 공연별 페이지 확인을 4개씩 병렬 처리해 자동 실행 제한을 줄임.
+const ticketEvents = merged.filter((e) => ["LIVE", "EVENT"].includes(e.category));
+let ticketIndex = 0;
+await Promise.all(Array.from({ length: 4 }, async () => {
+  while (ticketIndex < ticketEvents.length) await processTicketEvent(ticketEvents[ticketIndex++]);
+}));
 
 // 5. 저장
 const events = merged.sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
@@ -509,6 +515,7 @@ await fs.mkdir("data", { recursive: true });
 await fs.writeFile("data/events.json", JSON.stringify(events, null, 2) + "\n");
 status.totalEvents = events.length;
 status.ticketSearch = { searched: searchedCount, matched: matchedCount };
+status.unlinkedTicketEvents = unlinkedTicketEvents.sort((a, b) => a.date.localeCompare(b.date));
 status.eventsWithTicketLinks = events.filter((e) => e.ticketLinks?.length).length;
 await fs.writeFile("data/collect-status.json", JSON.stringify(status, null, 2) + "\n");
 console.log(`수집 완료: 원본 ${found.length}건 → 달력 일정 ${events.length}건`);
