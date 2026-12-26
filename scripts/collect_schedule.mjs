@@ -358,37 +358,111 @@ function eventDateTerms(date) {
   const [y, m, d] = date.split("-").map(Number);
   return [`${y}/${m}/${d}`, `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, `${m}月${d}日`, `${m}/${d}`];
 }
+function ticketSearchScore(event, result) {
+  const haystack = normalize((result.title || "") + " " + (result.description || ""));
+  const eventTitle = normalize(event.title);
+  const run = commonRun(eventTitle, haystack);
+  const ratio = run / Math.max(1, Math.min(eventTitle.length, haystack.length));
+  const dateHit = eventDateTerms(event.date).some((term) => haystack.includes(normalize(term)));
+  const groupHit = (event.groups || []).some((group) => haystack.includes(normalize(group)));
+  const venue = normalize(event.venue || "");
+  const venueHit = venue.length >= 3 && haystack.includes(venue);
+  let score = 0;
+  if (run >= 6) score += Math.min(5, run / 3);
+  if (ratio >= 0.35) score += 2;
+  if (dateHit) score += 4;
+  if (groupHit) score += 2;
+  if (venueHit) score += 2;
+  return { score, run, ratio, dateHit, groupHit, venueHit };
+}
+function unwrapSearchUrl(raw) {
+  try {
+    const u = new URL(raw, "https://duckduckgo.com");
+    const target = u.searchParams.get("uddg") || u.searchParams.get("url");
+    return target ? decodeURIComponent(target) : u.href;
+  } catch { return ""; }
+}
 async function searchTicketLinks(event) {
   const groupText = (event.groups || []).join(" ");
-  const coreTitle = event.title.replace(/【[^】]*】|\[[^\]]*\]|@.+$/g, "").trim().slice(0, 60);
-  const query = `${groupText} ${coreTitle} チケット`;
+  const coreTitle = event.title.replace(/【[^】]*】|\[[^\]]*\]|@.+$/g, "").trim().slice(0, 70);
+  const date = event.date.replace(/-/g, "/");
+  const queries = [
+    '"' + coreTitle + '" ' + date + ' チケット',
+    '"' + groupText + '" "' + coreTitle + '" チケット 先行',
+  ];
+  const candidates = new Map();
+  const addCandidate = (url, title, description, engine) => {
+    let parsed;
+    try { parsed = new URL(unwrapSearchUrl(url) || url); } catch { return; }
+    if (!/^https?:$/.test(parsed.protocol) || !TICKET_HOSTS.test(parsed.hostname)) return;
+    if (/\/(info|help|support|faq|guide|login|forgot|mypage|register|entry)(\/|_|\.|$)/i.test(parsed.pathname)) return;
+    const key = parsed.origin + parsed.pathname.replace(/\/$/, "");
+    const previous = candidates.get(key);
+    const item = { url: parsed.href, title: title || "", description: description || "", engine };
+    if (!previous || (item.title + item.description).length > (previous.title + previous.description).length) candidates.set(key, item);
+  };
+
+  // Bing RSS
   try {
-    const endpoint = "https://www.bing.com/search?format=rss&q=" + encodeURIComponent(query);
+    const endpoint = "https://www.bing.com/search?format=rss&q=" + encodeURIComponent(queries[0]);
     const xml = await fetchText(endpoint, 2);
     const $ = cheerio.load(xml, { xmlMode: true });
-    const results = [];
     $("item").each((_, item) => {
-      const title = $(item).find("title").first().text().trim();
-      const description = $(item).find("description").first().text().replace(/<[^>]*>/g, " ").trim();
-      const raw = $(item).find("link").first().text().trim();
-      if (!raw) return;
-      let parsed;
-      try { parsed = new URL(raw); } catch { return; }
-      if (!/^https?:$/.test(parsed.protocol) || !TICKET_HOSTS.test(parsed.hostname)) return;
-      const haystack = normalize(title + " " + description);
-      const eventName = normalize(event.title);
-      const titleScore = commonRun(eventName, haystack);
-      const titleHit = titleScore >= Math.max(6, Math.min(14, Math.floor(eventName.length * 0.4)));
-      const dateHit = eventDateTerms(event.date).some((term) => haystack.includes(normalize(term)));
-      const groupHit = (event.groups || []).some((group) => haystack.includes(normalize(group)));
-      if (!titleHit || (!dateHit && !(groupHit && titleScore >= 10))) return;
-      if (!results.some((x) => x.url === parsed.href)) results.push({ label: ticketPlatformLabel(parsed.hostname), url: parsed.href, source: "web-search" });
+      addCandidate(
+        $(item).find("link").first().text().trim(),
+        $(item).find("title").first().text().trim(),
+        $(item).find("description").first().text().replace(/<[^>]*>/g, " ").trim(),
+        "bing"
+      );
     });
-    return results.slice(0, 3);
   } catch (error) {
-    console.log("[ticket] 검색 실패:", event.date, event.title, error.message);
-    return [];
+    console.log("[ticket] Bing検索失敗:", event.date, error.message);
   }
+
+  // DuckDuckGo HTML
+  try {
+    const endpoint = "https://html.duckduckgo.com/html/?q=" + encodeURIComponent(queries[1]);
+    const html = await fetchText(endpoint, 2);
+    const $ = cheerio.load(html);
+    $(".result").each((_, result) => {
+      const anchor = $(result).find(".result__a").first();
+      const snippet = $(result).find(".result__snippet").first().text().trim();
+      addCandidate(anchor.attr("href"), anchor.text().trim(), snippet, "duckduckgo");
+    });
+  } catch (error) {
+    console.log("[ticket] DuckDuckGo検索失敗:", event.date, error.message);
+  }
+
+  const ranked = [...candidates.values()].map((candidate) => ({
+    ...candidate,
+    ...ticketSearchScore(event, candidate),
+  })).sort((a, b) => b.score - a.score);
+
+  const accepted = [];
+  for (const candidate of ranked.slice(0, 8)) {
+    let pageText = "";
+    try {
+      const pageHtml = await fetchText(candidate.url, 1);
+      const page$ = cheerio.load(pageHtml);
+      pageText = page$("title").text() + " " + page$("meta[property='og:title']").attr("content") + " " + page$("body").text().slice(0, 12000);
+    } catch {
+      // Access-blocked ticket pages can still be judged from search-result evidence.
+    }
+    const pageEvidence = ticketSearchScore(event, { title: pageText, description: "" });
+    const combinedScore = Math.max(candidate.score, pageEvidence.score);
+    const hasStrongTitle = Math.max(candidate.run, pageEvidence.run) >= 8;
+    const hasDateOrVenue = candidate.dateHit || candidate.venueHit || pageEvidence.dateHit || pageEvidence.venueHit;
+    const hasGroup = candidate.groupHit || pageEvidence.groupHit;
+    if (combinedScore < 6 || !hasStrongTitle || (!hasDateOrVenue && !hasGroup)) continue;
+    accepted.push({
+      label: ticketPlatformLabel(new URL(candidate.url).hostname),
+      url: candidate.url,
+      source: "web-search",
+      confidence: combinedScore >= 10 ? "high" : "medium",
+    });
+    if (accepted.length >= 3) break;
+  }
+  return accepted;
 }
 let searchedCount = 0, matchedCount = 0;
 for (const event of merged) {
