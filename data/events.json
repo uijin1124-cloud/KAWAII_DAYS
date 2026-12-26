@@ -3530,7 +3530,14 @@
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/48193",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "ローチケ",
+        "url": "https://l-tike.com/order/?gLcode=50967",
+        "source": "web-search",
+        "confidence": "medium"
+      }
+    ]
   },
   {
     "date": "2027-02-28",
@@ -3852,7 +3859,14 @@
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/47809",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "ローチケ",
+        "url": "https://l-tike.com/concert/mevent/?mid=801045",
+        "source": "web-search",
+        "confidence": "medium"
+      }
+    ]
   },
   {
     "date": "2027-03-20",
