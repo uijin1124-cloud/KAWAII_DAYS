@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:39:43.360Z",
+  "updatedAt": "2026-12-26T18:44:28.681Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 66,
@@ -19,8 +19,8 @@
   "lineupCompletions": 11,
   "totalEvents": 198,
   "ticketSearch": {
-    "searched": 19,
-    "matched": 1
+    "searched": 18,
+    "matched": 0
   },
   "unlinkedTicketEvents": [
     {
