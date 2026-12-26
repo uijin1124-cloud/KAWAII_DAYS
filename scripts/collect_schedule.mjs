@@ -402,6 +402,24 @@ async function searchTicketLinks(event) {
     if (!previous || (item.title + item.description).length > (previous.title + previous.description).length) candidates.set(key, item);
   };
 
+  // Yahoo! JAPAN을 1순위로 검색: 일본어 공연·예매 검색 결과를 먼저 수집
+  for (const query of queries) {
+    try {
+      const endpoint = "https://search.yahoo.co.jp/search?p=" + encodeURIComponent(query);
+      const html = await fetchText(endpoint, 2);
+      const $ = cheerio.load(html);
+      $("a[href]").each((_, anchor) => {
+        const href = $(anchor).attr("href");
+        const title = $(anchor).text().replace(/\\s+/g, " ").trim();
+        const context = $(anchor).closest("section, article, li, div").first().text().replace(/\\s+/g, " ").trim().slice(0, 1200);
+        addCandidate(href, title, context, "yahoo-japan");
+      });
+      await sleep(250);
+    } catch (error) {
+      console.log("[ticket] Yahoo! JAPAN検索失敗:", event.date, error.message);
+    }
+  }
+
   // Bing RSS
   try {
     const endpoint = "https://www.bing.com/search?format=rss&q=" + encodeURIComponent(queries[0]);
