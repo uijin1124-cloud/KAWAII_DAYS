@@ -2093,7 +2093,14 @@
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/47682",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "LivePocket",
+        "url": "https://livepocket.jp/e/sweetest_story_261226_1st",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2026-12-27",
@@ -2145,6 +2152,23 @@
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/96194",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-27",
+    "title": "NHK「#てれふく 」(立花琴未)",
+    "category": "TV",
+    "groups": [
+      "CANDY TUNE"
+    ],
+    "sources": [
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/100853",
+        "title": "NHK「#てれふく 」(立花琴未)"
+      }
+    ],
+    "url": "https://candytune.asobisystem.com/news/detail/100853",
     "venue": ""
   },
   {
@@ -3748,12 +3772,24 @@
     "title": "「AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS」",
     "category": "LIVE",
     "groups": [
-      "CANDY TUNE"
+      "CANDY TUNE",
+      "MORE STAR",
+      "SWEET STEADY"
     ],
     "sources": [
       {
         "group": "CANDY TUNE",
         "url": "https://candytune.asobisystem.com/live_information/detail/48449",
+        "title": "「AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS」"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://morestar.asobisystem.com/live_information/detail/49202",
+        "title": "『AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS』"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://2027.agestock.jp/",
         "title": "「AGESTOCK2027 in 国立代々木競技場 第一体育館 supported by TGC CAMPUS」"
       }
     ],
@@ -3765,6 +3801,16 @@
         "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643878",
         "source": "web-search",
         "confidence": "medium"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do",
+        "group": "MORE STAR"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://w.pia.jp/t/agestock2027/",
+        "group": "SWEET STEADY"
       }
     ]
   },

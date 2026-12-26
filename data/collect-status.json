@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-26T14:37:38.340Z",
+  "updatedAt": "2026-12-26T16:39:43.360Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
-    "CANDY TUNE": 65,
+    "CANDY TUNE": 66,
     "SWEET STEADY": 31,
     "CUTIE STREET": 73,
-    "MORE STAR": 29
+    "MORE STAR": 30
   },
   "news": {
     "FRUITS ZIPPER": 0,
@@ -16,11 +16,11 @@
     "KAWAII LAB.": 0
   },
   "failures": [],
-  "lineupCompletions": 10,
-  "totalEvents": 197,
+  "lineupCompletions": 11,
+  "totalEvents": 198,
   "ticketSearch": {
     "searched": 19,
-    "matched": 0
+    "matched": 1
   },
   "unlinkedTicketEvents": [
     {
@@ -31,14 +31,6 @@
         "CANDY TUNE"
       ],
       "reason": "미확인"
-    },
-    {
-      "date": "2026-12-26",
-      "title": "有料公開収録『SWEET STEADYのSWEETEST STORY』",
-      "groups": [
-        "SWEET STEADY"
-      ],
-      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
     },
     {
       "date": "2026-12-27",
@@ -180,5 +172,5 @@
       "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
     }
   ],
-  "eventsWithTicketLinks": 44
+  "eventsWithTicketLinks": 45
 }
