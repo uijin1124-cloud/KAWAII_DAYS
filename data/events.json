@@ -2851,7 +2851,14 @@
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48900",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672984",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2027-01-17",
@@ -2887,7 +2894,14 @@
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/48901",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672984",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2027-01-18",

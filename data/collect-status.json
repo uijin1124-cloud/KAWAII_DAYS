@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:56:39.946Z",
+  "updatedAt": "2026-12-26T07:33:34.374Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 65,
@@ -19,8 +19,182 @@
   "lineupCompletions": 10,
   "totalEvents": 197,
   "ticketSearch": {
-    "searched": 25,
+    "searched": 23,
     "matched": 2
   },
-  "eventsWithTicketLinks": 40
+  "unlinkedTicketEvents": [
+    {
+      "date": "2026-12-26",
+      "title": "COUNTDOWN JAPAN 26/27＠幕張メッセ",
+      "groups": [
+        "FRUITS ZIPPER",
+        "CANDY TUNE"
+      ],
+      "reason": "미확인"
+    },
+    {
+      "date": "2026-12-26",
+      "title": "有料公開収録『SWEET STEADYのSWEETEST STORY』",
+      "groups": [
+        "SWEET STEADY"
+      ],
+      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
+    },
+    {
+      "date": "2026-12-27",
+      "title": "COUNTDOWN JAPAN 26/27 @幕張メッセ国際展示場1〜11ホール・イベントホール",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "미확인"
+    },
+    {
+      "date": "2026-12-29",
+      "title": "GRAND FINALE NIGHT",
+      "groups": [
+        "CANDY TUNE"
+      ],
+      "reason": "미확인"
+    },
+    {
+      "date": "2027-01-11",
+      "title": "『大特典会 in 東京』@東京都 某所",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
+    },
+    {
+      "date": "2027-01-16",
+      "title": "「りそなグループ B.LEAGUE ALL-STAR GAME WEEKEND 2027 IN AICHI-NAGOYA」 DAY2",
+      "groups": [
+        "CANDY TUNE"
+      ],
+      "reason": "미확인"
+    },
+    {
+      "date": "2027-01-16",
+      "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念リリースイベント @【神奈川県】アリオ橋本 1F 屋外イベント広場",
+      "groups": [
+        "MORE STAR"
+      ],
+      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
+    },
+    {
+      "date": "2027-01-17",
+      "title": "『MEET & GREET in Korea』",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
+    },
+    {
+      "date": "2027-01-24",
+      "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念大特典会 @【東京都】ベルサール渋谷ガーデン",
+      "groups": [
+        "MORE STAR"
+      ],
+      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
+    },
+    {
+      "date": "2027-01-29",
+      "title": "桜庭遥花 生誕祭 2027 @SGCホール有明",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "미확인"
+    },
+    {
+      "date": "2027-02-04",
+      "title": "櫻井優衣 2nd ソロコンサート",
+      "groups": [
+        "FRUITS ZIPPER"
+      ],
+      "reason": "미확인"
+    },
+    {
+      "date": "2027-02-06",
+      "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念リリースイベント @【東京都】都内某所",
+      "groups": [
+        "MORE STAR"
+      ],
+      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
+    },
+    {
+      "date": "2027-02-10",
+      "title": "【TEAM KAWAII LAB.】1stシングルCD『5EVER KAWAII♡』発売記念リリースイベント @【北海道】サッポロファクトリー アトリウム",
+      "groups": [
+        "MORE STAR"
+      ],
+      "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
+    },
+    {
+      "date": "2027-02-11",
+      "title": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter！",
+      "groups": [
+        "MORE STAR"
+      ],
+      "reason": "미확인"
+    },
+    {
+      "date": "2027-03-03",
+      "title": "FRUITS ZIPPER 櫻井優衣 生誕祭 2027@ SGCホール有明",
+      "groups": [
+        "FRUITS ZIPPER"
+      ],
+      "reason": "팬클럽 로그인 뒤 추정 (공식 상세에 회원 선행만 표기)"
+    },
+    {
+      "date": "2027-03-07",
+      "title": "第5回 IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC",
+      "groups": [
+        "FRUITS ZIPPER",
+        "CUTIE STREET"
+      ],
+      "reason": "팬클럽 로그인 뒤 추정 (공식 상세에 회원 선행만 표기)"
+    },
+    {
+      "date": "2027-03-08",
+      "title": "ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience＠トム・モファット・ワイキキ・シェル",
+      "groups": [
+        "FRUITS ZIPPER",
+        "CUTIE STREET",
+        "CANDY TUNE"
+      ],
+      "reason": "판매 전 추정 (공식 상세에 후일 안내 표기)"
+    },
+    {
+      "date": "2027-04-24",
+      "title": "CUTIE STREET 1st ASIA TOUR 2027",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
+    },
+    {
+      "date": "2027-05-01",
+      "title": "『JAPAN JAM 2027』",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
+    },
+    {
+      "date": "2027-05-09",
+      "title": "CUTIE STREET 1st ASIA TOUR 2027",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
+    },
+    {
+      "date": "2027-05-22",
+      "title": "CUTIE STREET 1st ASIA TOUR 2027",
+      "groups": [
+        "CUTIE STREET"
+      ],
+      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
+    }
+  ],
+  "eventsWithTicketLinks": 42
 }
