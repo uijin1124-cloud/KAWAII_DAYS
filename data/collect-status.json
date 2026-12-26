@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:33:34.374Z",
+  "updatedAt": "2026-12-26T08:46:24.722Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 65,
@@ -19,7 +19,7 @@
   "lineupCompletions": 10,
   "totalEvents": 197,
   "ticketSearch": {
-    "searched": 23,
+    "searched": 21,
     "matched": 2
   },
   "unlinkedTicketEvents": [
@@ -97,14 +97,6 @@
       "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
     },
     {
-      "date": "2027-01-29",
-      "title": "桜庭遥花 生誕祭 2027 @SGCホール有明",
-      "groups": [
-        "CUTIE STREET"
-      ],
-      "reason": "미확인"
-    },
-    {
       "date": "2027-02-04",
       "title": "櫻井優衣 2nd ソロコンサート",
       "groups": [
@@ -180,14 +172,6 @@
       "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
     },
     {
-      "date": "2027-05-09",
-      "title": "CUTIE STREET 1st ASIA TOUR 2027",
-      "groups": [
-        "CUTIE STREET"
-      ],
-      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
-    },
-    {
       "date": "2027-05-22",
       "title": "CUTIE STREET 1st ASIA TOUR 2027",
       "groups": [
@@ -196,5 +180,5 @@
       "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
     }
   ],
-  "eventsWithTicketLinks": 42
+  "eventsWithTicketLinks": 44
 }

@@ -3118,7 +3118,14 @@
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/46962",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "LivePocket",
+        "url": "https://livepocket.jp/e/sakuraba2",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2027-01-30",
@@ -4295,7 +4302,14 @@
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/48080",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケット",
+        "url": "https://www.eventernote.com/places/12887/events",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2027-05-22",
