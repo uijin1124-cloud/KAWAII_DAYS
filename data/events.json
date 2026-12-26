@@ -2905,7 +2905,26 @@
     ],
     "url": "https://sweetsteady.asobisystem.com/live_information/detail/47117",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/en/pia/event/event.do?eventCd=2640601",
+        "source": "web-search",
+        "confidence": "high"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643527",
+        "source": "web-search",
+        "confidence": "medium"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://md.pia.jp/pia/zh-CHT/pia/artist/artists.do?artistsCd=P9030001",
+        "source": "web-search",
+        "confidence": "medium"
+      }
+    ]
   },
   {
     "date": "2027-01-19",
@@ -3529,7 +3548,20 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/48224",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "ローチケ",
+        "url": "https://l-tike.com/leisure/mevent/?mid=770073",
+        "source": "web-search",
+        "confidence": "medium"
+      },
+      {
+        "label": "ローチケ",
+        "url": "https://l-tike.com/order/?gLcode=50968",
+        "source": "web-search",
+        "confidence": "medium"
+      }
+    ]
   },
   {
     "date": "2027-02-28",
@@ -3699,7 +3731,14 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/48449",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2643878",
+        "source": "web-search",
+        "confidence": "medium"
+      }
+    ]
   },
   {
     "date": "2027-03-07",
@@ -3771,7 +3810,14 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/49088",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2601461",
+        "source": "web-search",
+        "confidence": "medium"
+      }
+    ]
   },
   {
     "date": "2027-03-17",
@@ -3920,7 +3966,14 @@
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/49089",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/event/event.do?eventCd=2601460",
+        "source": "web-search",
+        "confidence": "medium"
+      }
+    ]
   },
   {
     "date": "2027-03-24",
