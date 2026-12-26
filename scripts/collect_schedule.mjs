@@ -214,6 +214,71 @@ for (const item of found) {
   }
 }
 
+// 3.5. 공동 일정 출연 그룹 보완
+// 같은 날짜·제목으로 두 그룹 이상 등록된 일정은 공동 출연 일정으로 보고,
+// 공식 상세 페이지에서 연결된 행사·방송 공식 페이지를 확인함.
+const lineupPageCache = new Map();
+async function fetchPageText(url) {
+  if (!lineupPageCache.has(url)) {
+    lineupPageCache.set(url, (async () => {
+      try {
+        const html = await fetchText(url, 2);
+        const $ = cheerio.load(html);
+        return { html, text: $("body").text().replace(/\s+/g, " ") };
+      } catch {
+        return null;
+      }
+    })());
+  }
+  return lineupPageCache.get(url);
+}
+
+let lineupCompletions = 0;
+for (const event of merged) {
+  if ((event.groups || []).length < 2 || event.date < todayISO) continue;
+  const missing = GROUPS.map((g) => g.name).filter((name) => !event.groups.includes(name));
+  if (!missing.length) continue;
+
+  const candidates = new Set();
+  for (const source of event.sources) {
+    const page = await fetchPageText(source.url);
+    if (!page) continue;
+    const $ = cheerio.load(page.html);
+    $("a[href]").each((_, a) => {
+      const label = $(a).text().replace(/\s+/g, " ").trim();
+      let parsed;
+      try {
+        parsed = new URL($(a).attr("href"), source.url);
+      } catch {
+        return;
+      }
+      if (!/^https?:$/.test(parsed.protocol)) return;
+      if (parsed.hostname.endsWith("asobisystem.com")) return;
+      if (/(twitter\.com|x\.com|instagram\.com|youtube\.com|tiktok\.com|facebook\.com|asobisystem\.shop|fanpla\.jp|line\.me)/i.test(parsed.hostname)) return;
+      if (!/(詳細|こちら|公式|番組|イベント)/.test(label) && !/^https?:\/\//.test(label)) return;
+      candidates.add(parsed.href);
+    });
+  }
+
+  for (const candidateUrl of [...candidates].slice(0, 3)) {
+    const page = await fetchPageText(candidateUrl);
+    if (!page) continue;
+    const titleCore = normalize(event.title.replace(/^(TBS|NHK|フジテレビ|テレビ朝日|日本テレビ|テレビ東京)[テレビ系]*[「『]?/, ""));
+    if (commonRun(titleCore, normalize(page.text)) < 8) continue;
+    const presentExisting = event.groups.filter((name) => page.text.includes(name));
+    if (presentExisting.length < 2) continue;
+    for (const name of missing) {
+      if (!page.text.includes(name)) continue;
+      event.sources.push({ group: name, url: candidateUrl, title: event.title });
+      event.groups = [...new Set(event.sources.map((src) => src.group))];
+      lineupCompletions++;
+      console.log("[lineup] " + event.date + " " + event.title + " ← " + name + " 보완 (" + candidateUrl + ")");
+    }
+    if (event.groups.length >= GROUPS.length) break;
+  }
+}
+status.lineupCompletions = lineupCompletions;
+
 // 4. 예매 링크 수집 및 이전 링크 승계
 const TICKET_HOSTS = /(^|\.)(eplus\.jp|l-tike\.com|lawson\.co\.jp|pia\.jp|livepocket\.jp|tiget\.net|asobistage\.com|tixplus\.jp|tickebo\.jp|ticket\.rakuten\.co\.jp|teket\.jp|zaiko\.io|passmarket\.yahoo\.co\.jp|cnplayguide\.com|ticket\.dmm\.com|melon\.com|livet\.one|ticketboard\.jp|ticketbook\.jp|tixee\.jp|eventernote\.com)$/i;
 function ticketPlatformLabel(host) {
