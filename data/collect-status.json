@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T04:48:46.286Z",
+  "updatedAt": "2026-12-26T06:12:16.148Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 65,
@@ -16,6 +16,7 @@
     "KAWAII LAB.": 0
   },
   "failures": [],
+  "lineupCompletions": 10,
   "totalEvents": 197,
   "ticketSearch": {
     "searched": 30,

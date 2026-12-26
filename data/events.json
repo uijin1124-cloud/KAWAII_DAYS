@@ -2333,7 +2333,8 @@
       "FRUITS ZIPPER",
       "CANDY TUNE",
       "CUTIE STREET",
-      "MORE STAR"
+      "MORE STAR",
+      "SWEET STEADY"
     ],
     "sources": [
       {
@@ -2355,6 +2356,11 @@
         "group": "MORE STAR",
         "url": "https://morestar.asobisystem.com/news/detail/100654",
         "title": "TBS『CDTVライブ！ライブ！年越しカウントダウン Fes.2026→2027』"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://www.tbs.co.jp/cdtv_livelive/",
+        "title": "TBS「CDTVライブ！ライブ！年越しカウントダウンFes.２０２６→２０２７」"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/100287",
@@ -2567,7 +2573,9 @@
     "category": "EVENT",
     "groups": [
       "FRUITS ZIPPER",
-      "CANDY TUNE"
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "CUTIE STREET"
     ],
     "sources": [
       {
@@ -2579,6 +2587,16 @@
         "group": "CANDY TUNE",
         "url": "https://candytune.asobisystem.com/live_information/detail/47452",
         "title": "「SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION」"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://tgc.girlswalker.com/shizuoka/2027/",
+        "title": "SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION（鎮西・櫻井）"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://tgc.girlswalker.com/shizuoka/2027/",
+        "title": "SDGs推進 TGC しずおか 2027 by TOKYO GIRLS COLLECTION（鎮西・櫻井）"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/47463",
@@ -2612,7 +2630,10 @@
     "category": "LIVE",
     "groups": [
       "CANDY TUNE",
-      "SWEET STEADY"
+      "SWEET STEADY",
+      "FRUITS ZIPPER",
+      "CUTIE STREET",
+      "MORE STAR"
     ],
     "sources": [
       {
@@ -2624,6 +2645,21 @@
         "group": "SWEET STEADY",
         "url": "https://sweetsteady.asobisystem.com/live_information/detail/48543",
         "title": "『KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC 』"
+      },
+      {
+        "group": "FRUITS ZIPPER",
+        "url": "https://tgc.girlswalker.com/kawacolle/",
+        "title": "『KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC』"
+      },
+      {
+        "group": "CUTIE STREET",
+        "url": "https://tgc.girlswalker.com/kawacolle/",
+        "title": "『KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC』"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://tgc.girlswalker.com/kawacolle/",
+        "title": "『KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC』"
       }
     ],
     "url": "https://candytune.asobisystem.com/live_information/detail/48530",
@@ -2664,7 +2700,10 @@
     "category": "EVENT",
     "groups": [
       "FRUITS ZIPPER",
-      "CUTIE STREET"
+      "CUTIE STREET",
+      "CANDY TUNE",
+      "SWEET STEADY",
+      "MORE STAR"
     ],
     "sources": [
       {
@@ -2676,6 +2715,21 @@
         "group": "CUTIE STREET",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/47607",
         "title": "KAWAII LAB. COLLECTION SHIZUOKA 2027 produced by TGC @ツインメッセ静岡 北館大展示場"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://tgc.girlswalker.com/kawacolle/",
+        "title": "カワコレTGC静岡@ツインメッセ静岡 北館大展示場"
+      },
+      {
+        "group": "SWEET STEADY",
+        "url": "https://tgc.girlswalker.com/kawacolle/",
+        "title": "カワコレTGC静岡@ツインメッセ静岡 北館大展示場"
+      },
+      {
+        "group": "MORE STAR",
+        "url": "https://tgc.girlswalker.com/kawacolle/",
+        "title": "カワコレTGC静岡@ツインメッセ静岡 北館大展示場"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/47619",
@@ -3677,7 +3731,8 @@
     "category": "EVENT",
     "groups": [
       "FRUITS ZIPPER",
-      "CUTIE STREET"
+      "CUTIE STREET",
+      "CANDY TUNE"
     ],
     "sources": [
       {
@@ -3689,6 +3744,11 @@
         "group": "CUTIE STREET",
         "url": "https://cutiestreet.asobisystem.com/live_information/detail/43881",
         "title": "『ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience』 @TOM MOFFATT WAIKIKI SHELL"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://asobiexpo.com/hawaii2027",
+        "title": "ASOBIEXPO HAWAII 2027 - Japanese Pop Culture Experience＠トム・モファット・ワイキキ・シェル"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/live_information/detail/44008",
