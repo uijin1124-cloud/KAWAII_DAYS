@@ -410,8 +410,8 @@ async function searchTicketLinks(event) {
       const $ = cheerio.load(html);
       $("a[href]").each((_, anchor) => {
         const href = $(anchor).attr("href");
-        const title = $(anchor).text().replace(/\\s+/g, " ").trim();
-        const context = $(anchor).closest("section, article, li, div").first().text().replace(/\\s+/g, " ").trim().slice(0, 1200);
+        const title = $(anchor).text().replace(/\s+/g, " ").trim();
+        const context = $(anchor).closest("section, article, li, div").first().text().replace(/\s+/g, " ").trim().slice(0, 1200);
         addCandidate(href, title, context, "yahoo-japan");
       });
       await sleep(250);
