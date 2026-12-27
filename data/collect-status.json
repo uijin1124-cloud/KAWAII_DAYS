@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:37:12.422Z",
+  "updatedAt": "2026-12-27T00:59:32.545Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 66,
@@ -19,19 +19,10 @@
   "lineupCompletions": 11,
   "totalEvents": 198,
   "ticketSearch": {
-    "searched": 18,
+    "searched": 17,
     "matched": 0
   },
   "unlinkedTicketEvents": [
-    {
-      "date": "2026-12-26",
-      "title": "COUNTDOWN JAPAN 26/27＠幕張メッセ",
-      "groups": [
-        "FRUITS ZIPPER",
-        "CANDY TUNE"
-      ],
-      "reason": "미확인"
-    },
     {
       "date": "2026-12-27",
       "title": "COUNTDOWN JAPAN 26/27 @幕張メッセ国際展示場1〜11ホール・イベントホール",
