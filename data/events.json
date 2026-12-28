@@ -2588,6 +2588,11 @@
         "label": "チケプラ",
         "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_upg2",
         "group": "CUTIE STREET"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/news/detail/109/",
+        "group": "CUTIE STREET"
       }
     ]
   },
@@ -2644,6 +2649,11 @@
       {
         "label": "チケプラ",
         "url": "https://ticket.tickebo.jp/sn/TGC-shizuoka2027_upg2",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://fan.pia.jp/tgc.premium/news/detail/109/",
         "group": "FRUITS ZIPPER"
       }
     ]

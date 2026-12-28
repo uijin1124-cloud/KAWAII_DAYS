@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:39:26.806Z",
+  "updatedAt": "2026-12-28T01:08:03.979Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 66,
@@ -19,18 +19,10 @@
   "lineupCompletions": 11,
   "totalEvents": 198,
   "ticketSearch": {
-    "searched": 17,
+    "searched": 16,
     "matched": 0
   },
   "unlinkedTicketEvents": [
-    {
-      "date": "2026-12-27",
-      "title": "COUNTDOWN JAPAN 26/27 @幕張メッセ国際展示場1〜11ホール・イベントホール",
-      "groups": [
-        "CUTIE STREET"
-      ],
-      "reason": "미확인"
-    },
     {
       "date": "2026-12-29",
       "title": "GRAND FINALE NIGHT",
