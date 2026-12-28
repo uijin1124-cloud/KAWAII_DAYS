@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-28T09:03:18.562Z",
+  "updatedAt": "2026-12-28T10:56:28.242Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 68,
     "SWEET STEADY": 31,
-    "CUTIE STREET": 73,
+    "CUTIE STREET": 75,
     "MORE STAR": 30
   },
   "news": {
@@ -17,7 +17,7 @@
   },
   "failures": [],
   "lineupCompletions": 11,
-  "totalEvents": 198,
+  "totalEvents": 200,
   "ticketSearch": {
     "searched": 16,
     "matched": 0

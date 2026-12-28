@@ -2340,6 +2340,23 @@
   },
   {
     "date": "2026-12-31",
+    "title": "NHK『まもなく紅白！今年もすごいぞスペシャル 2026』",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100984",
+        "title": "NHK『まもなく紅白！今年もすごいぞスペシャル 2026』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100984",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-31",
     "title": "NHK『第77回NHK紅白歌合戦』",
     "category": "TV",
     "groups": [
@@ -2468,6 +2485,23 @@
       }
     ],
     "url": "https://cutiestreet.asobisystem.com/news/detail/100789",
+    "venue": ""
+  },
+  {
+    "date": "2027-01-03",
+    "title": "NHK『生放送！紅白歌合戦お正月スペシャル』（板倉・川本・真鍋）",
+    "category": "TV",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/100985",
+        "title": "NHK『生放送！紅白歌合戦お正月スペシャル』（板倉・川本・真鍋）"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/100985",
     "venue": ""
   },
   {
