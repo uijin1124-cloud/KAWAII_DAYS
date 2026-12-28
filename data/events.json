@@ -2210,13 +2210,19 @@
     "title": "RKKラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
     "category": "RADIO",
     "groups": [
-      "FRUITS ZIPPER"
+      "FRUITS ZIPPER",
+      "CANDY TUNE"
     ],
     "sources": [
       {
         "group": "FRUITS ZIPPER",
         "url": "https://fruitszipper.asobisystem.com/news/detail/96198",
         "title": "RKKラジオ「あまねきのねえ、聞いて？」（仮）（月足）"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/100916",
+        "title": "RKKラジオ(熊本放送)「あまねきのねえ、聞いて？」（仮) (立花琴未)"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/96198",
@@ -2268,13 +2274,19 @@
     "title": "MBSラジオ「あまねきのねえ、聞いて？」（仮）（月足）",
     "category": "RADIO",
     "groups": [
-      "FRUITS ZIPPER"
+      "FRUITS ZIPPER",
+      "CANDY TUNE"
     ],
     "sources": [
       {
         "group": "FRUITS ZIPPER",
         "url": "https://fruitszipper.asobisystem.com/news/detail/96202",
         "title": "MBSラジオ「あまねきのねえ、聞いて？」（仮）（月足）"
+      },
+      {
+        "group": "CANDY TUNE",
+        "url": "https://candytune.asobisystem.com/news/detail/100917",
+        "title": "MBSラジオ「あまねきのねえ、聞いて？」（仮) (立花琴未)"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/96202",
