@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T02:53:44.681Z",
+  "updatedAt": "2026-12-30T04:58:29.785Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 68,
@@ -20,7 +20,7 @@
   "totalEvents": 201,
   "ticketSearch": {
     "searched": 15,
-    "matched": 0
+    "matched": 1
   },
   "unlinkedTicketEvents": [
     {
@@ -88,14 +88,6 @@
       "reason": "예매 대상 아님 추정 (릴리스 이벤트·특전회 등)"
     },
     {
-      "date": "2027-02-11",
-      "title": "Pococha presents HBCアイドル祭り2027 なまら推ささるアイドルWinter！",
-      "groups": [
-        "MORE STAR"
-      ],
-      "reason": "미확인"
-    },
-    {
       "date": "2027-03-03",
       "title": "FRUITS ZIPPER 櫻井優衣 生誕祭 2027@ SGCホール有明",
       "groups": [
@@ -147,5 +139,5 @@
       "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
     }
   ],
-  "eventsWithTicketLinks": 45
+  "eventsWithTicketLinks": 46
 }

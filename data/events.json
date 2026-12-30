@@ -3421,7 +3421,14 @@
     ],
     "url": "https://morestar.asobisystem.com/live_information/detail/47090",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケット",
+        "url": "https://www.eventernote.com/actors/Straight%20Angeli/88026/events",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2027-02-13",
