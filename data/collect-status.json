@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-29T22:39:26.389Z",
+  "updatedAt": "2026-12-30T00:59:47.081Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 68,
     "SWEET STEADY": 31,
-    "CUTIE STREET": 75,
+    "CUTIE STREET": 76,
     "MORE STAR": 30
   },
   "news": {
@@ -17,20 +17,12 @@
   },
   "failures": [],
   "lineupCompletions": 11,
-  "totalEvents": 200,
+  "totalEvents": 201,
   "ticketSearch": {
-    "searched": 16,
+    "searched": 15,
     "matched": 0
   },
   "unlinkedTicketEvents": [
-    {
-      "date": "2026-12-29",
-      "title": "GRAND FINALE NIGHT",
-      "groups": [
-        "CANDY TUNE"
-      ],
-      "reason": "미확인"
-    },
     {
       "date": "2027-01-11",
       "title": "『大特典会 in 東京』@東京都 某所",

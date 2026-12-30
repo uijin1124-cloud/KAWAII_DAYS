@@ -2294,6 +2294,23 @@
   },
   {
     "date": "2026-12-30",
+    "title": "NHK-FM『ミュージックライン 紅白スペシャル』",
+    "category": "RADIO",
+    "groups": [
+      "CUTIE STREET"
+    ],
+    "sources": [
+      {
+        "group": "CUTIE STREET",
+        "url": "https://cutiestreet.asobisystem.com/news/detail/101059",
+        "title": "NHK-FM『ミュージックライン 紅白スペシャル』"
+      }
+    ],
+    "url": "https://cutiestreet.asobisystem.com/news/detail/101059",
+    "venue": ""
+  },
+  {
+    "date": "2026-12-30",
     "title": "TBS「第68回 輝く！日本レコード大賞」",
     "category": "TV",
     "groups": [
