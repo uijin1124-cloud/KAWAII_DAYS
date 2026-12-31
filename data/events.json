@@ -2403,8 +2403,7 @@
       "FRUITS ZIPPER",
       "CANDY TUNE",
       "CUTIE STREET",
-      "MORE STAR",
-      "SWEET STEADY"
+      "MORE STAR"
     ],
     "sources": [
       {
@@ -2426,11 +2425,6 @@
         "group": "MORE STAR",
         "url": "https://morestar.asobisystem.com/news/detail/100654",
         "title": "TBS『CDTVライブ！ライブ！年越しカウントダウン Fes.2026→2027』"
-      },
-      {
-        "group": "SWEET STEADY",
-        "url": "https://www.tbs.co.jp/cdtv_livelive/",
-        "title": "TBS「CDTVライブ！ライブ！年越しカウントダウンFes.２０２６→２０２７」"
       }
     ],
     "url": "https://fruitszipper.asobisystem.com/news/detail/100287",
@@ -4458,7 +4452,14 @@
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/48081",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケット",
+        "url": "https://www.eventernote.com/events/502022",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2027-05-25",

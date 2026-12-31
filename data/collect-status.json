@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:49:27.981Z",
+  "updatedAt": "2026-12-31T20:43:04.722Z",
   "schedule": {
     "FRUITS ZIPPER": 79,
     "CANDY TUNE": 68,
@@ -16,11 +16,11 @@
     "KAWAII LAB.": 0
   },
   "failures": [],
-  "lineupCompletions": 11,
+  "lineupCompletions": 10,
   "totalEvents": 201,
   "ticketSearch": {
     "searched": 14,
-    "matched": 0
+    "matched": 1
   },
   "unlinkedTicketEvents": [
     {
@@ -129,15 +129,7 @@
         "CUTIE STREET"
       ],
       "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
-    },
-    {
-      "date": "2027-05-22",
-      "title": "CUTIE STREET 1st ASIA TOUR 2027",
-      "groups": [
-        "CUTIE STREET"
-      ],
-      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
     }
   ],
-  "eventsWithTicketLinks": 46
+  "eventsWithTicketLinks": 47
 }
