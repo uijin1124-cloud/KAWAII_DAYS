@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31T22:40:51.600Z",
+  "updatedAt": "2027-01-01T01:05:18.454Z",
   "schedule": {
-    "FRUITS ZIPPER": 79,
-    "CANDY TUNE": 68,
-    "SWEET STEADY": 31,
-    "CUTIE STREET": 76,
-    "MORE STAR": 30
+    "FRUITS ZIPPER": 33,
+    "CANDY TUNE": 27,
+    "SWEET STEADY": 14,
+    "CUTIE STREET": 39,
+    "MORE STAR": 19
   },
   "news": {
     "FRUITS ZIPPER": 0,
@@ -17,10 +17,10 @@
   },
   "failures": [],
   "lineupCompletions": 10,
-  "totalEvents": 201,
+  "totalEvents": 82,
   "ticketSearch": {
-    "searched": 13,
-    "matched": 0
+    "searched": 19,
+    "matched": 3
   },
   "unlinkedTicketEvents": [
     {
@@ -129,7 +129,39 @@
         "CUTIE STREET"
       ],
       "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
+    },
+    {
+      "date": "2027-06-12",
+      "title": "５周年スタジアムツアー@ノエビアスタジアム神戸",
+      "groups": [
+        "FRUITS ZIPPER"
+      ],
+      "reason": "판매 전 추정 (공식 상세에 후일 안내 표기)"
+    },
+    {
+      "date": "2027-06-13",
+      "title": "５周年スタジアムツアー@ノエビアスタジアム神戸",
+      "groups": [
+        "FRUITS ZIPPER"
+      ],
+      "reason": "판매 전 추정 (공식 상세에 후일 안내 표기)"
+    },
+    {
+      "date": "2027-06-22",
+      "title": "MORE STAR 1st TOUR 2027〈愛知公演〉📍DIAMOND HALL",
+      "groups": [
+        "MORE STAR"
+      ],
+      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
+    },
+    {
+      "date": "2027-06-29",
+      "title": "MORE STAR 1st TOUR 2027〈大阪公演〉📍なんばHatch",
+      "groups": [
+        "MORE STAR"
+      ],
+      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
     }
   ],
-  "eventsWithTicketLinks": 47
+  "eventsWithTicketLinks": 39
 }
