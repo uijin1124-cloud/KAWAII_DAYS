@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:05:18.454Z",
+  "updatedAt": "2027-01-01T02:54:15.865Z",
   "schedule": {
     "FRUITS ZIPPER": 33,
     "CANDY TUNE": 27,
@@ -19,8 +19,8 @@
   "lineupCompletions": 10,
   "totalEvents": 82,
   "ticketSearch": {
-    "searched": 19,
-    "matched": 3
+    "searched": 17,
+    "matched": 0
   },
   "unlinkedTicketEvents": [
     {

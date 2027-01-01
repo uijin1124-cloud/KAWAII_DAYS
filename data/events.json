@@ -517,6 +517,16 @@
         "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2672984",
         "source": "web-search",
         "confidence": "high"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2692532&rlsCd=&lotRlsCd=12458",
+        "group": "FRUITS ZIPPER"
+      },
+      {
+        "label": "チケットぴあ",
+        "url": "https://t.pia.jp/pia/ticketInformation.do",
+        "group": "FRUITS ZIPPER"
       }
     ]
   },
