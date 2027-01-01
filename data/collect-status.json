@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T10:49:45.045Z",
+  "updatedAt": "2027-01-01T12:55:01.900Z",
   "schedule": {
     "FRUITS ZIPPER": 33,
     "CANDY TUNE": 27,
@@ -20,7 +20,7 @@
   "totalEvents": 82,
   "ticketSearch": {
     "searched": 17,
-    "matched": 0
+    "matched": 1
   },
   "unlinkedTicketEvents": [
     {
@@ -115,14 +115,6 @@
       "reason": "판매 전 추정 (공식 상세에 후일 안내 표기)"
     },
     {
-      "date": "2027-04-24",
-      "title": "CUTIE STREET 1st ASIA TOUR 2027",
-      "groups": [
-        "CUTIE STREET"
-      ],
-      "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
-    },
-    {
       "date": "2027-05-01",
       "title": "『JAPAN JAM 2027』",
       "groups": [
@@ -163,5 +155,5 @@
       "reason": "판매 전 추정 (공연까지 90일 이상 남음)"
     }
   ],
-  "eventsWithTicketLinks": 39
+  "eventsWithTicketLinks": 40
 }

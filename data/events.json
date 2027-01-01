@@ -1940,7 +1940,14 @@
     ],
     "url": "https://cutiestreet.asobisystem.com/live_information/detail/48079",
     "venue": "",
-    "ticketLinks": []
+    "ticketLinks": [
+      {
+        "label": "チケット",
+        "url": "https://www.eventernote.com/events/502022",
+        "source": "web-search",
+        "confidence": "high"
+      }
+    ]
   },
   {
     "date": "2027-04-27",
